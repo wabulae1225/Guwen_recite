@@ -1,0 +1,2282 @@
+[
+ {
+  "name": "Kevin Macdonald",
+  "zh": "凯文·麦克唐纳",
+  "book": "C1",
+  "unit": 1
+ },
+ {
+  "name": "Antarctica",
+  "zh": "南极洲",
+  "book": "C1",
+  "unit": 1
+ },
+ {
+  "name": "Peru",
+  "zh": "秘鲁",
+  "book": "C1",
+  "unit": 1
+ },
+ {
+  "name": "UNICEF",
+  "zh": "联合国儿童基金会(United Nations Children’s Fund)",
+  "book": "C1",
+  "unit": 1
+ },
+ {
+  "name": "New York",
+  "zh": "纽约",
+  "book": "C1",
+  "unit": 1
+ },
+ {
+  "name": "Sri Lanka",
+  "zh": "斯里兰卡",
+  "book": "C1",
+  "unit": 1
+ },
+ {
+  "name": "People’s Republic of China",
+  "zh": "中华人民共和国",
+  "book": "C1",
+  "unit": 1
+ },
+ {
+  "name": "Latin America",
+  "zh": "拉丁美洲",
+  "book": "C1",
+  "unit": 1
+ },
+ {
+  "name": "the Terracotta Army",
+  "zh": "兵马俑",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Emperor Qin Shihuang",
+  "zh": "秦始皇",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "the Tang Dynasty",
+  "zh": "唐朝",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "the Silk Road",
+  "zh": "丝绸之路",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Journey to the West",
+  "zh": "《西游记》",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "the Wild Goose Pagoda",
+  "zh": "（大、小）雁塔",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "the Daming Palace",
+  "zh": "大明宫 the Belt and Road Initiative “一带一路”倡议",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Florence",
+  "zh": "佛罗伦萨",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Italy",
+  "zh": "意大利",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "the Renaissance",
+  "zh": "文艺复兴",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Michelangelo",
+  "zh": "米开朗基罗",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Leonardo da Vinci",
+  "zh": "列奥纳多·达·芬奇",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Galileo",
+  "zh": "伽利略",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "David",
+  "zh": "大卫像",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "the Palace Museum",
+  "zh": "故宫博物院",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "the Summer Palace",
+  "zh": "颐和园",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Gina",
+  "zh": "吉娜",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Toronto",
+  "zh": "多伦多",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Hamilton",
+  "zh": "哈密尔顿",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Peter",
+  "zh": "彼得",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Sarah",
+  "zh": "萨拉",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Queenstown",
+  "zh": "皇后镇",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "New Zealand",
+  "zh": "新西兰",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Kate",
+  "zh": "凯特",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Lake Wakatipu",
+  "zh": "瓦卡蒂普湖",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Maori (",
+  "zh": "新西兰) 毛利人",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Romeo and Juliet",
+  "zh": "《罗密欧与朱丽叶》",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Plato",
+  "zh": "柏拉图",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Murwillumbah",
+  "zh": "默威伦巴",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Nambucca",
+  "zh": "南巴卡",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Bondi Beach",
+  "zh": "邦迪海滩",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Uluru",
+  "zh": "乌卢鲁巨石",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Bougainville",
+  "zh": "布干维尔岛",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Arnhem Land",
+  "zh": "阿纳姆地",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Melbourne",
+  "zh": "墨尔本",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Waterloo",
+  "zh": "沃特卢",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Captain James Cook",
+  "zh": "詹姆斯·库克船长",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Botany Bay",
+  "zh": "植物学湾",
+  "book": "C1",
+  "unit": 2
+ },
+ {
+  "name": "Jane Brown",
+  "zh": "简·布朗",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Thailand",
+  "zh": "泰国",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Brazil",
+  "zh": "巴西",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Spain",
+  "zh": "西班牙",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Tina Fisher",
+  "zh": "蒂娜·费雪",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Egypt",
+  "zh": "埃及",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Jack",
+  "zh": "杰克",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Guy",
+  "zh": "盖伊",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Sally",
+  "zh": "萨莉",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Daniel",
+  "zh": "丹尼尔",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Dan",
+  "zh": "丹",
+  "book": "C1",
+  "unit": 3
+ },
+ {
+  "name": "Lyn Hymers",
+  "zh": "林恩·海默斯",
+  "book": "C1",
+  "unit": 4
+ },
+ {
+  "name": "Michael",
+  "zh": "迈克尔",
+  "book": "C1",
+  "unit": 4
+ },
+ {
+  "name": "Lady Carnarvon",
+  "zh": "卡那封夫人",
+  "book": "C1",
+  "unit": 4
+ },
+ {
+  "name": "Highclere Castle",
+  "zh": "海克利尔城堡",
+  "book": "C1",
+  "unit": 4
+ },
+ {
+  "name": "the Houses of Parliament",
+  "zh": "议会大厦",
+  "book": "C1",
+  "unit": 4
+ },
+ {
+  "name": "Sir Charles Barry",
+  "zh": "查尔斯·巴里爵士",
+  "book": "C1",
+  "unit": 4
+ },
+ {
+  "name": "Lord Carnarvon",
+  "zh": "卡那封勋爵",
+  "book": "C1",
+  "unit": 4
+ },
+ {
+  "name": "Downton Abbey",
+  "zh": "《唐顿庄园》 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "book": "C1",
+  "unit": 4
+ },
+ {
+  "name": "Nicola Morgan",
+  "zh": "妮可拉·摩根",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Marco Black",
+  "zh": "马可·布莱克",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Jordan Romero",
+  "zh": "乔丹·罗梅罗",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Qomolangma",
+  "zh": "珠穆朗玛峰",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "the North Pole",
+  "zh": "北极",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Parker Liautaud",
+  "zh": "帕克·利奥托",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "the Arctic",
+  "zh": "北极地区",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "the South Pole",
+  "zh": "南极",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Katie Walter",
+  "zh": "卡蒂·沃尔特",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Jade Hameister",
+  "zh": "杰德·哈迈斯特",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Greenland",
+  "zh": "格陵兰（岛）",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Columbia",
+  "zh": "哥伦比亚",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Harbin",
+  "zh": "哈尔滨",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "the Antarctic",
+  "zh": "南极地区",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Brita Harding",
+  "zh": "布里特·哈丁",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Captain Robert Scott",
+  "zh": "罗伯特·斯科特队长",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Inuit",
+  "zh": "因纽特人",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Ross Island",
+  "zh": "罗斯岛",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Roald Amundsen",
+  "zh": "罗阿尔德·阿曼德森",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Oates",
+  "zh": "奥茨",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Evans",
+  "zh": "埃文斯",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Bowers",
+  "zh": "鲍尔斯",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Wilson",
+  "zh": "威尔逊",
+  "book": "C2",
+  "unit": 1
+ },
+ {
+  "name": "Philip Beadle",
+  "zh": "菲利普·比德尔",
+  "book": "C2",
+  "unit": 2
+ },
+ {
+  "name": "Pili village",
+  "zh": "皮勒村",
+  "book": "C2",
+  "unit": 2
+ },
+ {
+  "name": "Taxkorgan",
+  "zh": "塔什库尔干",
+  "book": "C2",
+  "unit": 2
+ },
+ {
+  "name": "West Bengal",
+  "zh": "西孟加拉邦",
+  "book": "C2",
+  "unit": 2
+ },
+ {
+  "name": "Babar Ali",
+  "zh": "巴巴·阿里",
+  "book": "C2",
+  "unit": 2
+ },
+ {
+  "name": "Brian Patten",
+  "zh": "布赖恩·帕顿",
+  "book": "C2",
+  "unit": 2
+ },
+ {
+  "name": "BCE (Before the Common Era)",
+  "zh": "公元前",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "CE (Common Era)",
+  "zh": "公元",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Indonesia",
+  "zh": "印度尼西亚",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Baras",
+  "zh": "巴拉斯语",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Jakarta",
+  "zh": "雅加达",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Myanmar",
+  "zh": "缅甸",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Ukraine",
+  "zh": "乌克兰",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Michelle Coakley",
+  "zh": "米歇尔·寇克莉",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Ireland",
+  "zh": "爱尔兰",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Jade Kearney",
+  "zh": "杰德·科尔尼",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Bill Gates",
+  "zh": "比尔·盖茨",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Monik Pamecha",
+  "zh": "莫尼卡·帕梅查",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Santa Clara Valley",
+  "zh": "圣塔克拉拉谷",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "San Francisco",
+  "zh": "旧金山",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "California",
+  "zh": "加利福尼亚州",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Silicon Valley",
+  "zh": "硅谷",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Stanford",
+  "zh": "斯坦福大学",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Arun Sharma",
+  "zh": "阿伦·夏尔马",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Brighton",
+  "zh": "布莱顿",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Anglo-Saxon",
+  "zh": "盎格鲁-撒克逊人",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Nigeria",
+  "zh": "尼日利亚",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Singapore",
+  "zh": "新加坡",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Denmark",
+  "zh": "丹麦",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "the Caribbean",
+  "zh": "加勒比海地区",
+  "book": "C2",
+  "unit": 3
+ },
+ {
+  "name": "Ernest Hemingway",
+  "zh": "欧内斯特·海明威",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Santiago",
+  "zh": "圣地亚哥",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "World Food Prize",
+  "zh": "世界粮食奖",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Medal of the Republic",
+  "zh": "共和国勋章",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Dunhuang Research Academy",
+  "zh": "敦煌研究院",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Mogao Caves",
+  "zh": "莫高窟 Outstanding Contributor to Cultural Relics",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Protection",
+  "zh": "文物保护杰出贡献者",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Archimedes",
+  "zh": "阿基米德",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Albert Einstein",
+  "zh": "阿尔伯特·爱因斯坦",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Nobel Prize",
+  "zh": "诺贝尔奖",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Vincent van Gogh",
+  "zh": "文森特·梵高",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Tsinghua University",
+  "zh": "清华大学 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "book": "C2",
+  "unit": 4
+ },
+ {
+  "name": "Sharon McCall",
+  "zh": "莎伦·麦考尔",
+  "book": "C3",
+  "unit": 1
+ },
+ {
+  "name": "Jake Kendall",
+  "zh": "杰克·肯达尔",
+  "book": "C3",
+  "unit": 1
+ },
+ {
+  "name": "Marisa",
+  "zh": "玛丽莎",
+  "book": "C3",
+  "unit": 1
+ },
+ {
+  "name": "Tadpoles Searching for Mama",
+  "zh": "《小蝌蚪找妈妈》",
+  "book": "C3",
+  "unit": 1
+ },
+ {
+  "name": "The Plume",
+  "zh": "《月晦》",
+  "book": "C3",
+  "unit": 1
+ },
+ {
+  "name": "The Wandering Earth",
+  "zh": "《流浪地球》",
+  "book": "C3",
+  "unit": 1
+ },
+ {
+  "name": "Jupiter",
+  "zh": "木星（太阳系中最大的行星）",
+  "book": "C3",
+  "unit": 1
+ },
+ {
+  "name": "A Bite of China",
+  "zh": "《舌尖上的中国》",
+  "book": "C3",
+  "unit": 1
+ },
+ {
+  "name": "New Year’s Eve",
+  "zh": "除夕",
+  "book": "C3",
+  "unit": 1
+ },
+ {
+  "name": "Lagos",
+  "zh": "拉各斯",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Yaba market",
+  "zh": "亚巴市场",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Abeke",
+  "zh": "艾贝克",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Uzbekistan",
+  "zh": "乌兹别克斯坦",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Feruza",
+  "zh": "弗鲁兹",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Mumbai",
+  "zh": "孟买",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Ryan",
+  "zh": "赖安",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Simon",
+  "zh": "西蒙",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Levi Hutchins",
+  "zh": "利瓦伊·哈钦斯",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Guglielmo Marconi",
+  "zh": "伽利尔摩·马可尼",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Martin Cooper",
+  "zh": "马丁·库帕",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Aztecs",
+  "zh": "阿兹特克人，北美洲南部墨西哥人数最多的 一支印第安人",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Joe Breeze",
+  "zh": "乔·布里芝",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "the Congo",
+  "zh": "刚果",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Mayan Indians",
+  "zh": "玛雅印第安人",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Mexico",
+  "zh": "墨西哥",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Ghana",
+  "zh": "加纳",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "GPS (Global Positioning System)",
+  "zh": "全球定位系统",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "BDS (BeiDou Navigation Satellite System)",
+  "zh": "北斗卫星导 航系统",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "GLONASS (Global Navigation Satellite System)",
+  "zh": "全球导 航卫星系统",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Chang’e-4",
+  "zh": "嫦娥四号",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "the Long March rocket series",
+  "zh": "长征系列运载火箭 FAST  (Five-hundred-metre Aperture Spherical",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Telescope) 500",
+  "zh": "米口径球面射电望远镜，也被誉为 “中国天眼”",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "QUESS (Quantum Experiments at Space Scale)",
+  "zh": "中国量 子科学实验卫星 Mozi quantum satellite “墨子号”量子卫星",
+  "book": "C3",
+  "unit": 2
+ },
+ {
+  "name": "Happiness Edem",
+  "zh": "哈皮尼斯·艾迪姆",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Venus of Hohle Fels",
+  "zh": "霍赫勒·菲尔斯的维纳斯",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Peter Paul Rubens",
+  "zh": "彼得·保罗·鲁本斯",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Elizabethan England",
+  "zh": "伊丽莎白女王时期的英国",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Borneo",
+  "zh": "婆罗洲",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Simon Thompson",
+  "zh": "西蒙·汤普森",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Derek",
+  "zh": "德里克",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Zhongshan suit",
+  "zh": "中山装",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Zang costume",
+  "zh": "藏族服饰",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Mongolian costume",
+  "zh": "蒙古族服饰",
+  "book": "C3",
+  "unit": 3
+ },
+ {
+  "name": "Amy Carter-James",
+  "zh": "艾米·卡特·詹姆斯",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Kenya",
+  "zh": "肯尼亚",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Neal",
+  "zh": "尼尔",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Mozambique",
+  "zh": "莫桑比克",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Quirimbas National Park",
+  "zh": "基林巴国家公园（位于莫桑 比克）",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "the Changjiang River",
+  "zh": "长江",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Paris",
+  "zh": "巴黎",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "the Louvre",
+  "zh": "（法国）卢浮宫博物馆",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Atlantic",
+  "zh": "大西洋（的）",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Tenerife",
+  "zh": "特内里费岛",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Barbados",
+  "zh": "巴巴多斯（岛）",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Jan Meek",
+  "zh": "简·米克",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Luca",
+  "zh": "卢卡",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Noah",
+  "zh": "诺亚",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Katrina",
+  "zh": "卡特丽娜",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Jed",
+  "zh": "杰德 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "book": "C3",
+  "unit": 4
+ },
+ {
+  "name": "Juvenal",
+  "zh": "尤维纳利斯",
+  "book": "NC1",
+  "unit": 1
+ },
+ {
+  "name": "Georgina",
+  "zh": "乔治娜",
+  "book": "NC1",
+  "unit": 1
+ },
+ {
+  "name": "Carl",
+  "zh": "卡尔",
+  "book": "NC1",
+  "unit": 1
+ },
+ {
+  "name": "Conchita",
+  "zh": "肯奇塔",
+  "book": "NC1",
+  "unit": 1
+ },
+ {
+  "name": "John Sailike",
+  "zh": "约翰·萨雷克",
+  "book": "NC1",
+  "unit": 2
+ },
+ {
+  "name": "Carteret Islands",
+  "zh": "卡特里特群岛",
+  "book": "NC1",
+  "unit": 2
+ },
+ {
+  "name": "Halia",
+  "zh": "哈里亚语（巴布亚新几内亚的一种语言）",
+  "book": "NC1",
+  "unit": 2
+ },
+ {
+  "name": "Oscar",
+  "zh": "奥斯卡",
+  "book": "NC1",
+  "unit": 2
+ },
+ {
+  "name": "Papua New Guinea",
+  "zh": "巴布亚新几内亚",
+  "book": "NC1",
+  "unit": 2
+ },
+ {
+  "name": "Joel",
+  "zh": "乔尔",
+  "book": "NC1",
+  "unit": 2
+ },
+ {
+  "name": "Mary",
+  "zh": "玛丽",
+  "book": "NC1",
+  "unit": 2
+ },
+ {
+  "name": "WaterAid",
+  "zh": "水援助组织",
+  "book": "NC1",
+  "unit": 2
+ },
+ {
+  "name": "WWF",
+  "zh": "世界自然基金会（World Wide Fund for Nature）",
+  "book": "NC1",
+  "unit": 2
+ },
+ {
+  "name": "Tanya Fulham",
+  "zh": "塔尼亚·福勒姆",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Mali",
+  "zh": "马里",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Paris",
+  "zh": "巴黎",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Cindy",
+  "zh": "辛迪",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Nina",
+  "zh": "尼娜",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Julian",
+  "zh": "朱利安",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "the Lunar New Year",
+  "zh": "农历新年",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Valentine’s Day",
+  "zh": "情人节",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Sydney",
+  "zh": "悉尼",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Vancouver",
+  "zh": "温哥华",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Trafalgar Square",
+  "zh": "特拉法尔加广场",
+  "book": "NC1",
+  "unit": 3
+ },
+ {
+  "name": "Paul Wittens",
+  "zh": "保罗·威滕斯",
+  "book": "NC1",
+  "unit": 4
+ },
+ {
+  "name": "Charles Smith",
+  "zh": "查尔斯·史密斯",
+  "book": "NC1",
+  "unit": 4
+ },
+ {
+  "name": "Emily",
+  "zh": "艾米莉",
+  "book": "NC1",
+  "unit": 4
+ },
+ {
+  "name": "Nick",
+  "zh": "尼克",
+  "book": "NC1",
+  "unit": 4
+ },
+ {
+  "name": "Bill Bryson",
+  "zh": "比尔·布赖森",
+  "book": "NC1",
+  "unit": 4
+ },
+ {
+  "name": "Stephen Katz",
+  "zh": "斯蒂芬·卡茨",
+  "book": "NC1",
+  "unit": 4
+ },
+ {
+  "name": "Appalachian Trail",
+  "zh": "阿巴拉契亚山道 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "book": "NC1",
+  "unit": 4
+ },
+ {
+  "name": "Mark Twain",
+  "zh": "马克·吐温",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Roughing It",
+  "zh": "《艰苦岁月》",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Higbie",
+  "zh": "希格比",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Daily Territorial Enterprise",
+  "zh": "《边区企业报》",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Virginia",
+  "zh": "弗吉尼亚市",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Goodman",
+  "zh": "古德曼",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Beatrice Biira",
+  "zh": "比阿特丽斯·比耶拉",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Uganda",
+  "zh": "乌干达",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Heifer International",
+  "zh": "国际小母牛组织",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "the Confucius Institute",
+  "zh": "孔子学院",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Ellis Brook",
+  "zh": "埃利斯·布鲁克",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Mary Frank",
+  "zh": "玛丽·弗兰克",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Walworth High School",
+  "zh": "沃尔沃斯高中",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Jonathan Smith",
+  "zh": "乔纳森·史密斯",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Rosa Parks",
+  "zh": "罗莎·帕克斯",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Martin Luther King",
+  "zh": "马丁·路德·金",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Montgomery",
+  "zh": "蒙哥马利",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Alabama",
+  "zh": "亚拉巴马州",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "the Supreme Court",
+  "zh": "（美国）联邦（州）最高法院",
+  "book": "NC2",
+  "unit": 1
+ },
+ {
+  "name": "Mia Graham",
+  "zh": "米娅·格雷厄姆",
+  "book": "NC2",
+  "unit": 2
+ },
+ {
+  "name": "Maggie Wilkinson",
+  "zh": "玛吉·威尔金森",
+  "book": "NC2",
+  "unit": 2
+ },
+ {
+  "name": "Tessa Langley",
+  "zh": "泰萨·兰利",
+  "book": "NC2",
+  "unit": 2
+ },
+ {
+  "name": "Colorado",
+  "zh": "科罗拉多州",
+  "book": "NC2",
+  "unit": 2
+ },
+ {
+  "name": "Paddington",
+  "zh": "帕丁顿 Marshall “Soulful” Jones  马歇尔·“索福”·琼斯",
+  "book": "NC2",
+  "unit": 2
+ },
+ {
+  "name": "Pablo Picasso",
+  "zh": "巴勃罗·毕加索",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Wolfgang Amadeus Mozart",
+  "zh": "沃尔夫冈·阿玛多伊斯·莫 扎特",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Málaga",
+  "zh": "马拉加",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Ruiz",
+  "zh": "鲁伊斯",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Le Picador",
+  "zh": "《斗牛士》",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Madrid",
+  "zh": "马德里",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Barcelona",
+  "zh": "巴塞罗那",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Georges Braque",
+  "zh": "乔治·布拉克",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Les Demoiselles d’Avignon",
+  "zh": "《亚维农的少女》",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Guernica",
+  "zh": "《格尔尼卡》",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Maria Anna",
+  "zh": "玛丽亚·安娜",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Austria",
+  "zh": "奥地利",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "The Magic Flute",
+  "zh": "《魔笛》",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Brad",
+  "zh": "布拉德",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Hanoi",
+  "zh": "河内",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Angkor Wat",
+  "zh": "吴哥窟",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Cambodia",
+  "zh": "柬埔寨",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Carlos",
+  "zh": "卡洛斯",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "A Midsummer Night’s Dream",
+  "zh": "《仲夏夜之梦》",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Macbeth",
+  "zh": "《麦克白》",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "The Peony Pavilion",
+  "zh": "《牡丹亭》",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "A Dream of Red Mansions",
+  "zh": "《红楼梦》",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "UNESCO",
+  "zh": "联合国教科文组织（United Nations Educational, Scientific and Cultural Organization）",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Oral and Intangible Heritage of Humanity",
+  "zh": "人类口头和 非物质遗产",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "William Shakespeare",
+  "zh": "威廉·莎士比亚",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "the United Kingdom",
+  "zh": "英国，联合王国（由英格兰、苏 格兰、威尔士和北爱尔兰组成的政治实体）",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Athens",
+  "zh": "雅典",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Greece",
+  "zh": "希腊",
+  "book": "NC2",
+  "unit": 3
+ },
+ {
+  "name": "Charlotte Whitton",
+  "zh": "夏洛特·惠顿",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "Alexandre Dumas",
+  "zh": "亚历山大·仲马",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "O. Henry",
+  "zh": "欧·亨利",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "Sue",
+  "zh": "苏",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "Johnsy",
+  "zh": "约翰西",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "Behrman",
+  "zh": "贝尔曼",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "Craig Kielburger",
+  "zh": "克雷格·基尔伯格",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "Iqbal",
+  "zh": "伊克巴尔",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "Kesz Valdez",
+  "zh": "凯斯·瓦尔德斯",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "the Philippines",
+  "zh": "菲律宾 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "book": "NC2",
+  "unit": 4
+ },
+ {
+  "name": "Wagner Iworrigan",
+  "zh": "瓦格纳·阿沃瑞根",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "St Lawrence Island",
+  "zh": "圣劳伦斯岛",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Alaska",
+  "zh": "阿拉斯加",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Yupik",
+  "zh": "尤皮克人（居住在西伯利亚和阿拉斯加半岛的 因纽特人）；尤皮克语",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Yellowstone",
+  "zh": "黄石公园",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Logan",
+  "zh": "洛根",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Hawaii",
+  "zh": "夏威夷岛；夏威夷",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Songline",
+  "zh": "歌之径",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Gina Baxter",
+  "zh": "吉娜·巴克斯特",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Baamba",
+  "zh": "巴姆巴",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Adnyamathanha",
+  "zh": "澳洲的阿德亚曼塔哈人",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Arkaroo Rock",
+  "zh": "阿卡罗岩",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "the Ice Age",
+  "zh": "冰期；冰河时代",
+  "book": "NC3",
+  "unit": 1
+ },
+ {
+  "name": "Elaine",
+  "zh": "伊莱恩",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Susie Hall",
+  "zh": "苏西·霍尔",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "New Jersey",
+  "zh": "新泽西州",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Sharon",
+  "zh": "莎伦",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Portugal",
+  "zh": "葡萄牙",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Algarve",
+  "zh": "阿尔加韦",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Christopher Columbus",
+  "zh": "克里斯托弗·哥伦布",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Covent Garden",
+  "zh": "科芬园",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Hoxton Square",
+  "zh": "霍斯顿广场",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Sarah Darwin",
+  "zh": "萨拉·达尔文",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Central Saint Martins College",
+  "zh": "中央圣马丁学院",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "the Rosetta Stone",
+  "zh": "罗塞塔石碑",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Sir Hans Sloane",
+  "zh": "汉斯·斯隆爵士",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "MacGregor",
+  "zh": "麦格雷戈",
+  "book": "NC3",
+  "unit": 2
+ },
+ {
+  "name": "Geoff Jones",
+  "zh": "杰夫·琼斯",
+  "book": "NC3",
+  "unit": 3
+ },
+ {
+  "name": "Lisa Santos",
+  "zh": "莉萨·桑托斯",
+  "book": "NC3",
+  "unit": 3
+ },
+ {
+  "name": "Frankenstein",
+  "zh": "《弗兰肯斯坦》",
+  "book": "NC3",
+  "unit": 3
+ },
+ {
+  "name": "Mary Shelley",
+  "zh": "玛丽·雪莱",
+  "book": "NC3",
+  "unit": 3
+ },
+ {
+  "name": "the Industrial Revolution",
+  "zh": "工业革命",
+  "book": "NC3",
+  "unit": 3
+ },
+ {
+  "name": "The Simpsons",
+  "zh": "《辛普森家族》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Kirundi",
+  "zh": "基隆迪语",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Burundi",
+  "zh": "布隆迪",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "The Great Gatsby",
+  "zh": "《了不起的盖茨比》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "F. Scott Fitzgerald F.",
+  "zh": "斯科特·菲茨杰拉德",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Jay Gatsby",
+  "zh": "杰伊·盖茨比",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Daisy Buchanan",
+  "zh": "黛西·布坎南",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Nick Carraway",
+  "zh": "尼克·卡拉维",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Tom",
+  "zh": "汤姆",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Oxford English Dictionary",
+  "zh": "《牛津英语大词典》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "A Midsummer Night’s Dream",
+  "zh": "《仲夏夜之梦》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Richard III",
+  "zh": "《查理三世》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Othello",
+  "zh": "《奥赛罗》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "West Side Story",
+  "zh": "《西区故事》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "The Tempest",
+  "zh": "《暴风雨》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Forbidden Planet",
+  "zh": "《禁忌星球》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Twelfth Night",
+  "zh": "《第十二夜》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "She’s the Man",
+  "zh": "《足球尤物》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Bollywood",
+  "zh": "宝莱坞",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Maqbool",
+  "zh": "《麦克白》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Hamlet",
+  "zh": "《哈姆雷特》",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "The Lion King",
+  "zh": "《狮子王》 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "book": "NC3",
+  "unit": 4
+ },
+ {
+  "name": "Tokyo",
+  "zh": "东京",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "the Lumière Brothers",
+  "zh": "卢米埃尔兄弟",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Ken Loach",
+  "zh": "肯·洛奇",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Hollywood",
+  "zh": "好莱坞",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "John Grierson",
+  "zh": "约翰·格里尔森",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Night Mail",
+  "zh": "《夜邮》",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Edinburgh",
+  "zh": "爱丁堡",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Robert Flaherty",
+  "zh": "罗伯特·弗拉哈迪",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Nanook of the North",
+  "zh": "《北方的纳努克》",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Koyaanisqatsi: Life Out of Balance",
+  "zh": "《失衡生活》",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Godfrey Reggio",
+  "zh": "高弗雷·雷吉奥",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Ron Fricke",
+  "zh": "罗恩·福瑞克",
+  "book": "NC4",
+  "unit": 1
+ },
+ {
+  "name": "Tyler Jamieson",
+  "zh": "泰勒·贾米森",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Dmitry Itskov",
+  "zh": "德米特里·伊茨科夫",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Jiroemon Kimura",
+  "zh": "木村次郎右卫门",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Max Planck",
+  "zh": "马克斯·普朗克",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Frank Selak",
+  "zh": "弗兰克·塞拉克",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Croatia",
+  "zh": "克罗地亚",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Jacqueline King",
+  "zh": "杰奎琳·金 “The Road Not Taken” 《未选择的路》",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Robert Frost",
+  "zh": "罗伯特·弗罗斯特",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Massachusetts",
+  "zh": "马萨诸塞州",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Elinor White",
+  "zh": "埃莉诺·怀特",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Dartmouth College",
+  "zh": "达特茅斯学院",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Elliot",
+  "zh": "埃利奥特",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "Harvard University",
+  "zh": "哈佛大学",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "New Hampshire",
+  "zh": "新罕布什尔州",
+  "book": "NC4",
+  "unit": 2
+ },
+ {
+  "name": "the Strait of Hormuz",
+  "zh": "霍尔木兹海峡",
+  "book": "NC4",
+  "unit": 3
+ },
+ {
+  "name": "Aamir Mohammed",
+  "zh": "阿米尔·穆罕默德",
+  "book": "NC4",
+  "unit": 3
+ },
+ {
+  "name": "the National Museum of China",
+  "zh": "中国国家博物馆",
+  "book": "NC4",
+  "unit": 3
+ },
+ {
+  "name": "the Sichuan Basin",
+  "zh": "四川盆地",
+  "book": "NC4",
+  "unit": 3
+ },
+ {
+  "name": "the Changjiang River Delta",
+  "zh": "长江三角洲",
+  "book": "NC4",
+  "unit": 3
+ },
+ {
+  "name": "Bryan White",
+  "zh": "布赖恩·怀特",
+  "book": "NC4",
+  "unit": 3
+ },
+ {
+  "name": "Hong Kong",
+  "zh": "香港（中国特别行政区）",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "Stockholm",
+  "zh": "斯德哥尔摩",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "Damien Sutton",
+  "zh": "达米安·萨顿",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "Kelvin Doe",
+  "zh": "开尔文·杜",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "Sierra Leone",
+  "zh": "塞拉利昂",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "Sara Volz",
+  "zh": "萨拉·沃尔兹",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "the Research Science Institute",
+  "zh": "（麻省理工）科学研究 所项目",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "Kim Coraccio",
+  "zh": "金·科拉西奥",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "Graham Davies",
+  "zh": "格雷厄姆·戴维斯",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "the Chang’e Programme",
+  "zh": "嫦娥工程（中国月球探测工 程）",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "the relay satellite Queqiao",
+  "zh": "（嫦娥四号）中继星“鹊桥”",
+  "book": "NC4",
+  "unit": 4
+ },
+ {
+  "name": "Yutu",
+  "zh": "玉兔号月球车 the national honour of People’s Scientist “人民科学 家”国家荣誉称号 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "book": "NC4",
+  "unit": 4
+ }
+]

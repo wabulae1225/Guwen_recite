@@ -9,7 +9,7 @@
    **改完代码要把 VERSION 加一**，否则浏览器可能还在用旧缓存。
    ============================================================ */
 
-const VERSION = "v4";   /* v0.33：全部公式都过 KaTeX */
+const VERSION = "v5";   /* v0.35：英语模块第一轮（词汇手册 + 词组 + 不规则动词） */
 const CACHE = "xkfx-" + VERSION;
 
 /* 装机时就抓下来的东西。路径全用相对的——
@@ -28,6 +28,8 @@ const PRECACHE = [
   "./chinese/user.js",
   "./math/index.html",
   "./math/engine.js",
+  "./english/index.html",
+  "./english/data.js",
 
   /* 公式排版：KaTeX 本体 + mhchem（化学式）+ 全部字体。
      字体一起预缓存是为了断网时也能排版——20 个 woff2 合计约 254 KB。 */

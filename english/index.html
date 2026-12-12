@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英语词汇手册</title>
+
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#9E2B25">
+<link rel="icon" href="../icons/icon-192.png">
+<script src="../pwa.js" defer></script>
+<script src="data.js"></script>
+
+<style>
+:root{
+  --paper:#E8EBE6; --paper-card:#F3F5F1;
+  --ink:#23241F; --ink-soft:#6A6E66; --ink-faint:#9BA096;
+  --rule:#C6CABF; --cinnabar:#9E2B25; --cinnabar-soft:#C4726C;
+  --moss:#3F6B52; --gold:#8A6A1F;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --mono:"SF Mono","Menlo","Consolas","Noto Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:22px 16px 72px}
+
+header{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.seal{width:32px;height:32px;flex:none;background:var(--cinnabar);color:#F3F5F1;
+  font-family:var(--serif);font-size:19px;line-height:32px;text-align:center;border-radius:2px}
+h1{font-family:var(--serif);font-size:20px;font-weight:600;margin:0;letter-spacing:.08em}
+header .back{margin-left:auto;font-size:12.5px;color:var(--ink-soft);text-decoration:none}
+header .back:hover{color:var(--cinnabar)}
+
+/* 顶部模式栏 */
+.tabs{display:flex;border:1px solid var(--rule);border-radius:3px;margin-bottom:12px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;background:var(--paper-card);border:none;
+  border-right:1px solid var(--rule);padding:10px 13px;cursor:pointer;
+  font-family:var(--sans);font-size:13.5px;color:var(--ink-soft);white-space:nowrap}
+.tabs button:last-child{border-right:none}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper-card)}
+.tabs button[disabled]{color:var(--ink-faint);cursor:default;opacity:.55}
+.tabs button:focus-visible{outline:2px solid var(--cinnabar);outline-offset:-3px}
+
+/* 控制面板 */
+.opts{background:var(--paper-card);border:1px solid var(--rule);border-radius:3px;
+  padding:12px 14px;margin-bottom:14px}
+.search-row{display:flex;gap:8px;margin-bottom:10px}
+.search-row input{flex:1;background:#fff;border:1px solid var(--rule);border-radius:2px;
+  padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink)}
+.search-row input:focus{outline:2px solid var(--cinnabar);border-color:var(--cinnabar)}
+.optrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:3px}
+.field label{font-size:11.5px;color:var(--ink-soft)}
+select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6px 8px;
+  font-family:inherit;font-size:13.5px;color:var(--ink);min-width:96px}
+.stats-bar{margin-top:9px;padding-top:8px;border-top:1px solid rgba(198,202,191,.6);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft)}
+.stats-bar .spacer{flex:1}
+
+/* A-Z 索引栏 */
+.az{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:12px}
+.az button{background:var(--paper-card);border:1px solid var(--rule);border-radius:2px;
+  padding:3px 7px;font-family:var(--mono);font-size:12px;color:var(--ink-soft);cursor:pointer}
+.az button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.az button.on{background:var(--ink);color:var(--paper-card);border-color:var(--ink)}
+
+/* 通用按钮 */
+.btn{background:var(--paper-card);border:1px solid var(--rule);border-radius:2px;
+  padding:7px 12px;cursor:pointer;font-family:inherit;font-size:13.5px;color:var(--ink)}
+.btn:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+
+/* 单词卡片 */
+.card{background:var(--paper-card);border:1px solid var(--rule);border-radius:3px;
+  padding:20px 18px}
+.card-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}
+.headword{font-size:30px;font-weight:700;letter-spacing:.01em;color:var(--ink);line-height:1.2}
+.ipa{font-family:var(--mono);font-size:14.5px;color:var(--ink-soft)}
+.speak{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:3px 8px;
+  font-size:12px;color:var(--ink-soft);cursor:pointer}
+.speak:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.pos{font-style:italic;color:var(--cinnabar);font-size:14px;font-weight:600}
+
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;align-items:center}
+.tag{font-size:11px;padding:1.5px 6px;border-radius:2px;border:1px solid var(--rule);
+  color:var(--ink-soft);background:#fff}
+.tag.req{background:var(--cinnabar);color:#F3F5F1;border-color:var(--cinnabar)}
+.tag.sel{background:var(--moss);color:#F3F5F1;border-color:var(--moss)}
+.tag.hi{background:var(--gold);color:#F3F5F1;border-color:var(--gold)}
+.tag.cul{background:#5C4B7A;color:#F3F5F1;border-color:#5C4B7A}
+.meta-txt{font-size:12px;color:var(--ink-faint);margin-left:auto}
+
+.zh{font-size:16.5px;line-height:1.65;color:var(--ink);margin-bottom:6px}
+.en-def{font-size:13px;color:var(--ink-soft);line-height:1.5;margin-bottom:10px}
+.src-note{font-size:11.5px;color:var(--ink-faint)}
+
+.sec{margin-top:15px;padding-top:12px;border-top:1px dashed var(--rule)}
+.sec-title{font-size:12px;color:var(--ink-soft);letter-spacing:.06em;margin-bottom:7px;font-weight:600}
+
+/* 词形变化 */
+.forms-grid{display:flex;flex-wrap:wrap;gap:6px 10px}
+.form-chip{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:4px 9px;font-size:13.5px}
+.form-chip b{color:var(--cinnabar);font-weight:600}
+.form-chip span{color:var(--ink-faint);font-size:11.5px;margin-right:4px}
+
+/* 词组列表 */
+.ph-list{display:flex;flex-direction:column;gap:6px}
+.ph-item{background:#fff;border:1px solid rgba(198,202,191,.7);border-radius:2px;
+  padding:7px 10px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ph-item .p-en{font-weight:600;color:var(--ink)}
+.ph-item .p-zh{color:var(--ink-soft)}
+.ph-item .p-src{margin-left:auto;font-size:11px;color:var(--ink-faint)}
+
+/* 例句 */
+.ex-list{display:flex;flex-direction:column;gap:9px}
+.ex-item{background:#fff;border-left:3px solid var(--rule);padding:8px 11px;border-radius:0 2px 2px 0}
+.ex-item.tb{border-left-color:var(--moss)}
+.ex-item.dt{border-left-color:var(--gold)}
+.ex-en{font-size:14.5px;line-height:1.55;color:var(--ink)}
+.ex-en mark{background:#F7E5DF;color:var(--cinnabar);padding:0 2px;border-radius:2px;font-weight:600}
+.ex-zh{font-size:13px;color:var(--ink-soft);margin-top:3px}
+.ex-loc{font-size:11.5px;color:var(--ink-faint);margin-top:3px}
+
+/* 翻卡导航 */
+.nav-row{display:flex;align-items:center;gap:8px;margin-top:14px}
+.nav-row .pos-ind{flex:1;text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--ink-soft)}
+
+/* 列表模式 / 词组 / 不规则动词表 */
+.list-wrap{background:var(--paper-card);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.row-item{padding:10px 14px;border-bottom:1px solid rgba(198,202,191,.55);cursor:pointer;
+  display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.row-item:last-child{border-bottom:none}
+.row-item:hover{background:#fff}
+.row-item .rw{font-weight:600;font-size:15.5px;color:var(--ink)}
+.row-item .ripa{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint)}
+.row-item .rzh{font-size:13.5px;color:var(--ink-soft);flex:1;min-width:180px}
+.row-item .rmeta{font-size:11.5px;color:var(--ink-faint)}
+
+table.irr{width:100%;border-collapse:collapse;background:var(--paper-card);border:1px solid var(--rule);font-size:13.5px}
+table.irr th,table.irr td{padding:8px 10px;border-bottom:1px solid rgba(198,202,191,.6);text-align:left}
+table.irr th{background:var(--ink);color:var(--paper-card);font-weight:500;font-size:12.5px;position:sticky;top:0}
+table.irr tr:hover td{background:#fff;cursor:pointer}
+table.irr td.v{font-family:var(--mono);font-weight:600}
+table.irr td.v.hl{color:var(--cinnabar)}
+
+.empty{padding:36px 16px;text-align:center;color:var(--ink-soft);font-size:14px}
+.pager{display:flex;justify-content:center;gap:8px;padding:12px;border-top:1px solid var(--rule)}
+
+@media(max-width:480px){
+  .wrap{padding:16px 12px 60px}
+  .headword{font-size:25px}
+  table.irr{font-size:12.5px}
+  table.irr th,table.irr td{padding:6px 6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="seal">英</div>
+    <h1>英语词汇</h1>
+    <a class="back" href="../index.html">← 全部科目</a>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="words" aria-pressed="true">词汇手册</button>
+    <button data-tab="phrases" aria-pressed="false">词组与搭配</button>
+    <button data-tab="irregular" aria-pressed="false">不规则动词</button>
+    <button disabled title="第二轮建设">过词（待建）</button>
+    <button disabled title="第二轮建设">会不会用（待建）</button>
+    <button disabled title="第二轮建设">会不会拼（待建）</button>
+  </nav>
+
+  <!-- 词汇手册面板 -->
+  <section id="panel-words">
+    <div class="opts">
+      <div class="search-row">
+        <input id="q-word" type="search" placeholder="搜单词、变形（如 went）、中文释义或词组…" autocomplete="off">
+        <button class="btn" id="btn-clear-w">清空</button>
+      </div>
+      <div class="optrow">
+        <div class="field">
+          <label for="f-book">书册 / 单元</label>
+          <select id="f-book"></select>
+        </div>
+        <div class="field">
+          <label for="f-tag">分类标签</label>
+          <select id="f-tag">
+            <option value="">全部</option>
+            <option value="必修">必修词表</option>
+            <option value="选必">选必词表</option>
+            <option value="高频">课标外高频</option>
+            <option value="旁注">课文旁注</option>
+            <option value="高考">高考词</option>
+            <option value="基础">基础词</option>
+            <option value="人名">人名</option>
+            <option value="中国文化">中国文化词</option>
+            <option value="专有名词">专有名词</option>
+            <option value="__forms">仅看含变形</option>
+            <option value="__phrases">仅看含词组</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-sort">排序</label>
+          <select id="f-sort">
+            <option value="az">字母顺序 A→Z</option>
+            <option value="first">课本首次出现</option>
+            <option value="freq">出现次数（高→低）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-view">视图</label>
+          <select id="f-view">
+            <option value="card">卡片</option>
+            <option value="list">列表</option>
+          </select>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span id="w-summary">加载中…</span>
+        <span class="spacer"></span>
+        <button class="btn sm" id="btn-rand">随机一词</button>
+      </div>
+    </div>
+
+    <div class="az" id="az-bar"></div>
+    <div id="w-stage"></div>
+  </section>
+
+  <!-- 词组与搭配面板 -->
+  <section id="panel-phrases" hidden>
+    <div class="opts">
+      <div class="search-row">
+        <input id="q-phrase" type="search" placeholder="搜词组（如 over the moon, look forward to）或中文…" autocomplete="off">
+        <button class="btn" id="btn-clear-p">清空</button>
+      </div>
+      <div class="optrow">
+        <div class="field">
+          <label for="f-psrc">来源</label>
+          <select id="f-psrc">
+            <option value="">全部来源</option>
+            <option value="课本词表">课本词表 Phrases</option>
+            <option value="课本旁注">课文旁注</option>
+            <option value="动词句型">常见动词句型（to do / doing）</option>
+            <option value="ECDICT">正文命中词组</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-pbook">书册</label>
+          <select id="f-pbook"></select>
+        </div>
+      </div>
+      <div class="stats-bar"><span id="p-summary"></span></div>
+    </div>
+    <div id="p-stage"></div>
+  </section>
+
+  <!-- 不规则动词面板 -->
+  <section id="panel-irregular" hidden>
+    <div class="opts">
+      <div class="search-row">
+        <input id="q-irr" type="search" placeholder="搜动词原形、过去式、过去分词或中文（如 went / gone）…" autocomplete="off">
+        <button class="btn" id="btn-clear-i">清空</button>
+      </div>
+      <div class="stats-bar"><span id="i-summary"></span></div>
+    </div>
+    <div id="i-stage"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const DATA = window.EN_DATA;
+  if(!DATA){
+    document.getElementById("w-stage").innerHTML =
+      '<div class="card empty">未读取到 <code>english/data.js</code>，请确认文件与本页在同一目录。</div>';
+    return;
+  }
+
+  const FORM_NAMES = {
+    p:"过去式", d:"过去分词", i:"现在分词", "3":"第三人称单数",
+    s:"复数", r:"比较级", t:"最高级"
+  };
+  const BOOK_NAMES = {
+    C1:"必修一", C2:"必修二", C3:"必修三",
+    NC1:"选必一", NC2:"选必二", NC3:"选必三", NC4:"选必四"
+  };
+  const BOOK_RANK = Object.fromEntries(DATA.meta.books.map((b,i)=>[b,i]));
+
+  // 为快速搜索建立变形索引：每个词预生成可搜索文本（原形 + 变形 + 词组 + 中文）
+  const WORDS = DATA.words;
+  const wordIndex = new Map();
+  WORDS.forEach((w, idx) => {
+    wordIndex.set(w.w, idx);
+    const formVals = w.f ? Object.values(w.f) : [];
+    const seenVals = w.seen || [];
+    const phVals = w.ph ? w.ph.map(p => p.p) : [];
+    w._forms = new Set([w.w, ...formVals.map(s=>s.toLowerCase()), ...seenVals.map(s=>s.toLowerCase())]);
+    w._search = (w.w + " " + [...w._forms].join(" ") + " " + (w.zh||"") + " " + phVals.join(" ")).toLowerCase();
+    // 解析首次出现排序键
+    const m = (w.first||"").match(/^([A-Z]+\d)-U(\d)(?:\s+p\.(\d+))?/);
+    w._firstKey = m ? (BOOK_RANK[m[1]]*10000 + (+m[2])*1000 + (+(m[3]||999))) : 999999;
+  });
+
+  // 填充书册/单元下拉框
+  function fillBookSelect(sel, includeUnits){
+    let html = '<option value="">全部七册</option>';
+    for(const bk of DATA.meta.books){
+      html += `<option value="${bk}">${BOOK_NAMES[bk]} (${bk})</option>`;
+      if(includeUnits){
+        for(let u=1; u<=4; u++){
+          html += `<option value="${bk}-U${u}">　└ ${BOOK_NAMES[bk]} Unit ${u}</option>`;
+        }
+      }
+    }
+    sel.innerHTML = html;
+  }
+  fillBookSelect(document.getElementById("f-book"), true);
+  fillBookSelect(document.getElementById("f-pbook"), false);
+
+  // A-Z 索引栏
+  const azBar = document.getElementById("az-bar");
+  let azHtml = '<button data-l="" class="on">全部</button>';
+  for(let c=65; c<=90; c++){
+    const ch = String.fromCharCode(c);
+    azHtml += `<button data-l="${ch.toLowerCase()}">${ch}</button>`;
+  }
+  azBar.innerHTML = azHtml;
+
+  // 状态
+  let activeTab = "words";
+  let curLetter = "";
+  let filteredWords = WORDS;
+  let cardIdx = 0;
+  let listPage = 0;
+  let phrasePage = 0;
+  const PAGE_SIZE = 50;
+
+  function esc(s){
+    return String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  }
+
+  function highlightWord(sentence, wordObj){
+    const forms = [...wordObj._forms].filter(f => f.length >= 2).sort((a,b)=>b.length-a.length);
+    if(!forms.length) return esc(sentence);
+    const pat = new RegExp("\\b(" + forms.map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")\\b", "gi");
+    return esc(sentence).replace(pat, "<mark>$1</mark>");
+  }
+
+  function tagClass(t){
+    if(t==="必修") return "req";
+    if(t==="选必") return "sel";
+    if(t==="高频") return "hi";
+    if(t==="中国文化") return "cul";
+    return "";
+  }
+
+  function speakWord(text){
+    if(!window.speechSynthesis) return;
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB";
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  function applyWordFilter(){
+    const q = document.getElementById("q-word").value.trim().toLowerCase();
+    const bk = document.getElementById("f-book").value;
+    const tag = document.getElementById("f-tag").value;
+    const sort = document.getElementById("f-sort").value;
+
+    let res = WORDS.filter(w => {
+      if(curLetter && !w.w.startsWith(curLetter)) return false;
+      if(bk){
+        if(bk.includes("-U")){
+          if(!w.u || !w.u.includes(bk)) return false;
+        }else{
+          if(!w.u || !w.u.some(u => u.startsWith(bk+"-"))) return false;
+        }
+      }
+      if(tag){
+        if(tag === "__forms"){ if(!w.f || !Object.keys(w.f).length) return false; }
+        else if(tag === "__phrases"){ if(!w.ph || !w.ph.length) return false; }
+        else if(!w.tags || !w.tags.includes(tag)) return false;
+      }
+      if(q && !w._search.includes(q)) return false;
+      return true;
+    });
+
+    if(q){
+      // 精确匹配原形或变形的排最前面（搜 went 时 go 排第一）
+      res = res.slice().sort((a,b) => {
+        const ae = (a.w === q) ? 0 : (a._forms.has(q) ? 1 : (a.w.startsWith(q) ? 2 : 3));
+        const be = (b.w === q) ? 0 : (b._forms.has(q) ? 1 : (b.w.startsWith(q) ? 2 : 3));
+        if(ae !== be) return ae - be;
+        return a.w.localeCompare(b.w);
+      });
+    } else if(sort === "first"){
+      res = res.slice().sort((a,b) => a._firstKey - b._firstKey || a.w.localeCompare(b.w));
+    } else if(sort === "freq"){
+      res = res.slice().sort((a,b) => b.cnt - a.cnt || a.w.localeCompare(b.w));
+    }
+
+    filteredWords = res;
+    cardIdx = 0;
+    listPage = 0;
+    document.getElementById("w-summary").textContent =
+      `共 ${res.length} / ${WORDS.length} 词` + (bk ? `（${bk}）` : "");
+    renderWords();
+  }
+
+  function renderWords(){
+    const stage = document.getElementById("w-stage");
+    const view = document.getElementById("f-view").value;
+    if(!filteredWords.length){
+      stage.innerHTML = '<div class="card empty">没有符合条件的词。试试清空搜索或放宽筛选。</div>';
+      return;
+    }
+
+    if(view === "card"){
+      const w = filteredWords[cardIdx];
+      const tagsHtml = (w.tags||[]).map(t => `<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join("");
+
+      let formsHtml = "";
+      if(w.f && Object.keys(w.f).length){
+        const order = ["p","d","i","3","s","r","t"];
+        const chips = order.filter(k => w.f[k]).map(k =>
+          `<div class="form-chip"><span>${FORM_NAMES[k]}</span><b>${esc(w.f[k])}</b></div>`
+        ).join("");
+        const seenExtra = w.seen && w.seen.length ? `<div class="src-note" style="margin-top:6px">课本出现写法：${esc(w.seen.join(" / "))}</div>` : "";
+        formsHtml = `<div class="sec"><div class="sec-title">词形变化</div><div class="forms-grid">${chips}</div>${seenExtra}</div>`;
+      } else if(w.seen && w.seen.length > 1){
+        formsHtml = `<div class="sec"><div class="sec-title">课本出现写法</div><div class="src-note">${esc(w.seen.join(" / "))}</div></div>`;
+      }
+
+      let phHtml = "";
+      if(w.ph && w.ph.length){
+        phHtml = `<div class="sec"><div class="sec-title">词组与固定搭配（${w.ph.length}）</div><div class="ph-list">` +
+          w.ph.map(p => `<div class="ph-item"><span class="p-en">${esc(p.p)}</span><span class="p-zh">${esc(p.zh)}</span><span class="p-src">${esc(p.src)}</span></div>`).join("") +
+          `</div></div>`;
+      }
+
+      let txHtml = "";
+      if(w.tx && w.tx.length){
+        txHtml = `<div class="sec"><div class="sec-title">课文例句</div><div class="ex-list">` +
+          w.tx.map(e => `<div class="ex-item tb"><div class="ex-en">${highlightWord(e.en, w)}</div><div class="ex-loc">出处：${esc(e.loc)}</div></div>`).join("") +
+          `</div></div>`;
+      }
+
+      let dxHtml = "";
+      if(w.dx && w.dx.length){
+        dxHtml = `<div class="sec"><div class="sec-title">字典例句</div><div class="ex-list">` +
+          w.dx.map(e => `<div class="ex-item dt"><div class="ex-en">${highlightWord(e.en, w)}</div>` +
+            (e.zh ? `<div class="ex-zh">${esc(e.zh)}</div>` : "") +
+            `<div class="ex-loc">来源：${esc(e.src)}</div></div>`).join("") +
+          `</div></div>`;
+      }
+
+      const unitsTxt = (w.u && w.u.length) ? w.u.slice(0,8).join("、") + (w.u.length>8 ? ` 等 ${w.u.length} 单元` : "") : "";
+
+      stage.innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <span class="headword">${esc(w.w)}</span>
+            ${w.ipa ? `<span class="ipa">${esc(w.ipa)}</span>` : ""}
+            ${w.pos ? `<span class="pos">${esc(w.pos)}</span>` : ""}
+            <button class="speak" id="btn-speak" title="朗读单词">朗读</button>
+          </div>
+          <div class="tags">
+            ${tagsHtml}
+            <span class="meta-txt">出现 ${w.cnt} 次 · 首次 ${esc(w.first)}</span>
+          </div>
+          <div class="zh">${esc(w.zh)}</div>
+          ${w.en ? `<div class="en-def">${esc(w.en)}</div>` : ""}
+          <div class="src-note">释义来源：${esc(w.src)}${unitsTxt ? " · 分布：" + esc(unitsTxt) : ""}</div>
+          ${formsHtml}${phHtml}${txHtml}${dxHtml}
+        </div>
+        <div class="nav-row">
+          <button class="btn" id="btn-prev" ${cardIdx<=0?"disabled":""}>← 上一词</button>
+          <span class="pos-ind">${cardIdx+1} / ${filteredWords.length}</span>
+          <button class="btn" id="btn-next" ${cardIdx>=filteredWords.length-1?"disabled":""}>下一词 →</button>
+        </div>`;
+
+      document.getElementById("btn-speak").onclick = () => speakWord(w.w);
+      document.getElementById("btn-prev").onclick = () => { if(cardIdx>0){ cardIdx--; renderWords(); } };
+      document.getElementById("btn-next").onclick = () => { if(cardIdx<filteredWords.length-1){ cardIdx++; renderWords(); } };
+    } else {
+      const start = listPage * PAGE_SIZE;
+      const slice = filteredWords.slice(start, start + PAGE_SIZE);
+      const totalPages = Math.ceil(filteredWords.length / PAGE_SIZE);
+      stage.innerHTML = `<div class="list-wrap">` +
+        slice.map((w, i) => `
+          <div class="row-item" data-idx="${start+i}">
+            <span class="rw">${esc(w.w)}</span>
+            ${w.ipa ? `<span class="ripa">${esc(w.ipa)}</span>` : ""}
+            <span class="rzh">${esc(w.zh)}</span>
+            <span class="rmeta">${esc((w.tags||[]).slice(0,2).join("·"))} · ${w.cnt}次</span>
+          </div>`).join("") +
+        (totalPages > 1 ? `<div class="pager">
+          <button class="btn sm" id="lp-prev" ${listPage<=0?"disabled":""}>上一页</button>
+          <span style="font-size:12.5px;color:var(--ink-soft);line-height:28px">${listPage+1} / ${totalPages}</span>
+          <button class="btn sm" id="lp-next" ${listPage>=totalPages-1?"disabled":""}>下一页</button>
+        </div>` : "") + `</div>`;
+
+      stage.querySelectorAll(".row-item").forEach(el => {
+        el.onclick = () => {
+          cardIdx = +el.dataset.idx;
+          document.getElementById("f-view").value = "card";
+          renderWords();
+        };
+      });
+      const lp = document.getElementById("lp-prev");
+      const ln = document.getElementById("lp-next");
+      if(lp) lp.onclick = () => { listPage--; renderWords(); window.scrollTo(0,0); };
+      if(ln) ln.onclick = () => { listPage++; renderWords(); window.scrollTo(0,0); };
+    }
+  }
+
+  // 词组面板
+  function renderPhrases(){
+    const q = document.getElementById("q-phrase").value.trim().toLowerCase();
+    const src = document.getElementById("f-psrc").value;
+    const bk = document.getElementById("f-pbook").value;
+    const res = DATA.phrases.filter(p => {
+      if(src && p.src !== src) return false;
+      if(bk && (!p.u || !p.u.some(u => u.startsWith(bk+"-")))) return false;
+      if(q && !(p.p.toLowerCase().includes(q) || (p.zh||"").toLowerCase().includes(q))) return false;
+      return true;
+    });
+    document.getElementById("p-summary").textContent = `共 ${res.length} / ${DATA.phrases.length} 条词组与搭配`;
+    const stage = document.getElementById("p-stage");
+    if(!res.length){
+      stage.innerHTML = '<div class="card empty">没有匹配的词组。</div>';
+      return;
+    }
+    const start = phrasePage * PAGE_SIZE;
+    const slice = res.slice(start, start + PAGE_SIZE);
+    const totalPages = Math.ceil(res.length / PAGE_SIZE);
+    stage.innerHTML = `<div class="list-wrap">` +
+      slice.map(p => `
+        <div class="row-item" data-anchor="${esc(p.a)}">
+          <span class="rw">${esc(p.p)}</span>
+          <span class="rzh">${esc(p.zh)}</span>
+          <span class="rmeta">${esc(p.src)}${p.cnt ? " · "+p.cnt+"次" : ""}</span>
+          ${p.ex && p.ex[0] ? `<div style="width:100%;font-size:12.5px;color:var(--ink-soft);margin-top:3px">例：${esc(p.ex[0].en)} <span style="color:var(--ink-faint)">(${esc(p.ex[0].loc)})</span></div>` : ""}
+        </div>`).join("") +
+      (totalPages > 1 ? `<div class="pager">
+        <button class="btn sm" id="pp-prev" ${phrasePage<=0?"disabled":""}>上一页</button>
+        <span style="font-size:12.5px;color:var(--ink-soft);line-height:28px">${phrasePage+1} / ${totalPages}</span>
+        <button class="btn sm" id="pp-next" ${phrasePage>=totalPages-1?"disabled":""}>下一页</button>
+      </div>` : "") + `</div>`;
+
+    stage.querySelectorAll(".row-item").forEach(el => {
+      el.onclick = () => jumpToWord(el.dataset.anchor);
+    });
+    const pp = document.getElementById("pp-prev");
+    const pn = document.getElementById("pp-next");
+    if(pp) pp.onclick = () => { phrasePage--; renderPhrases(); window.scrollTo(0,0); };
+    if(pn) pn.onclick = () => { phrasePage++; renderPhrases(); window.scrollTo(0,0); };
+  }
+
+  // 不规则动词表
+  function renderIrregular(){
+    const q = document.getElementById("q-irr").value.trim().toLowerCase();
+    const res = DATA.irregular.filter(v => {
+      if(!q) return true;
+      return (v.base + " " + v.past + " " + v.pp + " " + v.ing + " " + (v.zh||"")).toLowerCase().includes(q);
+    });
+    document.getElementById("i-summary").textContent = `共 ${res.length} / ${DATA.irregular.length} 个不规则动词（点击任意行查看单词卡片）`;
+    const stage = document.getElementById("i-stage");
+    if(!res.length){
+      stage.innerHTML = '<div class="card empty">没有匹配的不规则动词。</div>';
+      return;
+    }
+    stage.innerHTML = `<table class="irr">
+      <thead><tr><th>原形</th><th>过去式</th><th>过去分词</th><th>-ing</th><th>中文释义</th></tr></thead>
+      <tbody>` +
+      res.map(v => `<tr data-w="${esc(v.base)}">
+        <td class="v">${esc(v.base)}</td>
+        <td class="v hl">${esc(v.past)}</td>
+        <td class="v hl">${esc(v.pp)}</td>
+        <td class="v">${esc(v.ing)}</td>
+        <td>${esc(v.zh)}</td>
+      </tr>`).join("") + `</tbody></table>`;
+    stage.querySelectorAll("tr[data-w]").forEach(tr => {
+      tr.onclick = () => jumpToWord(tr.dataset.w);
+    });
+  }
+
+  function jumpToWord(w){
+    if(!wordIndex.has(w)) return;
+    switchTab("words");
+    document.getElementById("q-word").value = "";
+    document.getElementById("f-book").value = "";
+    document.getElementById("f-tag").value = "";
+    curLetter = "";
+    azBar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.l === ""));
+    document.getElementById("f-view").value = "card";
+    applyWordFilter();
+    const idx = filteredWords.findIndex(x => x.w === w);
+    if(idx >= 0){ cardIdx = idx; renderWords(); }
+    window.scrollTo(0, 0);
+  }
+
+  function switchTab(tab){
+    activeTab = tab;
+    document.querySelectorAll("#tabs button[data-tab]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.tab === tab));
+    });
+    document.getElementById("panel-words").hidden = (tab !== "words");
+    document.getElementById("panel-phrases").hidden = (tab !== "phrases");
+    document.getElementById("panel-irregular").hidden = (tab !== "irregular");
+    if(tab === "phrases") renderPhrases();
+    if(tab === "irregular") renderIrregular();
+  }
+
+  // 事件绑定
+  document.querySelectorAll("#tabs button[data-tab]").forEach(b => {
+    b.onclick = () => switchTab(b.dataset.tab);
+  });
+  azBar.addEventListener("click", e => {
+    const b = e.target.closest("button[data-l]");
+    if(!b) return;
+    curLetter = b.dataset.l;
+    azBar.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    applyWordFilter();
+  });
+  document.getElementById("q-word").addEventListener("input", applyWordFilter);
+  document.getElementById("f-book").addEventListener("change", applyWordFilter);
+  document.getElementById("f-tag").addEventListener("change", applyWordFilter);
+  document.getElementById("f-sort").addEventListener("change", applyWordFilter);
+  document.getElementById("f-view").addEventListener("change", renderWords);
+  document.getElementById("btn-clear-w").onclick = () => {
+    document.getElementById("q-word").value = "";
+    applyWordFilter();
+  };
+  document.getElementById("btn-rand").onclick = () => {
+    if(!filteredWords.length) return;
+    cardIdx = Math.floor(Math.random() * filteredWords.length);
+    document.getElementById("f-view").value = "card";
+    renderWords();
+  };
+
+  document.getElementById("q-phrase").addEventListener("input", () => { phrasePage = 0; renderPhrases(); });
+  document.getElementById("f-psrc").addEventListener("change", () => { phrasePage = 0; renderPhrases(); });
+  document.getElementById("f-pbook").addEventListener("change", () => { phrasePage = 0; renderPhrases(); });
+  document.getElementById("btn-clear-p").onclick = () => {
+    document.getElementById("q-phrase").value = ""; phrasePage = 0; renderPhrases();
+  };
+
+  document.getElementById("q-irr").addEventListener("input", renderIrregular);
+  document.getElementById("btn-clear-i").onclick = () => {
+    document.getElementById("q-irr").value = ""; renderIrregular();
+  };
+
+  // 键盘左右键翻卡
+  document.addEventListener("keydown", e => {
+    if(activeTab !== "words" || document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "SELECT") return;
+    if(e.key === "ArrowLeft" && cardIdx > 0){ cardIdx--; renderWords(); }
+    if(e.key === "ArrowRight" && cardIdx < filteredWords.length - 1){ cardIdx++; renderWords(); }
+  });
+
+  applyWordFilter();
+})();
+</script>
+</body>
+</html>

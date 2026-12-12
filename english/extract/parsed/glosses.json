@@ -1,0 +1,3512 @@
+[
+ {
+  "word": "upload",
+  "phonetic": "/ˌʌpˈləʊd/",
+  "pos": "v.",
+  "zh": "上传",
+  "book": "C1",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "monster",
+  "phonetic": "/ˈmɒnstə(r)/",
+  "pos": "n.",
+  "zh": "怪物",
+  "book": "C1",
+  "unit": 1,
+  "page": 10
+ },
+ {
+  "word": "implement",
+  "phonetic": "/ˈɪmplɪment/",
+  "pos": "v.",
+  "zh": "实施；执行",
+  "book": "C1",
+  "unit": 1,
+  "page": 15
+ },
+ {
+  "word": "quiz",
+  "phonetic": "/kwɪz/",
+  "pos": "n.",
+  "zh": "小测验",
+  "book": "C1",
+  "unit": 1,
+  "page": 16
+ },
+ {
+  "word": "app",
+  "phonetic": "/æp/",
+  "pos": "n.",
+  "zh": "（计算机/ 手机的）应用程序",
+  "book": "C1",
+  "unit": 1,
+  "page": 16
+ },
+ {
+  "word": "migrant",
+  "phonetic": "/ˈmaɪɡrənt/",
+  "pos": "n.",
+  "zh": "（为工作）移居者",
+  "book": "C1",
+  "unit": 1,
+  "page": 18
+ },
+ {
+  "word": "hygiene",
+  "phonetic": "/ˈhaɪdʒiːn/",
+  "pos": "n.",
+  "zh": "卫生",
+  "book": "C1",
+  "unit": 1,
+  "page": 18
+ },
+ {
+  "word": "perspective",
+  "phonetic": "/pəˈspektɪv/",
+  "pos": "n.",
+  "zh": "观点；思考方法",
+  "book": "C1",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "perspective",
+  "phonetic": "/pəˈspektɪv/",
+  "pos": "n.",
+  "zh": "透视法",
+  "book": "C1",
+  "unit": 2,
+  "page": 32
+ },
+ {
+  "word": "Aborigine",
+  "phonetic": "/ˌæbəˈrɪdʒəni/",
+  "pos": "n.",
+  "zh": "澳大利亚土著",
+  "book": "C1",
+  "unit": 2,
+  "page": 40
+ },
+ {
+  "word": "pizza",
+  "phonetic": "/ˈpiːtsə/",
+  "pos": "n.",
+  "zh": "比萨饼",
+  "book": "C1",
+  "unit": 3,
+  "page": 45
+ },
+ {
+  "word": "burger",
+  "phonetic": "/ˈbɜːɡə(r)/",
+  "pos": "n.",
+  "zh": "汉堡包",
+  "book": "C1",
+  "unit": 3,
+  "page": 45
+ },
+ {
+  "word": "palm",
+  "phonetic": "/pɑːm/",
+  "pos": "n.",
+  "zh": "棕榈树",
+  "book": "C1",
+  "unit": 3,
+  "page": 50
+ },
+ {
+  "word": "plantation",
+  "phonetic": "/plɑːnˈteɪʃn/",
+  "pos": "n.",
+  "zh": "种植园，种植场",
+  "book": "C1",
+  "unit": 3,
+  "page": 50
+ },
+ {
+  "word": "Egyptian",
+  "phonetic": "/iˈdʒɪpʃn/",
+  "pos": "n.",
+  "zh": "埃及人",
+  "book": "C1",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "bubblegum",
+  "phonetic": "/ˈbʌblɡʌm/",
+  "pos": "n.",
+  "zh": "泡泡糖",
+  "book": "C1",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "fizzy drinks",
+  "phonetic": "/ˈfɪzi drɪŋks/",
+  "pos": "",
+  "zh": "碳酸饮料；汽水",
+  "book": "C1",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "NB",
+  "phonetic": "",
+  "pos": "",
+  "zh": "（拉丁语缩略语）注意，留心",
+  "book": "C1",
+  "unit": 3,
+  "page": 55
+ },
+ {
+  "word": "RSVP",
+  "phonetic": "",
+  "pos": "",
+  "zh": "（法语缩略语）请回复",
+  "book": "C1",
+  "unit": 3,
+  "page": 55
+ },
+ {
+  "word": "drawback",
+  "phonetic": "/ˈdrɔːbæk/",
+  "pos": "n.",
+  "zh": "缺点；不利条件",
+  "book": "C1",
+  "unit": 3,
+  "page": 57
+ },
+ {
+  "word": "courier",
+  "phonetic": "/ˈkʊriə(r)/",
+  "pos": "n.",
+  "zh": "快递员",
+  "book": "C1",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "ingredient",
+  "phonetic": "/ɪnˈɡriːdiənt/",
+  "pos": "n.",
+  "zh": "（尤指烹饪）材料",
+  "book": "C1",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "oven",
+  "phonetic": "/ˈʌvn/",
+  "pos": "n.",
+  "zh": "烤箱",
+  "book": "C1",
+  "unit": 4,
+  "page": 63
+ },
+ {
+  "word": "rationing",
+  "phonetic": "/ˈræʃənɪŋ/",
+  "pos": "n.",
+  "zh": "定量配给政策",
+  "book": "C1",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "tomb",
+  "phonetic": "/tuːm/",
+  "pos": "n.",
+  "zh": "坟墓",
+  "book": "C1",
+  "unit": 4,
+  "page": 76
+ },
+ {
+  "word": "pharaoh",
+  "phonetic": "/ˈfeərəʊ/",
+  "pos": "n.",
+  "zh": "法老（古埃及国王）",
+  "book": "C1",
+  "unit": 4,
+  "page": 76
+ },
+ {
+  "word": "ceremony",
+  "phonetic": "/ˈserəməni/",
+  "pos": "n.",
+  "zh": "典礼；仪式",
+  "book": "C1",
+  "unit": 4,
+  "page": 77
+ },
+ {
+  "word": "dopamine",
+  "phonetic": "/ˈdəʊpəmiːn/",
+  "pos": "n.",
+  "zh": "多巴胺",
+  "book": "C2",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "frontal cortex",
+  "phonetic": "/ˈfrʌntl ˈkɔːteks/",
+  "pos": "",
+  "zh": "（额叶）皮层",
+  "book": "C2",
+  "unit": 1,
+  "page": 10
+ },
+ {
+  "word": "thief",
+  "phonetic": "/θiːf/",
+  "pos": "n.",
+  "zh": "小偷",
+  "book": "C2",
+  "unit": 1,
+  "page": 14
+ },
+ {
+  "word": "inherit",
+  "phonetic": "/ɪnˈherɪt/",
+  "pos": "v.",
+  "zh": "经遗传获得",
+  "book": "C2",
+  "unit": 1,
+  "page": 17
+ },
+ {
+  "word": "gene",
+  "phonetic": "/dʒiːn/",
+  "pos": "n.",
+  "zh": "基因",
+  "book": "C2",
+  "unit": 1,
+  "page": 17
+ },
+ {
+  "word": "clown",
+  "phonetic": "/klaʊn/",
+  "pos": "n.",
+  "zh": "小丑",
+  "book": "C2",
+  "unit": 1,
+  "page": 18
+ },
+ {
+  "word": "ridiculous",
+  "phonetic": "/rɪˈdɪkjələs/",
+  "pos": "adj.",
+  "zh": "荒谬的；可笑的",
+  "book": "C2",
+  "unit": 1,
+  "page": 18
+ },
+ {
+  "word": "penguin",
+  "phonetic": "/ˈpeŋɡwɪn/",
+  "pos": "n.",
+  "zh": "企鹅",
+  "book": "C2",
+  "unit": 1,
+  "page": 21
+ },
+ {
+  "word": "hut",
+  "phonetic": "/hʌt/",
+  "pos": "n.",
+  "zh": "小屋",
+  "book": "C2",
+  "unit": 1,
+  "page": 21
+ },
+ {
+  "word": "expedition",
+  "phonetic": "/ˌekspəˈdɪʃn/",
+  "pos": "n.",
+  "zh": "探险；考察",
+  "book": "C2",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "Norwegian",
+  "phonetic": "/nɔːˈwiːdʒən/",
+  "pos": "adj.",
+  "zh": "挪威的；挪威人的",
+  "book": "C2",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "motorized sled",
+  "phonetic": "/ˈməʊtəraɪzd sled/",
+  "pos": "",
+  "zh": "机动雪橇",
+  "book": "C2",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "convert",
+  "phonetic": "/kənˈvɜːt/",
+  "pos": "v.",
+  "zh": "（使）转变，转换",
+  "book": "C2",
+  "unit": 2,
+  "page": 27
+ },
+ {
+  "word": "expel",
+  "phonetic": "/ɪkˈspel/",
+  "pos": "v.",
+  "zh": "把……开除（或除名）",
+  "book": "C2",
+  "unit": 2,
+  "page": 27
+ },
+ {
+  "word": "documentary",
+  "phonetic": "/ˌdɒkjuˈmentri/",
+  "pos": "n.",
+  "zh": "纪录片；纪实广播（或电视）节目",
+  "book": "C2",
+  "unit": 2,
+  "page": 31
+ },
+ {
+  "word": "dull",
+  "phonetic": "/dʌl/",
+  "pos": "adj.",
+  "zh": "枯燥无味的；沉闷的；无聊的",
+  "book": "C2",
+  "unit": 2,
+  "page": 31
+ },
+ {
+  "word": "dedicate",
+  "phonetic": "/ˈdedɪkeɪt/",
+  "pos": "v.",
+  "zh": "把……奉献给",
+  "book": "C2",
+  "unit": 2,
+  "page": 32
+ },
+ {
+  "word": "tag",
+  "phonetic": "/tæɡ/",
+  "pos": "n.",
+  "zh": "捉人（儿童游戏）",
+  "book": "C2",
+  "unit": 2,
+  "page": 35
+ },
+ {
+  "word": "dare",
+  "phonetic": "/deə(r)/",
+  "pos": "n.",
+  "zh": "激将（青少年游戏）",
+  "book": "C2",
+  "unit": 2,
+  "page": 35
+ },
+ {
+  "word": "jasmine",
+  "phonetic": "/ˈdʒæzmɪn/",
+  "pos": "n.",
+  "zh": "茉莉花",
+  "book": "C2",
+  "unit": 2,
+  "page": 40
+ },
+ {
+  "word": "multiply",
+  "phonetic": "/ˈmʌltɪplaɪ/",
+  "pos": "v.",
+  "zh": "成倍增加",
+  "book": "C2",
+  "unit": 3,
+  "page": 46
+ },
+ {
+  "word": "meanwhile",
+  "phonetic": "/ˈmiːnwaɪl/",
+  "pos": "adv.",
+  "zh": "与此同时",
+  "book": "C2",
+  "unit": 3,
+  "page": 47
+ },
+ {
+  "word": "entrepreneur",
+  "phonetic": "/ˌɒntrəprəˈnɜː(r)/",
+  "pos": "n.",
+  "zh": "创业者，企业家",
+  "book": "C2",
+  "unit": 3,
+  "page": 51
+ },
+ {
+  "word": "jewellery",
+  "phonetic": "/ˈdʒuːəlri/",
+  "pos": "n.",
+  "zh": "珠宝；首饰",
+  "book": "C2",
+  "unit": 3,
+  "page": 51
+ },
+ {
+  "word": "revolution",
+  "phonetic": "/ˌrevəˈluːʃn/",
+  "pos": "n.",
+  "zh": "巨变；大变革",
+  "book": "C2",
+  "unit": 3,
+  "page": 52
+ },
+ {
+  "word": "wipe",
+  "phonetic": "/waɪp/",
+  "pos": "v.",
+  "zh": "擦；拭",
+  "book": "C2",
+  "unit": 3,
+  "page": 52
+ },
+ {
+  "word": "the Sioux",
+  "phonetic": "/suː/",
+  "pos": "",
+  "zh": "苏人（美洲土著）",
+  "book": "C2",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "nightmare",
+  "phonetic": "/ˈnaɪtmeə(r)/",
+  "pos": "n.",
+  "zh": "噩梦",
+  "book": "C2",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "ribbon",
+  "phonetic": "/ˈrɪbən/",
+  "pos": "n.",
+  "zh": "带子；丝带",
+  "book": "C2",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "feather",
+  "phonetic": "/ˈfeðə(r)/",
+  "pos": "n.",
+  "zh": "羽毛",
+  "book": "C2",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "brainstorm",
+  "phonetic": "/ˈbreɪnstɔːm/",
+  "pos": "v.",
+  "zh": "头脑风暴",
+  "book": "C2",
+  "unit": 3,
+  "page": 54
+ },
+ {
+  "word": "enquiry",
+  "phonetic": "/ɪnˈkwaɪəri/",
+  "pos": "n.",
+  "zh": "询问；打听",
+  "book": "C2",
+  "unit": 3,
+  "page": 55
+ },
+ {
+  "word": "Norman",
+  "phonetic": "/ˈnɔːmən/",
+  "pos": "n.",
+  "zh": "诺曼人",
+  "book": "C2",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "Greek",
+  "phonetic": "/ɡriːk/",
+  "pos": "n.",
+  "zh": "希腊语",
+  "book": "C2",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "dialect",
+  "phonetic": "/ˈdaɪəlekt/",
+  "pos": "n.",
+  "zh": "方言",
+  "book": "C2",
+  "unit": 3,
+  "page": 59
+ },
+ {
+  "word": "excerpt",
+  "phonetic": "/ˈeksɜːpt/",
+  "pos": "n.",
+  "zh": "摘录；节选",
+  "book": "C2",
+  "unit": 4,
+  "page": 63
+ },
+ {
+  "word": "flesh",
+  "phonetic": "/fleʃ/",
+  "pos": "n.",
+  "zh": "肉",
+  "book": "C2",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "rip",
+  "phonetic": "/rɪp/",
+  "pos": "v.",
+  "zh": "撕裂",
+  "book": "C2",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "fishing spear",
+  "phonetic": "/spɪə(r)/",
+  "pos": "",
+  "zh": "鱼叉",
+  "book": "C2",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "humanity",
+  "phonetic": "/hjuːˈmænəti/",
+  "pos": "n.",
+  "zh": "人类",
+  "book": "C2",
+  "unit": 4,
+  "page": 66
+ },
+ {
+  "word": "yield",
+  "phonetic": "/jiːld/",
+  "pos": "n.",
+  "zh": "产量；产出",
+  "book": "C2",
+  "unit": 4,
+  "page": 69
+ },
+ {
+  "word": "hectare",
+  "phonetic": "/ˈhekteə(r)/",
+  "pos": "n.",
+  "zh": "公顷（土地丈量单位，等于1 万平方米）",
+  "book": "C2",
+  "unit": 4,
+  "page": 69
+ },
+ {
+  "word": "hybrid",
+  "phonetic": "/ˈhaɪbrɪd/",
+  "pos": "n.",
+  "zh": "杂交植物；杂种动物",
+  "book": "C2",
+  "unit": 4,
+  "page": 69
+ },
+ {
+  "word": "donor",
+  "phonetic": "/ˈdəʊnə(r)/",
+  "pos": "n.",
+  "zh": "捐赠者；捐赠机构",
+  "book": "C2",
+  "unit": 4,
+  "page": 69
+ },
+ {
+  "word": "commemorate",
+  "phonetic": "/kəˈmeməreɪt/",
+  "pos": "v.",
+  "zh": "纪念",
+  "book": "C2",
+  "unit": 4,
+  "page": 69
+ },
+ {
+  "word": "archaeology",
+  "phonetic": "/ˌɑːkiˈɒlədʒi/",
+  "pos": "n.",
+  "zh": "考古学",
+  "book": "C2",
+  "unit": 4,
+  "page": 70
+ },
+ {
+  "word": "internship",
+  "phonetic": "/ˈɪntɜːnʃɪp/",
+  "pos": "n.",
+  "zh": "（学生或毕业生的）实习期",
+  "book": "C2",
+  "unit": 4,
+  "page": 70
+ },
+ {
+  "word": "Dutch",
+  "phonetic": "/dʌtʃ/",
+  "pos": "adj.",
+  "zh": "荷兰的",
+  "book": "C2",
+  "unit": 4,
+  "page": 76
+ },
+ {
+  "word": "abacus",
+  "phonetic": "/ˈæbəkəs/",
+  "pos": "n.",
+  "zh": "算盘",
+  "book": "C2",
+  "unit": 4,
+  "page": 76
+ },
+ {
+  "word": "paralyse",
+  "phonetic": "/ˈpærəlaɪz/",
+  "pos": "v.",
+  "zh": "使麻痹；使瘫痪",
+  "book": "C2",
+  "unit": 4,
+  "page": 76
+ },
+ {
+  "word": "the rest is history",
+  "phonetic": "",
+  "pos": "",
+  "zh": "后来发生的事情众所周知",
+  "book": "C2",
+  "unit": 4,
+  "page": 76
+ },
+ {
+  "word": "shortcoming",
+  "phonetic": "/ˈʃɔːtkʌmɪŋ/",
+  "pos": "n.",
+  "zh": "缺点",
+  "book": "C2",
+  "unit": 4,
+  "page": 77
+ },
+ {
+  "word": "mentor",
+  "phonetic": "/ˈmentɔː(r)/",
+  "pos": "n.",
+  "zh": "导师；顾问",
+  "book": "C3",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "stop-motion",
+  "phonetic": "/stɒp ˈməʊʃn/",
+  "pos": "n.",
+  "zh": "定格拍摄",
+  "book": "C3",
+  "unit": 1,
+  "page": 17
+ },
+ {
+  "word": "animation",
+  "phonetic": "/ˌænɪˈmeɪʃn/",
+  "pos": "n.",
+  "zh": "动画片",
+  "book": "C3",
+  "unit": 1,
+  "page": 17
+ },
+ {
+  "word": "miniature",
+  "phonetic": "/ˈmɪnətʃə(r)/",
+  "pos": "adj.",
+  "zh": "微型的",
+  "book": "C3",
+  "unit": 1,
+  "page": 17
+ },
+ {
+  "word": "script",
+  "phonetic": "/skrɪpt/",
+  "pos": "n.",
+  "zh": "（电影）剧本",
+  "book": "C3",
+  "unit": 1,
+  "page": 19
+ },
+ {
+  "word": "thrilling",
+  "phonetic": "/ˈθrɪlɪŋ/",
+  "pos": "adj.",
+  "zh": "惊险的；紧张的；扣人心弦的",
+  "book": "C3",
+  "unit": 1,
+  "page": 19
+ },
+ {
+  "word": "genre",
+  "phonetic": "/ˈʒɒnrə/",
+  "pos": "n.",
+  "zh": "体裁",
+  "book": "C3",
+  "unit": 1,
+  "page": 20
+ },
+ {
+  "word": "polished round-grain rice",
+  "phonetic": "",
+  "pos": "",
+  "zh": "晚粳米",
+  "book": "C3",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "reunion",
+  "phonetic": "/ˌriːˈjuːniən/",
+  "pos": "n.",
+  "zh": "重逢；团聚",
+  "book": "C3",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "leaflet",
+  "phonetic": "/ˈliːflət/",
+  "pos": "n.  ( 宣传或广告)",
+  "zh": "小册子；散页印刷品；传单",
+  "book": "C3",
+  "unit": 2,
+  "page": 27
+ },
+ {
+  "word": "pile",
+  "phonetic": "/paɪl/",
+  "pos": "n.",
+  "zh": "堆",
+  "book": "C3",
+  "unit": 2,
+  "page": 27
+ },
+ {
+  "word": "litre",
+  "phonetic": "/ˈliːtə(r)/",
+  "pos": "n.",
+  "zh": "升",
+  "book": "C3",
+  "unit": 2,
+  "page": 28
+ },
+ {
+  "word": "tonne",
+  "phonetic": "/tʌn/",
+  "pos": "n.",
+  "zh": "吨",
+  "book": "C3",
+  "unit": 2,
+  "page": 28
+ },
+ {
+  "word": "duvet",
+  "phonetic": "/ˈduːveɪ/",
+  "pos": "n.",
+  "zh": "羽绒被",
+  "book": "C3",
+  "unit": 2,
+  "page": 33
+ },
+ {
+  "word": "Scandinavian",
+  "phonetic": "/ˌskændɪˈneɪviən/",
+  "pos": "adj.",
+  "zh": "斯堪的纳维亚的",
+  "book": "C3",
+  "unit": 2,
+  "page": 33
+ },
+ {
+  "word": "trainer",
+  "phonetic": "/ˈtreɪnə(r)/",
+  "pos": "n.",
+  "zh": "运动鞋; 便鞋",
+  "book": "C3",
+  "unit": 2,
+  "page": 33
+ },
+ {
+  "word": "Italian",
+  "phonetic": "/ɪˈtæliən/",
+  "pos": "n.",
+  "zh": "意大利人",
+  "book": "C3",
+  "unit": 2,
+  "page": 33
+ },
+ {
+  "word": "chicle",
+  "phonetic": "/ˈtʃɪkl/",
+  "pos": "n.",
+  "zh": "糖胶树胶( 用于制作口香糖)",
+  "book": "C3",
+  "unit": 2,
+  "page": 34
+ },
+ {
+  "word": "garage",
+  "phonetic": "/ˈɡærɑːʒ/",
+  "pos": "n.",
+  "zh": "车库",
+  "book": "C3",
+  "unit": 2,
+  "page": 34
+ },
+ {
+  "word": "parrot",
+  "phonetic": "/ˈpærət/",
+  "pos": "n.",
+  "zh": "鹦鹉",
+  "book": "C3",
+  "unit": 2,
+  "page": 34
+ },
+ {
+  "word": "coltan",
+  "phonetic": "/ˈkɒltæn/",
+  "pos": "n.  ( 矿)",
+  "zh": "钶钽铁矿",
+  "book": "C3",
+  "unit": 2,
+  "page": 35
+ },
+ {
+  "word": "gorilla",
+  "phonetic": "/ɡəˈrɪlə/",
+  "pos": "n.",
+  "zh": "大猩猩",
+  "book": "C3",
+  "unit": 2,
+  "page": 35
+ },
+ {
+  "word": "petition",
+  "phonetic": "/pəˈtɪʃn/",
+  "pos": "n.",
+  "zh": "请愿书",
+  "book": "C3",
+  "unit": 2,
+  "page": 35
+ },
+ {
+  "word": "pro",
+  "phonetic": "/prəʊ/",
+  "pos": "n.",
+  "zh": "有利条件；优势",
+  "book": "C3",
+  "unit": 2,
+  "page": 36
+ },
+ {
+  "word": "con",
+  "phonetic": "/kɒn/",
+  "pos": "n.",
+  "zh": "不利条件；弊端",
+  "book": "C3",
+  "unit": 2,
+  "page": 36
+ },
+ {
+  "word": "cocoa",
+  "phonetic": "/ˈkəʊkəʊ/",
+  "pos": "n.",
+  "zh": "可可树；可可粉",
+  "book": "C3",
+  "unit": 2,
+  "page": 37
+ },
+ {
+  "word": "tap",
+  "phonetic": "/tæp/",
+  "pos": "v.",
+  "zh": "轻敲；轻拍",
+  "book": "C3",
+  "unit": 2,
+  "page": 39
+ },
+ {
+  "word": "navigation",
+  "phonetic": "/ˌnævɪˈɡeɪʃn/",
+  "pos": "n.",
+  "zh": "导航；领航",
+  "book": "C3",
+  "unit": 2,
+  "page": 39
+ },
+ {
+  "word": "tractor",
+  "phonetic": "/ˈtræktə(r)/",
+  "pos": "n.",
+  "zh": "拖拉机; 牵引机;( 牵引式挂车的) 牵引车，拖车头",
+  "book": "C3",
+  "unit": 2,
+  "page": 40
+ },
+ {
+  "word": "drone",
+  "phonetic": "/drəʊn/",
+  "pos": "n.",
+  "zh": "无人驾驶飞机",
+  "book": "C3",
+  "unit": 2,
+  "page": 40
+ },
+ {
+  "word": "bombard",
+  "phonetic": "/bɒmˈbɑːd/",
+  "pos": "v.",
+  "zh": "提供过多信息",
+  "book": "C3",
+  "unit": 3,
+  "page": 45
+ },
+ {
+  "word": "complexion",
+  "phonetic": "/kəmˈplekʃn/",
+  "pos": "n.",
+  "zh": "面色；肤色；气色",
+  "book": "C3",
+  "unit": 3,
+  "page": 45
+ },
+ {
+  "word": "plump",
+  "phonetic": "/plʌmp/",
+  "pos": "adj.",
+  "zh": "丰腴的；微胖的",
+  "book": "C3",
+  "unit": 3,
+  "page": 46
+ },
+ {
+  "word": "stunning",
+  "phonetic": "/ˈstʌnɪŋ/",
+  "pos": "adj.",
+  "zh": "极有魅力的",
+  "book": "C3",
+  "unit": 3,
+  "page": 46
+ },
+ {
+  "word": "tattoo",
+  "phonetic": "/təˈtuː/",
+  "pos": "v.",
+  "zh": "给……文身",
+  "book": "C3",
+  "unit": 3,
+  "page": 46
+ },
+ {
+  "word": "pierce",
+  "phonetic": "/pɪəs/",
+  "pos": "v.",
+  "zh": "扎；刺破",
+  "book": "C3",
+  "unit": 3,
+  "page": 46
+ },
+ {
+  "word": "brace",
+  "phonetic": "/breɪs/",
+  "pos": "",
+  "zh": "(braces [pl.])n. （儿童）牙箍",
+  "book": "C3",
+  "unit": 3,
+  "page": 46
+ },
+ {
+  "word": "suntanned",
+  "phonetic": "/ˈsʌntænd/",
+  "pos": "adj.",
+  "zh": "晒得黝黑的",
+  "book": "C3",
+  "unit": 3,
+  "page": 50
+ },
+ {
+  "word": "zebra",
+  "phonetic": "/ˈzebrə/",
+  "pos": "n.",
+  "zh": "斑马",
+  "book": "C3",
+  "unit": 3,
+  "page": 51
+ },
+ {
+  "word": "stripe",
+  "phonetic": "/straɪp/",
+  "pos": "n.",
+  "zh": "条纹；线条",
+  "book": "C3",
+  "unit": 3,
+  "page": 51
+ },
+ {
+  "word": "modest",
+  "phonetic": "/ˈmɒdɪst/",
+  "pos": "adj.",
+  "zh": "谦虚的；谦逊的",
+  "book": "C3",
+  "unit": 3,
+  "page": 52
+ },
+ {
+  "word": "aggressive",
+  "phonetic": "/əˈɡresɪv/",
+  "pos": "adj.",
+  "zh": "富于攻击性的",
+  "book": "C3",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "conscious",
+  "phonetic": "/ˈkɒnʃəs/",
+  "pos": "adj.",
+  "zh": "有意识的",
+  "book": "C3",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "weird",
+  "phonetic": "/wɪəd/",
+  "pos": "adj.",
+  "zh": "奇异的；不寻常的",
+  "book": "C3",
+  "unit": 3,
+  "page": 55
+ },
+ {
+  "word": "tease",
+  "phonetic": "/tiːz/",
+  "pos": "v.",
+  "zh": "取笑；戏弄",
+  "book": "C3",
+  "unit": 3,
+  "page": 55
+ },
+ {
+  "word": "craft",
+  "phonetic": "/krɑːft/",
+  "pos": "n.",
+  "zh": "手艺；工艺",
+  "book": "C3",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "embroidery",
+  "phonetic": "/ɪmˈbrɔɪdəri/",
+  "pos": "n.",
+  "zh": "绣花；刺绣图案；刺绣品",
+  "book": "C3",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "phoenix",
+  "phonetic": "/ˈfiːnɪks/",
+  "pos": "n.",
+  "zh": "（传说中的）凤凰，长生鸟",
+  "book": "C3",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "epic",
+  "phonetic": "/ˈepɪk/",
+  "pos": "n.",
+  "zh": "史诗",
+  "book": "C3",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "handicraft",
+  "phonetic": "/ˈhændikrɑːft/",
+  "pos": "n.",
+  "zh": "手工艺品",
+  "book": "C3",
+  "unit": 4,
+  "page": 63
+ },
+ {
+  "word": "suntan",
+  "phonetic": "/ˈsʌntæn/",
+  "pos": "n.",
+  "zh": "晒黑",
+  "book": "C3",
+  "unit": 4,
+  "page": 63
+ },
+ {
+  "word": "resort",
+  "phonetic": "/rɪˈzɔːt/",
+  "pos": "n.",
+  "zh": "旅游胜地",
+  "book": "C3",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "lodge",
+  "phonetic": "/lɒdʒ/",
+  "pos": "n.",
+  "zh": "乡间小屋",
+  "book": "C3",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "scuba-diving",
+  "phonetic": "/ˈskuːbə daɪvɪŋ/",
+  "pos": "n.",
+  "zh": "戴水肺潜水",
+  "book": "C3",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "boutique",
+  "phonetic": "/buːˈtiːk/",
+  "pos": "n.",
+  "zh": "时装店；精品店",
+  "book": "C3",
+  "unit": 4,
+  "page": 68
+ },
+ {
+  "word": "polyglot",
+  "phonetic": "/ˈpɒliɡlɒt/",
+  "pos": "adj.",
+  "zh": "使用多种语言的",
+  "book": "C3",
+  "unit": 4,
+  "page": 68
+ },
+ {
+  "word": "armchair traveller",
+  "phonetic": "",
+  "pos": "n.",
+  "zh": "神游旅行者",
+  "book": "C3",
+  "unit": 4,
+  "page": 71
+ },
+ {
+  "word": "staycationer",
+  "phonetic": "/ˌsteɪˈkeɪʃnə(r)/",
+  "pos": "n.",
+  "zh": "在家中（或附近）度假的人",
+  "book": "C3",
+  "unit": 4,
+  "page": 71
+ },
+ {
+  "word": "globetrotting backpacker",
+  "phonetic": "",
+  "pos": "n.",
+  "zh": "环球旅行者",
+  "book": "C3",
+  "unit": 4,
+  "page": 71
+ },
+ {
+  "word": "tick",
+  "phonetic": "/tɪk/",
+  "pos": "v.",
+  "zh": "打上钩",
+  "book": "C3",
+  "unit": 4,
+  "page": 72
+ },
+ {
+  "word": "motel",
+  "phonetic": "/məʊˈtel/",
+  "pos": "n.",
+  "zh": "汽车旅馆",
+  "book": "C3",
+  "unit": 4,
+  "page": 73
+ },
+ {
+  "word": "waitress",
+  "phonetic": "/ˈweɪtrəs/",
+  "pos": "n.",
+  "zh": "（餐馆等的）女服务员",
+  "book": "C3",
+  "unit": 4,
+  "page": 73
+ },
+ {
+  "word": "gadget",
+  "phonetic": "/ˈɡædʒɪt/",
+  "pos": "n.",
+  "zh": "小器具；小装置",
+  "book": "NC1",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "prosperity",
+  "phonetic": "/prɒˈsperəti/",
+  "pos": "n.",
+  "zh": "成功；繁荣",
+  "book": "NC1",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "intangible",
+  "phonetic": "/ɪnˈtændʒəbl/",
+  "pos": "adj.",
+  "zh": "难以形容（或理解）的；不易度量的",
+  "book": "NC1",
+  "unit": 1,
+  "page": 10
+ },
+ {
+  "word": "endorphin",
+  "phonetic": "/enˈdɔːfɪn/",
+  "pos": "n.",
+  "zh": "内啡肽（内分泌激素，有",
+  "book": "NC1",
+  "unit": 1,
+  "page": 10
+ },
+ {
+  "word": "treadmill",
+  "phonetic": "/ˈtredmɪl/",
+  "pos": "n.",
+  "zh": "跑步机；走步机",
+  "book": "NC1",
+  "unit": 1,
+  "page": 15
+ },
+ {
+  "word": "self-esteem",
+  "phonetic": "/ˌself ɪˈstiːm/",
+  "pos": "n.",
+  "zh": "自尊（心）",
+  "book": "NC1",
+  "unit": 1,
+  "page": 17
+ },
+ {
+  "word": "obesity",
+  "phonetic": "/əʊˈbiːsəti/",
+  "pos": "n.",
+  "zh": "肥胖",
+  "book": "NC1",
+  "unit": 1,
+  "page": 21
+ },
+ {
+  "word": "soda",
+  "phonetic": "/ˈsəʊdə/",
+  "pos": "n.",
+  "zh": "苏打汽水（加果味，有时加入冰淇淋）",
+  "book": "NC1",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "epidemic",
+  "phonetic": "/ˌepɪˈdemɪk/",
+  "pos": "n.",
+  "zh": "流行病",
+  "book": "NC1",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "outlive",
+  "phonetic": "/ˌaʊtˈlɪv/",
+  "pos": "v.",
+  "zh": "比……活得长",
+  "book": "NC1",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "semicircle",
+  "phonetic": "/ˈsemisɜːkl/",
+  "pos": "n.",
+  "zh": "半圆形",
+  "book": "NC1",
+  "unit": 2,
+  "page": 27
+ },
+ {
+  "word": "malaria",
+  "phonetic": "/məˈleəriə/",
+  "pos": "n.",
+  "zh": "疟疾",
+  "book": "NC1",
+  "unit": 2,
+  "page": 28
+ },
+ {
+  "word": "flashmob",
+  "phonetic": "/ˈflæʃmɒb/",
+  "pos": "n.",
+  "zh": "快闪族",
+  "book": "NC1",
+  "unit": 2,
+  "page": 33
+ },
+ {
+  "word": "pavilion",
+  "phonetic": "/pəˈvɪliən/",
+  "pos": "n.  ( 公园中的)",
+  "zh": "亭，阁",
+  "book": "NC1",
+  "unit": 2,
+  "page": 35
+ },
+ {
+  "word": "exploitation",
+  "phonetic": "/ˌeksplɔɪˈteɪʃn/",
+  "pos": "n.",
+  "zh": "剥削",
+  "book": "NC1",
+  "unit": 2,
+  "page": 37
+ },
+ {
+  "word": "endangered",
+  "phonetic": "/ɪnˈdeɪndʒəd/",
+  "pos": "adj.",
+  "zh": "（动植物群落等）濒临灭绝的，濒危的",
+  "book": "NC1",
+  "unit": 2,
+  "page": 37
+ },
+ {
+  "word": "stationery",
+  "phonetic": "/ˈsteɪʃənri/",
+  "pos": "n.",
+  "zh": "文具",
+  "book": "NC1",
+  "unit": 2,
+  "page": 40
+ },
+ {
+  "word": "billboard",
+  "phonetic": "/ˈbɪlbɔːd/",
+  "pos": "n.",
+  "zh": "大幅广告牌",
+  "book": "NC1",
+  "unit": 3,
+  "page": 45
+ },
+ {
+  "word": "undercover",
+  "phonetic": "/ˌʌndəˈkʌvə(r)/",
+  "pos": "adj.",
+  "zh": "秘密工作的；暗中做的；私下进行的",
+  "book": "NC1",
+  "unit": 3,
+  "page": 46
+ },
+ {
+  "word": "deception",
+  "phonetic": "/dɪˈsepʃn/",
+  "pos": "n.",
+  "zh": "欺骗",
+  "book": "NC1",
+  "unit": 3,
+  "page": 49
+ },
+ {
+  "word": "receipt",
+  "phonetic": "/rɪˈsiːt/",
+  "pos": "n.",
+  "zh": "收据；收条",
+  "book": "NC1",
+  "unit": 3,
+  "page": 50
+ },
+ {
+  "word": "allowance",
+  "phonetic": "/əˈlaʊəns/",
+  "pos": "n.",
+  "zh": "津贴；补贴；补助",
+  "book": "NC1",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "refund",
+  "phonetic": "/rɪˈfʌnd/",
+  "pos": "v.",
+  "zh": "退还；退（款）/ˈriːfʌnd/ n. 退款",
+  "book": "NC1",
+  "unit": 3,
+  "page": 55
+ },
+ {
+  "word": "feast",
+  "phonetic": "/fiːst/",
+  "pos": "n.",
+  "zh": "盛宴；宴会",
+  "book": "NC1",
+  "unit": 3,
+  "page": 57
+ },
+ {
+  "word": "perfume",
+  "phonetic": "/ˈpɜːfjuːm/",
+  "pos": "n.",
+  "zh": "香水",
+  "book": "NC1",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "euro",
+  "phonetic": "/ˈjʊərəʊ/",
+  "pos": "n.",
+  "zh": "欧元（欧盟中某些国家的货币单位）",
+  "book": "NC1",
+  "unit": 3,
+  "page": 58
+ },
+ {
+  "word": "crunchy",
+  "phonetic": "/ˈkrʌntʃi/",
+  "pos": "adj.",
+  "zh": "爽脆的",
+  "book": "NC1",
+  "unit": 4,
+  "page": 63
+ },
+ {
+  "word": "umami",
+  "phonetic": "/uːˈmɑːmi/",
+  "pos": "n.",
+  "zh": "鲜味",
+  "book": "NC1",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "saliva",
+  "phonetic": "/səˈlaɪvə/",
+  "pos": "n.",
+  "zh": "唾液",
+  "book": "NC1",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "aroma",
+  "phonetic": "/əˈrəʊmə/",
+  "pos": "n.",
+  "zh": "香味",
+  "book": "NC1",
+  "unit": 4,
+  "page": 64
+ },
+ {
+  "word": "snail",
+  "phonetic": "/sneɪl/",
+  "pos": "n.",
+  "zh": "蜗牛",
+  "book": "NC1",
+  "unit": 4,
+  "page": 66
+ },
+ {
+  "word": "quench",
+  "phonetic": "/kwentʃ/",
+  "pos": "v.",
+  "zh": "止（渴）；解（渴）",
+  "book": "NC1",
+  "unit": 4,
+  "page": 66
+ },
+ {
+  "word": "plum",
+  "phonetic": "/plʌm/",
+  "pos": "n.",
+  "zh": "李子；梅子",
+  "book": "NC1",
+  "unit": 4,
+  "page": 66
+ },
+ {
+  "word": "ignorance",
+  "phonetic": "/ˈɪɡnərəns/",
+  "pos": "n.",
+  "zh": "无知",
+  "book": "NC1",
+  "unit": 4,
+  "page": 68
+ },
+ {
+  "word": "avalanche",
+  "phonetic": "/ˈævəlɑːnʃ/",
+  "pos": "n.",
+  "zh": "雪崩",
+  "book": "NC1",
+  "unit": 4,
+  "page": 69
+ },
+ {
+  "word": "torch",
+  "phonetic": "/tɔːtʃ/",
+  "pos": "n.",
+  "zh": "手电筒",
+  "book": "NC1",
+  "unit": 4,
+  "page": 75
+ },
+ {
+  "word": "underwear",
+  "phonetic": "/ˈʌndəweə(r)/",
+  "pos": "n.",
+  "zh": "内衣",
+  "book": "NC1",
+  "unit": 4,
+  "page": 75
+ },
+ {
+  "word": "snore",
+  "phonetic": "/snɔː(r)/",
+  "pos": "v.",
+  "zh": "打鼾； 打呼噜",
+  "book": "NC1",
+  "unit": 4,
+  "page": 75
+ },
+ {
+  "word": "livelihood",
+  "phonetic": "/ˈlaɪvlihʊd/",
+  "pos": "n.",
+  "zh": "生计",
+  "book": "NC2",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "shovel",
+  "phonetic": "/ˈʃʌvl/",
+  "pos": "n.",
+  "zh": "铲；铁铲",
+  "book": "NC2",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "internship",
+  "phonetic": "/ˈɪntɜːnʃɪp/",
+  "pos": "n.",
+  "zh": "实习",
+  "book": "NC2",
+  "unit": 1,
+  "page": 19
+ },
+ {
+  "word": "CV",
+  "phonetic": "/ˌsiːˈviː/",
+  "pos": "n.",
+  "zh": "个人简历",
+  "book": "NC2",
+  "unit": 1,
+  "page": 19
+ },
+ {
+  "word": "segregation",
+  "phonetic": "/ˌseɡrɪˈɡeɪʃn/",
+  "pos": "n.",
+  "zh": "隔离政策",
+  "book": "NC2",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "boycott",
+  "phonetic": "/ˈbɔɪkɒt/",
+  "pos": "v.",
+  "zh": "拒绝购买（或使用、参加）；抵制",
+  "book": "NC2",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "cyberbully",
+  "phonetic": "/ˈsaɪbəbʊli/",
+  "pos": "n.",
+  "zh": "网络欺凌者",
+  "book": "NC2",
+  "unit": 2,
+  "page": 28
+ },
+ {
+  "word": "accessory",
+  "phonetic": "/əkˈsesəri/",
+  "pos": "n.",
+  "zh": "附件；配件",
+  "book": "NC2",
+  "unit": 2,
+  "page": 35
+ },
+ {
+  "word": "clique",
+  "phonetic": "/kliːk/",
+  "pos": "n.",
+  "zh": "小团体；小集团",
+  "book": "NC2",
+  "unit": 2,
+  "page": 40
+ },
+ {
+  "word": "bleep",
+  "phonetic": "/bliːp/",
+  "pos": "v.",
+  "zh": "发出短促响亮的声音；发哔哔声",
+  "book": "NC2",
+  "unit": 2,
+  "page": 40
+ },
+ {
+  "word": "poetry slam",
+  "phonetic": "/slæm/",
+  "pos": "",
+  "zh": "诵诗擂台赛",
+  "book": "NC2",
+  "unit": 2,
+  "page": 40
+ },
+ {
+  "word": "prop",
+  "phonetic": "/prɒp/",
+  "pos": "n.",
+  "zh": "道具",
+  "book": "NC2",
+  "unit": 2,
+  "page": 40
+ },
+ {
+  "word": "monotonous",
+  "phonetic": "/məˈnɒtənəs/",
+  "pos": "adj.",
+  "zh": "单调乏味的",
+  "book": "NC2",
+  "unit": 2,
+  "page": 41
+ },
+ {
+  "word": "sonata",
+  "phonetic": "/səˈnɑːtə/",
+  "pos": "n.",
+  "zh": "奏鸣曲",
+  "book": "NC2",
+  "unit": 3,
+  "page": 45
+ },
+ {
+  "word": "midwife",
+  "phonetic": "/ˈmɪdwaɪf/",
+  "pos": "n.",
+  "zh": "助产士",
+  "book": "NC2",
+  "unit": 3,
+  "page": 45
+ },
+ {
+  "word": "concerto",
+  "phonetic": "/kənˈtʃɜːtəʊ/",
+  "pos": "n.",
+  "zh": "协奏曲",
+  "book": "NC2",
+  "unit": 3,
+  "page": 47
+ },
+ {
+  "word": "doodle",
+  "phonetic": "/ˈduːdl/",
+  "pos": "n.",
+  "zh": "乱涂的作品；乱涂乱画",
+  "book": "NC2",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "screenplay",
+  "phonetic": "/ˈskriːnpleɪ/",
+  "pos": "n.",
+  "zh": "剧本",
+  "book": "NC2",
+  "unit": 3,
+  "page": 55
+ },
+ {
+  "word": "playwright",
+  "phonetic": "/ˈpleɪraɪt/",
+  "pos": "n.",
+  "zh": "剧作家",
+  "book": "NC2",
+  "unit": 3,
+  "page": 55
+ },
+ {
+  "word": "deed",
+  "phonetic": "/diːd/",
+  "pos": "n.",
+  "zh": "行为；行动",
+  "book": "NC2",
+  "unit": 4,
+  "page": 63
+ },
+ {
+  "word": "storey",
+  "phonetic": "/ˈstɔːri/",
+  "pos": "n.",
+  "zh": "楼层",
+  "book": "NC2",
+  "unit": 4,
+  "page": 63
+ },
+ {
+  "word": "pneumonia",
+  "phonetic": "/njuːˈməʊniə/",
+  "pos": "n.",
+  "zh": "肺炎",
+  "book": "NC2",
+  "unit": 4,
+  "page": 63
+ },
+ {
+  "word": "ivy vine",
+  "phonetic": "/ˈaɪvi vaɪn/",
+  "pos": "",
+  "zh": "常春藤",
+  "book": "NC2",
+  "unit": 4,
+  "page": 63
+ },
+ {
+  "word": "compassionate",
+  "phonetic": "/kəmˈpæʃənət/",
+  "pos": "adj.",
+  "zh": "有同情心的",
+  "book": "NC2",
+  "unit": 4,
+  "page": 67
+ },
+ {
+  "word": "Pakistani",
+  "phonetic": "/ˈpækɪstænɪ/",
+  "pos": "adj.",
+  "zh": "巴基斯坦的 n. 巴基斯坦人",
+  "book": "NC2",
+  "unit": 4,
+  "page": 69
+ },
+ {
+  "word": "walrus",
+  "phonetic": "/ˈwɔːlrəs/",
+  "pos": "n.",
+  "zh": "海象",
+  "book": "NC3",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "subsistence",
+  "phonetic": "/səbˈsɪstəns/",
+  "pos": "n.",
+  "zh": "勉强维持生活",
+  "book": "NC3",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "ice floe",
+  "phonetic": "",
+  "pos": "",
+  "zh": "大片浮冰",
+  "book": "NC3",
+  "unit": 1,
+  "page": 10
+ },
+ {
+  "word": "bush plane",
+  "phonetic": "",
+  "pos": "",
+  "zh": "（执行边远偏僻地区运输任务的）小飞机",
+  "book": "NC3",
+  "unit": 1,
+  "page": 10
+ },
+ {
+  "word": "glacier",
+  "phonetic": "/ˈɡlæsiə(r)/",
+  "pos": "n.",
+  "zh": "冰川",
+  "book": "NC3",
+  "unit": 1,
+  "page": 15
+ },
+ {
+  "word": "icefall",
+  "phonetic": "/ˈaɪsfɔːl/",
+  "pos": "n.",
+  "zh": "（冰瀑布似的）冰川陡峭部分",
+  "book": "NC3",
+  "unit": 1,
+  "page": 15
+ },
+ {
+  "word": "yoga",
+  "phonetic": "/ˈjəʊɡə/",
+  "pos": "n.",
+  "zh": "瑜伽",
+  "book": "NC3",
+  "unit": 1,
+  "page": 16
+ },
+ {
+  "word": "maple",
+  "phonetic": "/ˈmeɪpl/",
+  "pos": "n.",
+  "zh": "槭树；枫树",
+  "book": "NC3",
+  "unit": 1,
+  "page": 19
+ },
+ {
+  "word": "ginkgo",
+  "phonetic": "/ˈɡɪŋkɡəʊ/",
+  "pos": "n.",
+  "zh": "银杏",
+  "book": "NC3",
+  "unit": 1,
+  "page": 19
+ },
+ {
+  "word": "outback",
+  "phonetic": "/ˈaʊtbæk/",
+  "pos": "n.",
+  "zh": "（澳大利亚的）内陆，内陆地区",
+  "book": "NC3",
+  "unit": 1,
+  "page": 21
+ },
+ {
+  "word": "lightning",
+  "phonetic": "/ˈlaɪtnɪŋ/",
+  "pos": "n.",
+  "zh": "闪电",
+  "book": "NC3",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "Tao Qian",
+  "phonetic": "",
+  "pos": "",
+  "zh": "(about 365–427): also known as Tao Yuanming in Chinese history, a poet during the era of the Eastern Jin Dynasty and",
+  "book": "NC3",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "hustle",
+  "phonetic": "/ˈhʌsl/",
+  "pos": "n.",
+  "zh": "忙碌喧嚣",
+  "book": "NC3",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "commotion",
+  "phonetic": "/kəˈməʊʃn/",
+  "pos": "n.",
+  "zh": "喧闹",
+  "book": "NC3",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "solitude",
+  "phonetic": "/ˈsɒlɪtjuːd/",
+  "pos": "n.",
+  "zh": "独处；独居",
+  "book": "NC3",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "mum",
+  "phonetic": "/mʌm/",
+  "pos": "n.  (chrysanthemum 的简称)",
+  "zh": "菊花",
+  "book": "NC3",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "gaze",
+  "phonetic": "/ɡeɪz/",
+  "pos": "v.",
+  "zh": "凝视",
+  "book": "NC3",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "defy",
+  "phonetic": "/dɪˈfaɪ/",
+  "pos": "v.",
+  "zh": "不可能；无法（解释、描绘等）",
+  "book": "NC3",
+  "unit": 1,
+  "page": 27
+ },
+ {
+  "word": "William Wordsworth",
+  "phonetic": "",
+  "pos": "",
+  "zh": "(1770–1850): English poet, often considered as a representative of English Romantic movement",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "o’er",
+  "phonetic": "/ɔː(r) /",
+  "pos": "prep.",
+  "zh": "在……上面 ( 为省略一个音节而将over 简化为o’er)",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "vale",
+  "phonetic": "/veɪl/",
+  "pos": "n.",
+  "zh": "山谷",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "daffodil",
+  "phonetic": "/ˈdæfədɪl/",
+  "pos": "n.",
+  "zh": "黄水仙",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "flutter",
+  "phonetic": "/ˈflʌtə(r)/",
+  "pos": "v.",
+  "zh": "飘动；颤动",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "twinkle",
+  "phonetic": "/ˈtwɪŋkl/",
+  "pos": "v.",
+  "zh": "闪耀；闪烁",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "the Milky Way",
+  "phonetic": "",
+  "pos": "",
+  "zh": "银河",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "bay",
+  "phonetic": "/beɪ/",
+  "pos": "n.",
+  "zh": "湖湾；海湾",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "toss",
+  "phonetic": "/tɒs/",
+  "pos": "v.",
+  "zh": "摇摆；摇动",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "sprightly",
+  "phonetic": "/ˈspraɪtli/",
+  "pos": "adj.",
+  "zh": "精力充沛的",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "glee",
+  "phonetic": "/ɡliː/",
+  "pos": "n.",
+  "zh": "高兴；欢喜",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "gay",
+  "phonetic": "/ɡeɪ/",
+  "pos": "adj. (old-fashioned)",
+  "zh": "开心的; 快乐的",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "jocund",
+  "phonetic": "/ˈdʒɒkənd/",
+  "pos": "adj.",
+  "zh": "欢乐的；愉快的",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "oft",
+  "phonetic": "/ɒft/",
+  "pos": "adv.  (old use)",
+  "zh": "时常(often)",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "couch",
+  "phonetic": "/kaʊtʃ/",
+  "pos": "n.",
+  "zh": "长沙发；长榻",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "bliss",
+  "phonetic": "/blɪs/",
+  "pos": "n.",
+  "zh": "极乐",
+  "book": "NC3",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "magnolia",
+  "phonetic": "/mæɡˈnəʊliə/",
+  "pos": "n.",
+  "zh": "木兰；木兰树",
+  "book": "NC3",
+  "unit": 1,
+  "page": 30
+ },
+ {
+  "word": "rustle",
+  "phonetic": "/ˈrʌsl/",
+  "pos": "v.",
+  "zh": "发出沙沙声",
+  "book": "NC3",
+  "unit": 1,
+  "page": 30
+ },
+ {
+  "word": "deceptive",
+  "phonetic": "/dɪˈseptɪv/",
+  "pos": "adj.",
+  "zh": "欺骗性的；误导的；骗人的",
+  "book": "NC3",
+  "unit": 2,
+  "page": 33
+ },
+ {
+  "word": "compulsive hoarder",
+  "phonetic": "",
+  "pos": "",
+  "zh": "强迫症式的囤积者",
+  "book": "NC3",
+  "unit": 2,
+  "page": 33
+ },
+ {
+  "word": "nomadic",
+  "phonetic": "/nəʊˈmædɪk/",
+  "pos": "adj.",
+  "zh": "游牧的；流浪的",
+  "book": "NC3",
+  "unit": 2,
+  "page": 34
+ },
+ {
+  "word": "clutter",
+  "phonetic": "/ˈklʌtə(r)/",
+  "pos": "n.",
+  "zh": "杂乱的东西( 尤指不需要的或无用的)；杂乱",
+  "book": "NC3",
+  "unit": 2,
+  "page": 34
+ },
+ {
+  "word": "endowment effect",
+  "phonetic": "",
+  "pos": "",
+  "zh": "禀赋效应（心理学术语，指个人一旦拥有某项物品，那么他对该物品价值的评价要比未拥有时高）",
+  "book": "NC3",
+  "unit": 2,
+  "page": 34
+ },
+ {
+  "word": "leftover",
+  "phonetic": "/ˈleftəʊvə(r)/",
+  "pos": "adj.",
+  "zh": "剩余的; 吃剩的; 未用完的",
+  "book": "NC3",
+  "unit": 2,
+  "page": 37
+ },
+ {
+  "word": "maid",
+  "phonetic": "/meɪd/",
+  "pos": "n.  ( 旅馆里的)",
+  "zh": "女服务员",
+  "book": "NC3",
+  "unit": 2,
+  "page": 39
+ },
+ {
+  "word": "tweed",
+  "phonetic": "/twiːd/",
+  "pos": "n.  ( 杂色)",
+  "zh": "粗花呢",
+  "book": "NC3",
+  "unit": 2,
+  "page": 44
+ },
+ {
+  "word": "encyclopaedic",
+  "phonetic": "/ɪnˌsaɪkləˈpiːdɪk/",
+  "pos": "adj.",
+  "zh": "百科全书的；百科知识的",
+  "book": "NC3",
+  "unit": 2,
+  "page": 45
+ },
+ {
+  "word": "pottery",
+  "phonetic": "/ˈpɒtəri/",
+  "pos": "n.",
+  "zh": "陶器",
+  "book": "NC3",
+  "unit": 2,
+  "page": 45
+ },
+ {
+  "word": "posture",
+  "phonetic": "/ˈpɒstʃə(r)/",
+  "pos": "n.",
+  "zh": "（坐立的）姿势",
+  "book": "NC3",
+  "unit": 3,
+  "page": 51
+ },
+ {
+  "word": "clumsy",
+  "phonetic": "/ˈklʌmzi/",
+  "pos": "adj.",
+  "zh": "笨拙的；不灵巧的",
+  "book": "NC3",
+  "unit": 3,
+  "page": 52
+ },
+ {
+  "word": "meditation",
+  "phonetic": "/ˌmedɪˈteɪʃn/",
+  "pos": "n.",
+  "zh": "冥想；沉思",
+  "book": "NC3",
+  "unit": 3,
+  "page": 52
+ },
+ {
+  "word": "liken",
+  "phonetic": "/ˈlaɪkən/",
+  "pos": "v.",
+  "zh": "把……比作",
+  "book": "NC3",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "conquer",
+  "phonetic": "/ˈkɒŋkə(r)/",
+  "pos": "v.",
+  "zh": "击败；战胜",
+  "book": "NC3",
+  "unit": 3,
+  "page": 55
+ },
+ {
+  "word": "clarification",
+  "phonetic": "/ˌklærəfɪˈkeɪʃn/",
+  "pos": "n.",
+  "zh": "阐明；解释",
+  "book": "NC3",
+  "unit": 3,
+  "page": 56
+ },
+ {
+  "word": "glitter",
+  "phonetic": "/ˈɡlɪtə(r)/",
+  "pos": "v.",
+  "zh": "闪亮；闪耀",
+  "book": "NC3",
+  "unit": 3,
+  "page": 60
+ },
+ {
+  "word": "inanimate",
+  "phonetic": "/ɪnˈænɪmət/",
+  "pos": "adj.",
+  "zh": "无生命的",
+  "book": "NC3",
+  "unit": 3,
+  "page": 63
+ },
+ {
+  "word": "dreary",
+  "phonetic": "/ˈdrɪəri/",
+  "pos": "adj.",
+  "zh": "沉闷的",
+  "book": "NC3",
+  "unit": 3,
+  "page": 64
+ },
+ {
+  "word": "dismally",
+  "phonetic": "/ˈdɪzməli/",
+  "pos": "adv.",
+  "zh": "忧郁地；惨淡地",
+  "book": "NC3",
+  "unit": 3,
+  "page": 64
+ },
+ {
+  "word": "overtake",
+  "phonetic": "/ˌəʊvəˈteɪk/",
+  "pos": "v.",
+  "zh": "突然发生；突然降临",
+  "book": "NC3",
+  "unit": 3,
+  "page": 64
+ },
+ {
+  "word": "O. Henry",
+  "phonetic": "",
+  "pos": "",
+  "zh": "(1862–1910): pen-name of the American writer William Sydney Porter, well known for writing short stories",
+  "book": "NC3",
+  "unit": 3,
+  "page": 68
+ },
+ {
+  "word": "on the beat",
+  "phonetic": "",
+  "pos": "",
+  "zh": "( 警察) 执勤巡逻",
+  "book": "NC3",
+  "unit": 3,
+  "page": 68
+ },
+ {
+  "word": "avenue",
+  "phonetic": "/ˈævənjuː/",
+  "pos": "n.",
+  "zh": "林荫道; 大街",
+  "book": "NC3",
+  "unit": 3,
+  "page": 68
+ },
+ {
+  "word": "depeople",
+  "phonetic": "",
+  "pos": "v.",
+  "zh": "古语，前缀de-, 表示“去掉；除",
+  "book": "NC3",
+  "unit": 3,
+  "page": 68
+ },
+ {
+  "word": "scarfpin",
+  "phonetic": "/ˈskɑːfpɪn/",
+  "pos": "n.",
+  "zh": "领带夹",
+  "book": "NC3",
+  "unit": 3,
+  "page": 68
+ },
+ {
+  "word": "chum",
+  "phonetic": "/tʃʌm/",
+  "pos": "n. (informal and old-fashioned )",
+  "zh": "哥们；好朋友",
+  "book": "NC3",
+  "unit": 3,
+  "page": 68
+ },
+ {
+  "word": "chap",
+  "phonetic": "/tʃæp/",
+  "pos": "n. (informal and old-fashioned )",
+  "zh": "小伙子；家伙",
+  "book": "NC3",
+  "unit": 3,
+  "page": 68
+ },
+ {
+  "word": "destiny",
+  "phonetic": "/ˈdestəni/",
+  "pos": "n.",
+  "zh": "命运",
+  "book": "NC3",
+  "unit": 3,
+  "page": 68
+ },
+ {
+  "word": "compete with some of the sharpest wits going to get my pile",
+  "phonetic": "",
+  "pos": "",
+  "zh": "与那些最聪明的人玩命才能搞到钱",
+  "book": "NC3",
+  "unit": 3,
+  "page": 69
+ },
+ {
+  "word": "twirl",
+  "phonetic": "/twɜːl/",
+  "pos": "v.",
+  "zh": "转动",
+  "book": "NC3",
+  "unit": 3,
+  "page": 69
+ },
+ {
+  "word": "call time on him sharp",
+  "phonetic": "",
+  "pos": "",
+  "zh": "过时不候",
+  "book": "NC3",
+  "unit": 3,
+  "page": 69
+ },
+ {
+  "word": "drizzle",
+  "phonetic": "/ˈdrɪzl/",
+  "pos": "n.",
+  "zh": "蒙蒙细雨",
+  "book": "NC3",
+  "unit": 3,
+  "page": 69
+ },
+ {
+  "word": "bully",
+  "phonetic": "/ˈbʊli/",
+  "pos": "adj. (spoken)",
+  "zh": "棒",
+  "book": "NC3",
+  "unit": 3,
+  "page": 69
+ },
+ {
+  "word": "moderately",
+  "phonetic": "/ˈmɒdərətli/",
+  "pos": "adv.",
+  "zh": "凑合（不算差）",
+  "book": "NC3",
+  "unit": 3,
+  "page": 69
+ },
+ {
+  "word": "submerge",
+  "phonetic": "/səbˈmɜːdʒ/",
+  "pos": "v.",
+  "zh": "埋（把脖子埋在衣领子里面）",
+  "book": "NC3",
+  "unit": 3,
+  "page": 69
+ },
+ {
+  "word": "glare",
+  "phonetic": "/ɡleə(r)/",
+  "pos": "n.",
+  "zh": "刺眼的光",
+  "book": "NC3",
+  "unit": 3,
+  "page": 69
+ },
+ {
+  "word": "scriptwriter",
+  "phonetic": "/ˈskrɪptraɪtə(r)/",
+  "pos": "n.",
+  "zh": "剧作家；编剧",
+  "book": "NC3",
+  "unit": 4,
+  "page": 76
+ },
+ {
+  "word": "fan fiction",
+  "phonetic": "",
+  "pos": "",
+  "zh": "同人小说（由某小说、电影的爱好者创作，人物取自原作，常",
+  "book": "NC3",
+  "unit": 4,
+  "page": 76
+ },
+ {
+  "word": "fortune",
+  "phonetic": "/ˈfɔːtʃuːn/",
+  "pos": "n.",
+  "zh": "大笔的财富",
+  "book": "NC3",
+  "unit": 4,
+  "page": 80
+ },
+ {
+  "word": "concise",
+  "phonetic": "/kənˈsaɪs/",
+  "pos": "adj.",
+  "zh": "简明的；简练的；简洁的",
+  "book": "NC3",
+  "unit": 4,
+  "page": 85
+ },
+ {
+  "word": "preface",
+  "phonetic": "/ˈprefəs/",
+  "pos": "n.",
+  "zh": "前言；序言",
+  "book": "NC3",
+  "unit": 4,
+  "page": 87
+ },
+ {
+  "word": "ruthless",
+  "phonetic": "/ˈruːθləs/",
+  "pos": "adj.",
+  "zh": "残酷无情的；残忍的",
+  "book": "NC3",
+  "unit": 4,
+  "page": 88
+ },
+ {
+  "word": "jealousy",
+  "phonetic": "/ˈdʒeləsi/",
+  "pos": "n.",
+  "zh": "忌妒",
+  "book": "NC3",
+  "unit": 4,
+  "page": 88
+ },
+ {
+  "word": "revenge",
+  "phonetic": "/rɪˈvendʒ/",
+  "pos": "n.",
+  "zh": "报复；复仇",
+  "book": "NC3",
+  "unit": 4,
+  "page": 88
+ },
+ {
+  "word": "adversity",
+  "phonetic": "/ədˈvɜːsəti/",
+  "pos": "n.",
+  "zh": "困境；逆境",
+  "book": "NC3",
+  "unit": 4,
+  "page": 89
+ },
+ {
+  "word": "tsunami",
+  "phonetic": "/tsuːˈnɑːmi/",
+  "pos": "n.",
+  "zh": "海啸",
+  "book": "NC4",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "quake",
+  "phonetic": "/kweɪk/",
+  "pos": "n.",
+  "zh": "地震",
+  "book": "NC4",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "overview",
+  "phonetic": "/ˈəʊvəvjuː/",
+  "pos": "n.",
+  "zh": "概况；概述",
+  "book": "NC4",
+  "unit": 1,
+  "page": 9
+ },
+ {
+  "word": "hoax",
+  "phonetic": "/həʊks/",
+  "pos": "n.",
+  "zh": "骗局",
+  "book": "NC4",
+  "unit": 1,
+  "page": 10
+ },
+ {
+  "word": "go viral",
+  "phonetic": "/ˈvaɪrəl/",
+  "pos": "",
+  "zh": "快速传播",
+  "book": "NC4",
+  "unit": 1,
+  "page": 10
+ },
+ {
+  "word": "cement",
+  "phonetic": "/sɪˈment/",
+  "pos": "n.",
+  "zh": "水泥",
+  "book": "NC4",
+  "unit": 1,
+  "page": 15
+ },
+ {
+  "word": "adrenaline",
+  "phonetic": "/əˈdrenəlɪn /",
+  "pos": "n.",
+  "zh": "肾上腺素",
+  "book": "NC4",
+  "unit": 1,
+  "page": 17
+ },
+ {
+  "word": "dumb",
+  "phonetic": "/dʌm /",
+  "pos": "adj.",
+  "zh": "愚蠢的",
+  "book": "NC4",
+  "unit": 1,
+  "page": 19
+ },
+ {
+  "word": "Generation Z Z",
+  "phonetic": "",
+  "pos": "",
+  "zh": "世代，西方国家泛指“95 后”",
+  "book": "NC4",
+  "unit": 1,
+  "page": 19
+ },
+ {
+  "word": "fly-on-the-wall",
+  "phonetic": "",
+  "pos": "adj.",
+  "zh": "写实的",
+  "book": "NC4",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "drama-documentary",
+  "phonetic": "",
+  "pos": "adj.",
+  "zh": "戏剧纪录片的",
+  "book": "NC4",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "hard-hitting",
+  "phonetic": "",
+  "pos": "adj.",
+  "zh": "直言不讳的",
+  "book": "NC4",
+  "unit": 1,
+  "page": 22
+ },
+ {
+  "word": "Stephen Butler Leacock",
+  "phonetic": "",
+  "pos": "",
+  "zh": "(1869–1944): a Canadian writer, famous for writing stories of light humour",
+  "book": "NC4",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "notion",
+  "phonetic": "/ˈnəʊʃn/",
+  "pos": "n.",
+  "zh": "想法；观点",
+  "book": "NC4",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "for our sake",
+  "phonetic": "",
+  "pos": "",
+  "zh": "为了我们的缘故",
+  "book": "NC4",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "Xmas Christmas",
+  "phonetic": "",
+  "pos": "",
+  "zh": "的缩写",
+  "book": "NC4",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "motto",
+  "phonetic": "/ˈmɒtəʊ/",
+  "pos": "n.",
+  "zh": "格言；箴言",
+  "book": "NC4",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "four-in-hand silk tie",
+  "phonetic": "",
+  "pos": "",
+  "zh": "四手结丝绸领带（四手结是最简单的打领带方法，适用于较窄的",
+  "book": "NC4",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "bonnet",
+  "phonetic": "/ˈbɒnɪt/",
+  "pos": "n.   ( 旧式)",
+  "zh": "女童帽或者女士帽子（带子系于下巴）",
+  "book": "NC4",
+  "unit": 1,
+  "page": 26
+ },
+ {
+  "word": "reckon on",
+  "phonetic": "",
+  "pos": "",
+  "zh": "料到；指望",
+  "book": "NC4",
+  "unit": 1,
+  "page": 27
+ },
+ {
+  "word": "plain",
+  "phonetic": "/pleɪn/",
+  "pos": "adj.",
+  "zh": "明白无误的",
+  "book": "NC4",
+  "unit": 1,
+  "page": 27
+ },
+ {
+  "word": "plug away",
+  "phonetic": "",
+  "pos": "",
+  "zh": "坚持不懈地做（尤指困难的事情）",
+  "book": "NC4",
+  "unit": 1,
+  "page": 27
+ },
+ {
+  "word": "racket",
+  "phonetic": "/ˈrækɪt/",
+  "pos": "n.",
+  "zh": "喧哗；吵闹",
+  "book": "NC4",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "verandah",
+  "phonetic": "/vəˈrændə/",
+  "pos": "n.  ( 房屋底层有顶半敞的)",
+  "zh": "游廊",
+  "book": "NC4",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "specimen",
+  "phonetic": "/ˈspesɪmən/",
+  "pos": "n.",
+  "zh": "样品；样本；标本",
+  "book": "NC4",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "spare herself",
+  "phonetic": "",
+  "pos": "",
+  "zh": "让她自己免除（劳累）",
+  "book": "NC4",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "humour her",
+  "phonetic": "",
+  "pos": "",
+  "zh": "迁就她（遂了她的心愿）",
+  "book": "NC4",
+  "unit": 1,
+  "page": 28
+ },
+ {
+  "word": "eternity",
+  "phonetic": "/ɪˈtɜːnəti/",
+  "pos": "n.",
+  "zh": "永生；永恒",
+  "book": "NC4",
+  "unit": 2,
+  "page": 35
+ },
+ {
+  "word": "CEO",
+  "phonetic": "",
+  "pos": "",
+  "zh": "(chief executive officer) 总裁；首席执行官",
+  "book": "NC4",
+  "unit": 2,
+  "page": 35
+ },
+ {
+  "word": "status quo",
+  "phonetic": "/ˌsteɪtəs ˈkwəʊ/",
+  "pos": "n.",
+  "zh": "现状",
+  "book": "NC4",
+  "unit": 2,
+  "page": 36
+ },
+ {
+  "word": "quantum",
+  "phonetic": "/ˈkwɒntəm/",
+  "pos": "n.",
+  "zh": "量子",
+  "book": "NC4",
+  "unit": 2,
+  "page": 36
+ },
+ {
+  "word": "nimble",
+  "phonetic": "/ˈnɪmbl/",
+  "pos": "adj.",
+  "zh": "灵活的；敏捷的",
+  "book": "NC4",
+  "unit": 2,
+  "page": 39
+ },
+ {
+  "word": "hypothetical",
+  "phonetic": "/ˌhaɪpəˈθetɪkl/",
+  "pos": "adj.",
+  "zh": "假设的；假定的",
+  "book": "NC4",
+  "unit": 2,
+  "page": 41
+ },
+ {
+  "word": "lottery",
+  "phonetic": "/ˈlɒtəri/",
+  "pos": "n.",
+  "zh": "抽彩给奖法",
+  "book": "NC4",
+  "unit": 2,
+  "page": 41
+ },
+ {
+  "word": "shot",
+  "phonetic": "/ʃɒt/",
+  "pos": "n.",
+  "zh": "投篮；射门",
+  "book": "NC4",
+  "unit": 2,
+  "page": 42
+ },
+ {
+  "word": "albeit",
+  "phonetic": "/ˌɔːlˈbiːɪt/",
+  "pos": "conj.",
+  "zh": "尽管；虽然",
+  "book": "NC4",
+  "unit": 2,
+  "page": 45
+ },
+ {
+  "word": "dusk",
+  "phonetic": "/dʌsk/",
+  "pos": "n.",
+  "zh": "黄昏",
+  "book": "NC4",
+  "unit": 2,
+  "page": 45
+ },
+ {
+  "word": "catwalk",
+  "phonetic": "/ˈkætwɔːk/",
+  "pos": "n.",
+  "zh": "（时装表演时供模特儿用的）狭长表演台，T 形台",
+  "book": "NC4",
+  "unit": 2,
+  "page": 45
+ },
+ {
+  "word": "diverge",
+  "phonetic": "/daɪˈvɜːdʒ/",
+  "pos": "v.",
+  "zh": "分开",
+  "book": "NC4",
+  "unit": 2,
+  "page": 47
+ },
+ {
+  "word": "undergrowth",
+  "phonetic": "/ˈʌndəɡrəʊθ/",
+  "pos": "n.",
+  "zh": "林木下的灌木丛",
+  "book": "NC4",
+  "unit": 2,
+  "page": 47
+ },
+ {
+  "word": "tread",
+  "phonetic": "/tred/",
+  "pos": "v.",
+  "zh": "（trod, trodden）踩；踏",
+  "book": "NC4",
+  "unit": 2,
+  "page": 47
+ },
+ {
+  "word": "grasshopper",
+  "phonetic": "/ˈɡrɑːshɒpə(r)/",
+  "pos": "n.",
+  "zh": "蝗虫；蚱蜢；蚂蚱",
+  "book": "NC4",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "fin",
+  "phonetic": "/fɪn/",
+  "pos": "n.",
+  "zh": "（鱼的）鳍",
+  "book": "NC4",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "agonizing",
+  "phonetic": "/ˈæɡənaɪzɪŋ/",
+  "pos": "adj.",
+  "zh": "使人十分痛苦的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 53
+ },
+ {
+  "word": "delicacy",
+  "phonetic": "/ˈdelɪkəsi/",
+  "pos": "n.",
+  "zh": "佳肴",
+  "book": "NC4",
+  "unit": 3,
+  "page": 54
+ },
+ {
+  "word": "ranching",
+  "phonetic": "/ˈrɑːntʃɪŋ/",
+  "pos": "n.",
+  "zh": "牧场经营",
+  "book": "NC4",
+  "unit": 3,
+  "page": 60
+ },
+ {
+  "word": "stain",
+  "phonetic": "/steɪn/",
+  "pos": "n.",
+  "zh": "污点；污渍",
+  "book": "NC4",
+  "unit": 3,
+  "page": 60
+ },
+ {
+  "word": "livestock",
+  "phonetic": "/ˈlaɪvstɒk/",
+  "pos": "n.",
+  "zh": "牲畜",
+  "book": "NC4",
+  "unit": 3,
+  "page": 61
+ },
+ {
+  "word": "spider",
+  "phonetic": "/ˈspaɪdə(r)/",
+  "pos": "n.",
+  "zh": "蜘蛛",
+  "book": "NC4",
+  "unit": 3,
+  "page": 61
+ },
+ {
+  "word": "beetle",
+  "phonetic": "/ˈbiːtl/",
+  "pos": "n.",
+  "zh": "甲虫",
+  "book": "NC4",
+  "unit": 3,
+  "page": 61
+ },
+ {
+  "word": "GM",
+  "phonetic": "",
+  "pos": "",
+  "zh": "(genetically modified) 转基因的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 61
+ },
+ {
+  "word": "the Changjiang River Delta",
+  "phonetic": "/ˈdeltə/",
+  "pos": "",
+  "zh": "长江三角洲",
+  "book": "NC4",
+  "unit": 3,
+  "page": 62
+ },
+ {
+  "word": "mugwort",
+  "phonetic": "/ˈmʌɡwɜːt/",
+  "pos": "n.",
+  "zh": "艾蒿；艾叶",
+  "book": "NC4",
+  "unit": 3,
+  "page": 65
+ },
+ {
+  "word": "hustle and bustle",
+  "phonetic": "",
+  "pos": "",
+  "zh": "忙碌喧嚣",
+  "book": "NC4",
+  "unit": 3,
+  "page": 65
+ },
+ {
+  "word": "queue",
+  "phonetic": "/kjuː/",
+  "pos": "n.",
+  "zh": "队列 v. 排队",
+  "book": "NC4",
+  "unit": 3,
+  "page": 65
+ },
+ {
+  "word": "foodie",
+  "phonetic": "/ˈfuːdi/",
+  "pos": "n.",
+  "zh": "美食家",
+  "book": "NC4",
+  "unit": 3,
+  "page": 66
+ },
+ {
+  "word": "yummy-looking",
+  "phonetic": "/ˈjʌmi ˈlʊkɪŋ/",
+  "pos": "adj.",
+  "zh": "看上去很好吃的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 66
+ },
+ {
+  "word": "virtuous",
+  "phonetic": "/ˈvɜːtʃuəs/",
+  "pos": "adj.",
+  "zh": "品行端正的；",
+  "book": "NC4",
+  "unit": 3,
+  "page": 66
+ },
+ {
+  "word": "red bean paste",
+  "phonetic": "/peɪst/",
+  "pos": "",
+  "zh": "赤豆泥；红豆沙",
+  "book": "NC4",
+  "unit": 3,
+  "page": 66
+ },
+ {
+  "word": "egg yolk",
+  "phonetic": "/jəʊk/",
+  "pos": "",
+  "zh": "蛋黄",
+  "book": "NC4",
+  "unit": 3,
+  "page": 66
+ },
+ {
+  "word": "sesame",
+  "phonetic": "/ˈsesəmi/",
+  "pos": "n.",
+  "zh": "芝麻",
+  "book": "NC4",
+  "unit": 3,
+  "page": 66
+ },
+ {
+  "word": "porridge",
+  "phonetic": "/ˈpɒrɪdʒ/",
+  "pos": "n.",
+  "zh": "粥",
+  "book": "NC4",
+  "unit": 3,
+  "page": 67
+ },
+ {
+  "word": "Katherine Mansfield",
+  "phonetic": "",
+  "pos": "",
+  "zh": "(1888–1923): a New Zealand-born British writer, famous for writing short stories of psychological conflicts",
+  "book": "NC4",
+  "unit": 3,
+  "page": 70
+ },
+ {
+  "word": "cottage",
+  "phonetic": "/ˈkɒtɪdʒ/",
+  "pos": "n.",
+  "zh": "小屋",
+  "book": "NC4",
+  "unit": 3,
+  "page": 70
+ },
+ {
+  "word": "carter",
+  "phonetic": "/ˈkɑːtə(r)/",
+  "pos": "n.",
+  "zh": "马车夫",
+  "book": "NC4",
+  "unit": 3,
+  "page": 70
+ },
+ {
+  "word": "extravagant",
+  "phonetic": "/ɪkˈstrævəɡənt/",
+  "pos": "adj.",
+  "zh": "不切实际的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 70
+ },
+ {
+  "word": "lane",
+  "phonetic": "/leɪn/",
+  "pos": "n.",
+  "zh": "（乡间）小路",
+  "book": "NC4",
+  "unit": 3,
+  "page": 70
+ },
+ {
+  "word": "ferociously",
+  "phonetic": "/fəˈrəʊʃəsli/",
+  "pos": "adv.",
+  "zh": "猛烈地",
+  "book": "NC4",
+  "unit": 3,
+  "page": 71
+ },
+ {
+  "word": "coo",
+  "phonetic": "/kuː/",
+  "pos": "v.",
+  "zh": "轻声地说道",
+  "book": "NC4",
+  "unit": 3,
+  "page": 71
+ },
+ {
+  "word": "choke",
+  "phonetic": "/tʃəʊk/",
+  "pos": "v.",
+  "zh": "（哭泣时的）哽咽",
+  "book": "NC4",
+  "unit": 3,
+  "page": 71
+ },
+ {
+  "word": "plead",
+  "phonetic": "/pliːd/",
+  "pos": "v.",
+  "zh": "哀求",
+  "book": "NC4",
+  "unit": 3,
+  "page": 71
+ },
+ {
+  "word": "look such a picture",
+  "phonetic": "",
+  "pos": "",
+  "zh": "看上去真好看",
+  "book": "NC4",
+  "unit": 3,
+  "page": 71
+ },
+ {
+  "word": "spoil everyone’s enjoyment",
+  "phonetic": "",
+  "pos": "",
+  "zh": "坏了大家的兴致",
+  "book": "NC4",
+  "unit": 3,
+  "page": 71
+ },
+ {
+  "word": "marquee",
+  "phonetic": "/mɑːˈkiː/",
+  "pos": "n.",
+  "zh": "（大型活动用的）大帐篷",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "stroll",
+  "phonetic": "/strəʊl/",
+  "pos": "v.",
+  "zh": "散步",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "striking",
+  "phonetic": "/ˈstraɪkɪŋ/",
+  "pos": "adj.",
+  "zh": "漂亮的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "glowing",
+  "phonetic": "/ˈɡləʊɪŋ/",
+  "pos": "adj.",
+  "zh": "神采奕奕的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "round up",
+  "phonetic": "",
+  "pos": "",
+  "zh": "收拾（东西）",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "beastly",
+  "phonetic": "/ˈbiːstli/",
+  "pos": "adj.",
+  "zh": "令人不快的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "tactless",
+  "phonetic": "/ˈtæktlɪs/",
+  "pos": "adj.",
+  "zh": "没有策略的；鲁莽的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "scraps",
+  "phonetic": "/skræps/",
+  "pos": "n. ( 剩下来的)",
+  "zh": "零零碎碎的食品",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "heap",
+  "phonetic": "/hiːp/",
+  "pos": "v.",
+  "zh": "装（满）",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "dusky",
+  "phonetic": "/ˈdʌski/",
+  "pos": "adj.",
+  "zh": "昏暗的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 72
+ },
+ {
+  "word": "tinkle",
+  "phonetic": "/ˈtɪŋkl/",
+  "pos": "v.",
+  "zh": "发出叮当声",
+  "book": "NC4",
+  "unit": 3,
+  "page": 73
+ },
+ {
+  "word": "crushed grass",
+  "phonetic": "",
+  "pos": "",
+  "zh": "遭踩踏的草地",
+  "book": "NC4",
+  "unit": 3,
+  "page": 73
+ },
+ {
+  "word": "lass",
+  "phonetic": "/læs/",
+  "pos": "n. ( 口语)",
+  "zh": "姑娘",
+  "book": "NC4",
+  "unit": 3,
+  "page": 73
+ },
+ {
+  "word": "puff up",
+  "phonetic": "",
+  "pos": "",
+  "zh": "鼓起来；肿起来",
+  "book": "NC4",
+  "unit": 3,
+  "page": 73
+ },
+ {
+  "word": "swollen eyes",
+  "phonetic": "",
+  "pos": "",
+  "zh": "（哭）肿了的眼睛",
+  "book": "NC4",
+  "unit": 3,
+  "page": 73
+ },
+ {
+  "word": "brush past",
+  "phonetic": "",
+  "pos": "",
+  "zh": "擦身而过",
+  "book": "NC4",
+  "unit": 3,
+  "page": 73
+ },
+ {
+  "word": "There’s nothing to show",
+  "phonetic": "",
+  "pos": "",
+  "zh": "一点也看不出（死人的样子）",
+  "book": "NC4",
+  "unit": 3,
+  "page": 73
+ },
+ {
+  "word": "marvel",
+  "phonetic": "/ˈmɑːvl/",
+  "pos": "n.",
+  "zh": "奇迹",
+  "book": "NC4",
+  "unit": 3,
+  "page": 74
+ },
+ {
+  "word": "content",
+  "phonetic": "/kənˈtent/",
+  "pos": "adj.",
+  "zh": "满意的；满足的",
+  "book": "NC4",
+  "unit": 3,
+  "page": 74
+ },
+ {
+  "word": "slender",
+  "phonetic": "/ˈslendə(r)/",
+  "pos": "adj.",
+  "zh": "微薄的；不足的",
+  "book": "NC4",
+  "unit": 4,
+  "page": 77
+ },
+ {
+  "word": "slogan",
+  "phonetic": "/ˈsləʊɡən/",
+  "pos": "n.",
+  "zh": "标语；口号",
+  "book": "NC4",
+  "unit": 4,
+  "page": 78
+ },
+ {
+  "word": "handset",
+  "phonetic": "/ˈhændset/",
+  "pos": "n.",
+  "zh": "电话听筒",
+  "book": "NC4",
+  "unit": 4,
+  "page": 78
+ },
+ {
+  "word": "AR",
+  "phonetic": "",
+  "pos": "",
+  "zh": "(augmented /ɔːɡˈmentɪd/reality) 增强现实",
+  "book": "NC4",
+  "unit": 4,
+  "page": 78
+ },
+ {
+  "word": "headset",
+  "phonetic": "/ˈhedset/",
+  "pos": "n. ( 尤指带麦克风的)",
+  "zh": "头戴式受话器，耳机",
+  "book": "NC4",
+  "unit": 4,
+  "page": 78
+ },
+ {
+  "word": "GMO",
+  "phonetic": "",
+  "pos": "",
+  "zh": "(genetically modified organism) 转基因有机体",
+  "book": "NC4",
+  "unit": 4,
+  "page": 86
+ },
+ {
+  "word": "portability",
+  "phonetic": "/ˌpɔːtəˈbɪləti/",
+  "pos": "n.",
+  "zh": "可携带；轻便",
+  "book": "NC4",
+  "unit": 4,
+  "page": 87
+ },
+ {
+  "word": "princess",
+  "phonetic": "/ˌprɪnˈses/",
+  "pos": "n.",
+  "zh": "公主；王妃",
+  "book": "NC4",
+  "unit": 4,
+  "page": 89
+ },
+ {
+  "word": "altitude",
+  "phonetic": "/ˈæltɪtjuːd/",
+  "pos": "n.",
+  "zh": "海拔高度",
+  "book": "NC4",
+  "unit": 4,
+  "page": 90
+ },
+ {
+  "word": "rover",
+  "phonetic": "/ˈrəʊvə(r)/",
+  "pos": "n.",
+  "zh": "月球车",
+  "book": "NC4",
+  "unit": 4,
+  "page": 90
+ },
+ {
+  "word": "laurels",
+  "phonetic": "/ˈlɒrəls/",
+  "pos": "n. (pl.)",
+  "zh": "荣誉；赞誉；荣耀",
+  "book": "NC4",
+  "unit": 4,
+  "page": 90
+ },
+ {
+  "word": "asteroid",
+  "phonetic": "/ˈæstərɔɪd/",
+  "pos": "n.",
+  "zh": "小行星",
+  "book": "NC4",
+  "unit": 4,
+  "page": 91
+ }
+]
