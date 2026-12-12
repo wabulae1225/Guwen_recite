@@ -2813,3 +2813,10 @@ AI 写了完整的执行方案与验收标准（含两个小问题：词族第�
   4. **不规则动词专项**：给原形默写过去式 / 过去分词。
 - 可选扩展（按使用者此前备注「之后再说」）：派生词 word family、四级/六级词表对照。
 - 物理、化学、生物三科仍待建。
+
+
+### 补记 v0.35.1：修复上线后 `/english/index.html` 404
+
+- **使用者反馈**：「现在我点开英语是404」（附截图 `wabulae1225.github.io/Guwen_recite/english/index.html`）。
+- **原因**：[`.github/workflows/pages.yml`](.github/workflows/pages.yml) 采用白名单拷贝到 `_site/`（故意排除教材 PDF、`tools/`、`extract/`），v0.35 漏了把 `english/index.html` 和 `english/data.js` 加进白名单。
+- **修复**：在 `pages.yml` 里新建 `_site/english` 并只拷 `english/index.html` 和 `english/data.js`（七册 PDF 不挂出）。推 `main` 后等 Actions 部署完成，实测线上返回 HTTP 200。

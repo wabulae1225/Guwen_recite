@@ -32,7 +32,7 @@ jobs:
       - name: 挑出要发布的文件
         run: |
           set -e
-          mkdir -p _site/chinese _site/math _site/icons _site/vendor
+          mkdir -p _site/chinese _site/math _site/english _site/icons _site/vendor
 
           # 根目录：科目壳和 PWA 三件套
           cp index.html pwa.js sw.js manifest.webmanifest favicon.ico _site/
@@ -45,6 +45,9 @@ jobs:
 
           # 数学：页面和题目生成器
           cp math/index.html math/engine.js _site/math/
+
+          # 英语：只要页面和语料，不要七册 PDF、tools/、extract/
+          cp english/index.html english/data.js _site/english/
 
           # 公式排版：KaTeX（本体 + mhchem + 字体），约 576 KB
           cp -r vendor/katex _site/vendor/
