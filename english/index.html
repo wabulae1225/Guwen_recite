@@ -74,10 +74,13 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .btn:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
 .btn:disabled{opacity:.4;cursor:default}
 .btn.sm{padding:4px 9px;font-size:12.5px}
+.linkbtn{background:none;border:none;color:var(--ink-soft);cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;font-size:12px;font-family:inherit;padding:0;margin-left:8px}
+.linkbtn:hover{color:var(--cinnabar)}
 
 /* 单词卡片 */
 .card{background:var(--paper-card);border:1px solid var(--rule);border-radius:3px;
-  padding:20px 18px}
+  padding:22px 20px}
 .card-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}
 .headword{font-size:30px;font-weight:700;letter-spacing:.01em;color:var(--ink);line-height:1.2}
 .ipa{font-family:var(--mono);font-size:14.5px;color:var(--ink-soft)}
@@ -86,7 +89,7 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .speak:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
 .pos{font-style:italic;color:var(--cinnabar);font-size:14px;font-weight:600}
 
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;align-items:center}
 .tag{font-size:11px;padding:1.5px 6px;border-radius:2px;border:1px solid var(--rule);
   color:var(--ink-soft);background:#fff}
 .tag.req{background:var(--cinnabar);color:#F3F5F1;border-color:var(--cinnabar)}
@@ -95,12 +98,20 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .tag.cul{background:#5C4B7A;color:#F3F5F1;border-color:#5C4B7A}
 .meta-txt{font-size:12px;color:var(--ink-faint);margin-left:auto}
 
-.zh{font-size:16.5px;line-height:1.65;color:var(--ink);margin-bottom:6px}
-.en-def{font-size:13px;color:var(--ink-soft);line-height:1.5;margin-bottom:10px}
-.src-note{font-size:11.5px;color:var(--ink-faint)}
+/* 释义区 */
+.def-block{background:#fff;border:1px solid rgba(198,202,191,.7);border-radius:2px;padding:12px 14px}
+.zh{font-size:16.5px;line-height:1.65;color:var(--ink)}
+.en-def{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-top:6px;padding-top:6px;
+  border-top:1px dashed rgba(198,202,191,.65)}
+.en-def .esrc{font-size:11px;color:var(--ink-faint);margin-right:6px;
+  border:1px solid var(--rule);border-radius:2px;padding:0 4px}
+.src-note{font-size:11.5px;color:var(--ink-faint);margin-top:8px}
 
-.sec{margin-top:15px;padding-top:12px;border-top:1px dashed var(--rule)}
-.sec-title{font-size:12px;color:var(--ink-soft);letter-spacing:.06em;margin-bottom:7px;font-weight:600}
+.sec{margin-top:16px;padding-top:13px;border-top:1px dashed var(--rule)}
+.sec-title{font-size:12px;color:var(--ink-soft);letter-spacing:.06em;margin-bottom:8px;font-weight:600;
+  display:flex;align-items:center;gap:6px}
+.sec-title .badge{font-size:10.5px;font-weight:400;padding:1px 5px;border-radius:2px;
+  border:1px solid var(--rule);color:var(--ink-faint)}
 
 /* 词形变化 */
 .forms-grid{display:flex;flex-wrap:wrap;gap:6px 10px}
@@ -111,20 +122,27 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 /* 词组列表 */
 .ph-list{display:flex;flex-direction:column;gap:6px}
 .ph-item{background:#fff;border:1px solid rgba(198,202,191,.7);border-radius:2px;
-  padding:7px 10px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+  padding:7px 11px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .ph-item .p-en{font-weight:600;color:var(--ink)}
 .ph-item .p-zh{color:var(--ink-soft)}
 .ph-item .p-src{margin-left:auto;font-size:11px;color:var(--ink-faint)}
 
-/* 例句 */
-.ex-list{display:flex;flex-direction:column;gap:9px}
-.ex-item{background:#fff;border-left:3px solid var(--rule);padding:8px 11px;border-radius:0 2px 2px 0}
-.ex-item.tb{border-left-color:var(--moss)}
-.ex-item.dt{border-left-color:var(--gold)}
-.ex-en{font-size:14.5px;line-height:1.55;color:var(--ink)}
-.ex-en mark{background:#F7E5DF;color:var(--cinnabar);padding:0 2px;border-radius:2px;font-weight:600}
-.ex-zh{font-size:13px;color:var(--ink-soft);margin-top:3px}
-.ex-loc{font-size:11.5px;color:var(--ink-faint);margin-top:3px}
+/* 课本原文段落（仿语文模块 .para：上下文淡墨灰，本句深墨黑，目标词朱砂红） */
+.para-list{display:flex;flex-direction:column;gap:10px}
+.para-box{background:#fff;border-left:2.5px solid var(--moss);padding:11px 14px;border-radius:0 2px 2px 0}
+.para-box.ref{border-left-color:var(--rule);background:#FAFBF9}
+.para-text{font-size:14.5px;line-height:1.8;color:var(--ink-faint);word-break:break-word}
+.para-text .here{color:var(--ink)}
+.para-text .here mark,.ex-en mark{background:#F7E5DF;color:var(--cinnabar);padding:0 2.5px;border-radius:2px;font-weight:600}
+.para-meta{font-size:11.5px;color:var(--ink-faint);margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.para-meta .rd-pill{color:var(--moss);border:1px solid rgba(63,107,82,.35);padding:0 5px;border-radius:2px;font-size:10.5px}
+
+/* 字典例句 */
+.ex-list{display:flex;flex-direction:column;gap:8px}
+.ex-item{background:#fff;border-left:2.5px solid var(--gold);padding:9px 12px;border-radius:0 2px 2px 0}
+.ex-en{font-size:14.5px;line-height:1.6;color:var(--ink)}
+.ex-zh{font-size:13.5px;color:var(--ink-soft);margin-top:4px;line-height:1.55}
+.ex-loc{font-size:11.5px;color:var(--ink-faint);margin-top:4px}
 
 /* 翻卡导航 */
 .nav-row{display:flex;align-items:center;gap:8px;margin-top:14px}
@@ -153,6 +171,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
 
 @media(max-width:480px){
   .wrap{padding:16px 12px 60px}
+  .card{padding:17px 14px}
   .headword{font-size:25px}
   table.irr{font-size:12.5px}
   table.irr th,table.irr td{padding:6px 6px}
@@ -291,8 +310,8 @@ table.irr td.v.hl{color:var(--cinnabar)}
     NC1:"选必一", NC2:"选必二", NC3:"选必三", NC4:"选必四"
   };
   const BOOK_RANK = Object.fromEntries(DATA.meta.books.map((b,i)=>[b,i]));
+  const PARAS = DATA.paras || [];
 
-  // 为快速搜索建立变形索引：每个词预生成可搜索文本（原形 + 变形 + 词组 + 中文）
   const WORDS = DATA.words;
   const wordIndex = new Map();
   WORDS.forEach((w, idx) => {
@@ -301,13 +320,11 @@ table.irr td.v.hl{color:var(--cinnabar)}
     const seenVals = w.seen || [];
     const phVals = w.ph ? w.ph.map(p => p.p) : [];
     w._forms = new Set([w.w, ...formVals.map(s=>s.toLowerCase()), ...seenVals.map(s=>s.toLowerCase())]);
-    w._search = (w.w + " " + [...w._forms].join(" ") + " " + (w.zh||"") + " " + phVals.join(" ")).toLowerCase();
-    // 解析首次出现排序键
+    w._search = (w.w + " " + [...w._forms].join(" ") + " " + (w.zh||"") + " " + (w.en||"") + " " + phVals.join(" ")).toLowerCase();
     const m = (w.first||"").match(/^([A-Z]+\d)-U(\d)(?:\s+p\.(\d+))?/);
     w._firstKey = m ? (BOOK_RANK[m[1]]*10000 + (+m[2])*1000 + (+(m[3]||999))) : 999999;
   });
 
-  // 填充书册/单元下拉框
   function fillBookSelect(sel, includeUnits){
     let html = '<option value="">全部七册</option>';
     for(const bk of DATA.meta.books){
@@ -323,7 +340,6 @@ table.irr td.v.hl{color:var(--cinnabar)}
   fillBookSelect(document.getElementById("f-book"), true);
   fillBookSelect(document.getElementById("f-pbook"), false);
 
-  // A-Z 索引栏
   const azBar = document.getElementById("az-bar");
   let azHtml = '<button data-l="" class="on">全部</button>';
   for(let c=65; c<=90; c++){
@@ -332,7 +348,6 @@ table.irr td.v.hl{color:var(--cinnabar)}
   }
   azBar.innerHTML = azHtml;
 
-  // 状态
   let activeTab = "words";
   let curLetter = "";
   let filteredWords = WORDS;
@@ -346,10 +361,28 @@ table.irr td.v.hl{color:var(--cinnabar)}
   }
 
   function highlightWord(sentence, wordObj){
-    const forms = [...wordObj._forms].filter(f => f.length >= 2).sort((a,b)=>b.length-a.length);
+    const forms = [...wordObj._forms].filter(f => f.length >= 2 || f === wordObj.w).sort((a,b)=>b.length-a.length);
     if(!forms.length) return esc(sentence);
     const pat = new RegExp("\\b(" + forms.map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")\\b", "gi");
     return esc(sentence).replace(pat, "<mark>$1</mark>");
+  }
+
+  /**
+   * 仿语文模块 .para：整段原文上下文淡墨灰、包含该词的本句深墨黑、目标词朱砂红。
+   */
+  function renderParagraphWithSentence(fullText, targetSent, wordObj, expanded){
+    const pos = targetSent ? fullText.indexOf(targetSent) : -1;
+    if(pos < 0){
+      return `<span class="here">${highlightWord(fullText, wordObj)}</span>`;
+    }
+    let before = fullText.slice(0, pos);
+    let after = fullText.slice(pos + targetSent.length);
+    const isLong = fullText.length > 680;
+    if(isLong && !expanded){
+      if(before.length > 180) before = "…" + before.slice(-180).replace(/^\S*\s+/, "");
+      if(after.length > 180) after = after.slice(0, 180).replace(/\s+\S*$/, "") + "…";
+    }
+    return `${esc(before)}<span class="here">${highlightWord(targetSent, wordObj)}</span>${esc(after)}`;
   }
 
   function tagClass(t){
@@ -395,7 +428,6 @@ table.irr td.v.hl{color:var(--cinnabar)}
     });
 
     if(q){
-      // 精确匹配原形或变形的排最前面（搜 went 时 go 排第一）
       res = res.slice().sort((a,b) => {
         const ae = (a.w === q) ? 0 : (a._forms.has(q) ? 1 : (a.w.startsWith(q) ? 2 : 3));
         const be = (b.w === q) ? 0 : (b._forms.has(q) ? 1 : (b.w.startsWith(q) ? 2 : 3));
@@ -434,7 +466,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
         const chips = order.filter(k => w.f[k]).map(k =>
           `<div class="form-chip"><span>${FORM_NAMES[k]}</span><b>${esc(w.f[k])}</b></div>`
         ).join("");
-        const seenExtra = w.seen && w.seen.length ? `<div class="src-note" style="margin-top:6px">课本出现写法：${esc(w.seen.join(" / "))}</div>` : "";
+        const seenExtra = w.seen && w.seen.length ? `<div class="src-note">课本出现写法：${esc(w.seen.join(" / "))}</div>` : "";
         formsHtml = `<div class="sec"><div class="sec-title">词形变化</div><div class="forms-grid">${chips}</div>${seenExtra}</div>`;
       } else if(w.seen && w.seen.length > 1){
         formsHtml = `<div class="sec"><div class="sec-title">课本出现写法</div><div class="src-note">${esc(w.seen.join(" / "))}</div></div>`;
@@ -447,19 +479,38 @@ table.irr td.v.hl{color:var(--cinnabar)}
           `</div></div>`;
       }
 
+      // 课本原文段落（完整自然段，上下文淡灰、本句深黑、目标词标红）或 标题/表格出处
       let txHtml = "";
       if(w.tx && w.tx.length){
-        txHtml = `<div class="sec"><div class="sec-title">课文例句</div><div class="ex-list">` +
-          w.tx.map(e => `<div class="ex-item tb"><div class="ex-en">${highlightWord(e.en, w)}</div><div class="ex-loc">出处：${esc(e.loc)}</div></div>`).join("") +
-          `</div></div>`;
+        const hasRealPara = w.tx.some(e => typeof e.pid === "number");
+        const titleTxt = hasRealPara ? "课本原文段落" : "课本出处（片名 / 表格）";
+        const boxes = w.tx.map((e, idx) => {
+          if(typeof e.pid === "number" && PARAS[e.pid]){
+            const pObj = PARAS[e.pid];
+            const isLong = pObj.t.length > 680;
+            return `<div class="para-box" data-pidx="${idx}">
+              <div class="para-text" id="pt-${idx}">${renderParagraphWithSentence(pObj.t, e.s, w, false)}</div>
+              <div class="para-meta">
+                ${pObj.rd ? '<span class="rd-pill">主课文自然段</span>' : '<span class="rd-pill" style="color:var(--ink-soft);border-color:var(--rule)">课本正文</span>'}
+                <span>出处：${esc(pObj.loc)}</span>
+                ${isLong ? `<button class="linkbtn" data-toggle="${idx}" data-exp="0">展开全段</button>` : ""}
+              </div>
+            </div>`;
+          }
+          return `<div class="para-box ref">
+            <div class="para-text"><span class="here">${highlightWord(e.ref || e.en || "", w)}</span></div>
+            <div class="para-meta"><span>${esc(e.loc || "")}</span></div>
+          </div>`;
+        }).join("");
+        txHtml = `<div class="sec"><div class="sec-title">${titleTxt}${hasRealPara ? '<span class="badge">本句深色 · 上下文淡灰</span>' : ''}</div><div class="para-list">${boxes}</div></div>`;
       }
 
       let dxHtml = "";
       if(w.dx && w.dx.length){
         dxHtml = `<div class="sec"><div class="sec-title">字典例句</div><div class="ex-list">` +
-          w.dx.map(e => `<div class="ex-item dt"><div class="ex-en">${highlightWord(e.en, w)}</div>` +
+          w.dx.map(e => `<div class="ex-item"><div class="ex-en">${highlightWord(e.en, w)}</div>` +
             (e.zh ? `<div class="ex-zh">${esc(e.zh)}</div>` : "") +
-            `<div class="ex-loc">来源：${esc(e.src)}</div></div>`).join("") +
+            `<div class="ex-loc">来源：${esc(e.src === "Wiktionary" ? "Wiktionary（纯英文例句）" : e.src)}</div></div>`).join("") +
           `</div></div>`;
       }
 
@@ -477,9 +528,11 @@ table.irr td.v.hl{color:var(--cinnabar)}
             ${tagsHtml}
             <span class="meta-txt">出现 ${w.cnt} 次 · 首次 ${esc(w.first)}</span>
           </div>
-          <div class="zh">${esc(w.zh)}</div>
-          ${w.en ? `<div class="en-def">${esc(w.en)}</div>` : ""}
-          <div class="src-note">释义来源：${esc(w.src)}${unitsTxt ? " · 分布：" + esc(unitsTxt) : ""}</div>
+          <div class="def-block">
+            <div class="zh">${esc(w.zh)}</div>
+            ${w.en ? `<div class="en-def"><span class="esrc">${esc(w.esrc || "英文释义")}</span>${esc(w.en)}</div>` : ""}
+            <div class="src-note">中文释义来源：${esc(w.src)}${unitsTxt ? " · 分布：" + esc(unitsTxt) : ""}</div>
+          </div>
           ${formsHtml}${phHtml}${txHtml}${dxHtml}
         </div>
         <div class="nav-row">
@@ -489,8 +542,19 @@ table.irr td.v.hl{color:var(--cinnabar)}
         </div>`;
 
       document.getElementById("btn-speak").onclick = () => speakWord(w.w);
-      document.getElementById("btn-prev").onclick = () => { if(cardIdx>0){ cardIdx--; renderWords(); } };
-      document.getElementById("btn-next").onclick = () => { if(cardIdx<filteredWords.length-1){ cardIdx++; renderWords(); } };
+      document.getElementById("btn-prev").onclick = () => { if(cardIdx>0){ cardIdx--; renderWords(); window.scrollTo(0,0); } };
+      document.getElementById("btn-next").onclick = () => { if(cardIdx<filteredWords.length-1){ cardIdx++; renderWords(); window.scrollTo(0,0); } };
+      stage.querySelectorAll("button[data-toggle]").forEach(btn => {
+        btn.onclick = () => {
+          const i = +btn.dataset.toggle;
+          const exp = btn.dataset.exp === "0";
+          btn.dataset.exp = exp ? "1" : "0";
+          btn.textContent = exp ? "收起" : "展开全段";
+          const e = w.tx[i];
+          document.getElementById("pt-" + i).innerHTML =
+            renderParagraphWithSentence(PARAS[e.pid].t, e.s, w, exp);
+        };
+      });
     } else {
       const start = listPage * PAGE_SIZE;
       const slice = filteredWords.slice(start, start + PAGE_SIZE);
@@ -514,6 +578,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
           cardIdx = +el.dataset.idx;
           document.getElementById("f-view").value = "card";
           renderWords();
+          window.scrollTo(0,0);
         };
       });
       const lp = document.getElementById("lp-prev");
@@ -523,7 +588,6 @@ table.irr td.v.hl{color:var(--cinnabar)}
     }
   }
 
-  // 词组面板
   function renderPhrases(){
     const q = document.getElementById("q-phrase").value.trim().toLowerCase();
     const src = document.getElementById("f-psrc").value;
@@ -531,7 +595,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
     const res = DATA.phrases.filter(p => {
       if(src && p.src !== src) return false;
       if(bk && (!p.u || !p.u.some(u => u.startsWith(bk+"-")))) return false;
-      if(q && !(p.p.toLowerCase().includes(q) || (p.zh||"").toLowerCase().includes(q))) return false;
+      if(q && !(p.p.toLowerCase().includes(q) || (p.zh||"").toLowerCase().includes(q) || (p.en||"").toLowerCase().includes(q))) return false;
       return true;
     });
     document.getElementById("p-summary").textContent = `共 ${res.length} / ${DATA.phrases.length} 条词组与搭配`;
@@ -549,6 +613,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
           <span class="rw">${esc(p.p)}</span>
           <span class="rzh">${esc(p.zh)}</span>
           <span class="rmeta">${esc(p.src)}${p.cnt ? " · "+p.cnt+"次" : ""}</span>
+          ${p.en ? `<div style="width:100%;font-size:12.5px;color:var(--ink-faint);margin-top:2px">${esc(p.en)}</div>` : ""}
           ${p.ex && p.ex[0] ? `<div style="width:100%;font-size:12.5px;color:var(--ink-soft);margin-top:3px">例：${esc(p.ex[0].en)} <span style="color:var(--ink-faint)">(${esc(p.ex[0].loc)})</span></div>` : ""}
         </div>`).join("") +
       (totalPages > 1 ? `<div class="pager">
@@ -566,7 +631,6 @@ table.irr td.v.hl{color:var(--cinnabar)}
     if(pn) pn.onclick = () => { phrasePage++; renderPhrases(); window.scrollTo(0,0); };
   }
 
-  // 不规则动词表
   function renderIrregular(){
     const q = document.getElementById("q-irr").value.trim().toLowerCase();
     const res = DATA.irregular.filter(v => {
@@ -621,7 +685,6 @@ table.irr td.v.hl{color:var(--cinnabar)}
     if(tab === "irregular") renderIrregular();
   }
 
-  // 事件绑定
   document.querySelectorAll("#tabs button[data-tab]").forEach(b => {
     b.onclick = () => switchTab(b.dataset.tab);
   });
@@ -660,11 +723,10 @@ table.irr td.v.hl{color:var(--cinnabar)}
     document.getElementById("q-irr").value = ""; renderIrregular();
   };
 
-  // 键盘左右键翻卡
   document.addEventListener("keydown", e => {
     if(activeTab !== "words" || document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "SELECT") return;
-    if(e.key === "ArrowLeft" && cardIdx > 0){ cardIdx--; renderWords(); }
-    if(e.key === "ArrowRight" && cardIdx < filteredWords.length - 1){ cardIdx++; renderWords(); }
+    if(e.key === "ArrowLeft" && cardIdx > 0){ cardIdx--; renderWords(); window.scrollTo(0,0); }
+    if(e.key === "ArrowRight" && cardIdx < filteredWords.length - 1){ cardIdx++; renderWords(); window.scrollTo(0,0); }
   });
 
   applyWordFilter();

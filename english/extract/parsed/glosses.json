@@ -180,24 +180,6 @@
   "page": 57
  },
  {
-  "word": "courier",
-  "phonetic": "/ˈkʊriə(r)/",
-  "pos": "n.",
-  "zh": "快递员",
-  "book": "C1",
-  "unit": 3,
-  "page": 58
- },
- {
-  "word": "ingredient",
-  "phonetic": "/ɪnˈɡriːdiənt/",
-  "pos": "n.",
-  "zh": "（尤指烹饪）材料",
-  "book": "C1",
-  "unit": 3,
-  "page": 58
- },
- {
   "word": "oven",
   "phonetic": "/ˈʌvn/",
   "pos": "n.",
@@ -205,15 +187,6 @@
   "book": "C1",
   "unit": 4,
   "page": 63
- },
- {
-  "word": "rationing",
-  "phonetic": "/ˈræʃənɪŋ/",
-  "pos": "n.",
-  "zh": "定量配给政策",
-  "book": "C1",
-  "unit": 4,
-  "page": 64
  },
  {
   "word": "tomb",
@@ -745,24 +718,6 @@
   "book": "C3",
   "unit": 1,
   "page": 17
- },
- {
-  "word": "script",
-  "phonetic": "/skrɪpt/",
-  "pos": "n.",
-  "zh": "（电影）剧本",
-  "book": "C3",
-  "unit": 1,
-  "page": 19
- },
- {
-  "word": "thrilling",
-  "phonetic": "/ˈθrɪlɪŋ/",
-  "pos": "adj.",
-  "zh": "惊险的；紧张的；扣人心弦的",
-  "book": "C3",
-  "unit": 1,
-  "page": 19
  },
  {
   "word": "genre",
@@ -1368,15 +1323,6 @@
   "page": 27
  },
  {
-  "word": "malaria",
-  "phonetic": "/məˈleəriə/",
-  "pos": "n.",
-  "zh": "疟疾",
-  "book": "NC1",
-  "unit": 2,
-  "page": 28
- },
- {
   "word": "flashmob",
   "phonetic": "/ˈflæʃmɒb/",
   "pos": "n.",
@@ -1411,15 +1357,6 @@
   "book": "NC1",
   "unit": 2,
   "page": 37
- },
- {
-  "word": "stationery",
-  "phonetic": "/ˈsteɪʃənri/",
-  "pos": "n.",
-  "zh": "文具",
-  "book": "NC1",
-  "unit": 2,
-  "page": 40
  },
  {
   "word": "billboard",
@@ -1935,15 +1872,6 @@
   "page": 22
  },
  {
-  "word": "Tao Qian",
-  "phonetic": "",
-  "pos": "",
-  "zh": "(about 365–427): also known as Tao Yuanming in Chinese history, a poet during the era of the Eastern Jin Dynasty and",
-  "book": "NC3",
-  "unit": 1,
-  "page": 26
- },
- {
   "word": "hustle",
   "phonetic": "/ˈhʌsl/",
   "pos": "n.",
@@ -1996,15 +1924,6 @@
   "book": "NC3",
   "unit": 1,
   "page": 27
- },
- {
-  "word": "William Wordsworth",
-  "phonetic": "",
-  "pos": "",
-  "zh": "(1770–1850): English poet, often considered as a representative of English Romantic movement",
-  "book": "NC3",
-  "unit": 1,
-  "page": 28
  },
  {
   "word": "o’er",
@@ -2349,15 +2268,6 @@
   "page": 64
  },
  {
-  "word": "O. Henry",
-  "phonetic": "",
-  "pos": "",
-  "zh": "(1862–1910): pen-name of the American writer William Sydney Porter, well known for writing short stories",
-  "book": "NC3",
-  "unit": 3,
-  "page": 68
- },
- {
   "word": "on the beat",
   "phonetic": "",
   "pos": "",
@@ -2680,15 +2590,6 @@
   "book": "NC4",
   "unit": 1,
   "page": 22
- },
- {
-  "word": "Stephen Butler Leacock",
-  "phonetic": "",
-  "pos": "",
-  "zh": "(1869–1944): a Canadian writer, famous for writing stories of light humour",
-  "book": "NC4",
-  "unit": 1,
-  "page": 26
  },
  {
   "word": "notion",
@@ -3130,15 +3031,6 @@
   "book": "NC4",
   "unit": 3,
   "page": 67
- },
- {
-  "word": "Katherine Mansfield",
-  "phonetic": "",
-  "pos": "",
-  "zh": "(1888–1923): a New Zealand-born British writer, famous for writing short stories of psychological conflicts",
-  "book": "NC4",
-  "unit": 3,
-  "page": 70
  },
  {
   "word": "cottage",

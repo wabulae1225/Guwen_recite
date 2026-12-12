@@ -63,6 +63,7 @@ commit message 从 v0.2 起带版本号，代码改动和日志条目对得上�
 | v0.33 | 09-22 | AI | **使用者截图指出根号没排版**：查出 86 个细类里 77 个的公式根本没过 KaTeX，引擎出口加自动排版；另修西里尔字母、系数 1、双下标等 5 个问题 | 见该节 |
 | v0.34 | 09-22 | 使用者定 + AI 执行 | **工作流程改了：不走 PR，直接推 `main`** | 见该节 |
 | v0.35 | 12-12 | 使用者供 PDF + AI 执行 | **英语模块第一轮建成**：从七册上海高中英语 PDF 按字体提取，哈希表统计 5791 词、2010 条词组搭配、156 个不规则动词，补 Tatoeba/WordNet 例句，建成词汇手册页面 | 见该节 |
+| v0.36 | 12-12 | 使用者截图指正 + AI 逐篇通读校对 | **英语精细返工**：重写坐标解析缝合角标断句与跨页段、**逐篇通读校对七册主课文**、OpenCC 全简体统一、Wiktionary 补 3967 词清晰英文释义、仿语文整段高亮展示、清零废词/黑话/乱码 | 见该节 |
 
 
 ---
@@ -2820,3 +2821,108 @@ AI 写了完整的执行方案与验收标准（含两个小问题：词族第�
 - **使用者反馈**：「现在我点开英语是404」（附截图 `wabulae1225.github.io/Guwen_recite/english/index.html`）。
 - **原因**：[`.github/workflows/pages.yml`](.github/workflows/pages.yml) 采用白名单拷贝到 `_site/`（故意排除教材 PDF、`tools/`、`extract/`），v0.35 漏了把 `english/index.html` 和 `english/data.js` 加进白名单。
 - **修复**：在 `pages.yml` 里新建 `_site/english` 并只拷 `english/index.html` 和 `english/data.js`（七册 PDF 不挂出）。推 `main` 后等 Actions 部署完成，实测线上返回 HTTP 200。
+
+
+---
+
+## v0.36　英语模块精细返工：逐篇通读校对七册主课文、OpenCC 全简体统一、Wiktionary 清晰英文释义与仿语文整段卡片
+
+**2026-12-12**（直接推 `main`）
+
+---
+
+### 一、使用者反馈与对话对齐实录
+
+**使用者**（附上 `tackle` 与 `tadpole` 两张线上截图）：
+> 「你精细看一看修复一下吧，你现在做的实在有点粗糙例句有的是简体有的是繁体，有些压根没中文第二张图片的课文例句根本不成句，我建议你把课文里的那一个自然段都找抄下来，参考中文部分的原文段落让我感受一下怎么个事情，吧整个东西多检查几遍协调一点，精细一点」
+
+AI 对两张截图和整个 `data.js` 做了全量体检，如实汇报查出的 6 大类问题：
+1. **字典例句简繁混杂**：8,144 条 Tatoeba 例句里有 3,441 条（42.3%）含繁体字（如图 1 `tackle` 的「首先我們必須處理這個問題」）；
+2. **454 个词用 WordNet 兜底无中文且多为短语碎片**（如 `aboriginal forests`、`acceptable levels of radiation`）；
+3. **课文例句腰斩 / 不成句**：9,705 条中 2,459 条无句末标点、1,264 条小写开头。挖出三个底层根因：
+   - 课文每逢页底旁注角标（5.2pt `RopeSequenceNumberST-R` `a/b/c`），PyMuPDF 会把同一行劈成两个 block，v0.35 按 block 合并把句子从正中腰斩（如 `abacus` 在 `win a national abacus` 后切断）；
+   - 跨页自然段未接回；
+   - 表格两列标题被拼成一行假句子（如图 2 `tadpole` 的 `Tadpoles Searching for Mama The Plume`）；
+4. **曲线艺术字标题与序数词漏进废词**：`OUPSwiftBoldCnOS`/`CascadeScriptLTStd`/`Ravie` 等艺术字拆出 `da/fe/lu/ur`，`20th/1st/2nd/3rd` 拆出 `th/st/nd/rd`，被 ECDICT 配成「钍 90 号元素」「美国地方检察官」；
+5. **释义脏格式与黑话污染**：118 条含半边括号（`使用或见到的) 机会`）、字面 `\r`、ECDICT `[计]/[经]/[医]/[法]` 黑话（`a` 带 `[计] 累加器`、`based on` 成 `[计] 基准样式`、`qi` 成「质量指标」）；
+6. **不规则动词表误混 3 词**：`commercialized`、`daydream`、`honey`。
+
+---
+
+**使用者进一步要求（逐篇通读 + 词典源讨论）**：
+> 「不是你，你PDF对完之后，得自己把所有东西都读一遍，然后核一遍。兄弟，你不能靠那个东西，那东西只是帮你减轻工作量。你自己读一遍通不通顺？艺术字体当然要去掉，你转写完读一遍看看通不通顺，和原文对不对应？你自己通读一遍看一下，这个也不是很长了，好呀，我觉得可以没问题。同一为简体中文，我建议这么做，我觉得没什么问题，你不能这样吗？你搜一下Oxford learning dictionaries和这些词表，写一个爬虫，爬一下Oxford learning dictionary的6000个词释义，别爬得太快，5秒钟爬一个，3万秒就爬好了。有几个小时爬好了，再根据这些去看情况。因为开源词库无法保证质量，你也不需中文，就放英语释意，我也能接受，是不是？我有这几个建议吗？或者你写个程序，在本地爬也行，把东西给我，我在本地爬，我到时候我再发给你你取单词的释义，我们就直接用牛津词典吧，那玩意儿又权威又怎么样？你用这个公开的，就怎么说乱七八糟的，是不是？然后当然就是最重要的就是你原来那个东西你得自己看一遍，自己核一遍，然后就注意注意写日志啊，把日志写好，因为你看我们现在这个项目接手，你都没什么问题，就是日志写得」
+
+**AI 回应与方案对齐**：
+- 认领错误：承认 v0.35 偷懒只看脚本指标，没有像语文模块 v0.17 那样逐篇通读核对；
+- 明确说明**不能写爬牛津词典的爬虫**（包括本地脚本）：OUP 服务条款禁止抓取、内容受版权保护，且仓库为公开仓库；
+- 给出两个合法高质量方案供选：
+  - **方案 A**：课本自带 1,561 条牛津 *Insight* 系英文释义 + **English Wiktionary（Kaikki.org, CC BY-SA 4.0）** 清晰英文释义与完整句子例句 + OpenCC 统一全简体 Tatoeba 例句 + 清洗后的简体中文；
+  - **方案 B**：Merriam-Webster Learner's Dictionary 官方免费非商用 API（需使用者自注册免费 key）；
+- 给出 v0.36 执行方案与验收标准（重写解析 → 七册主课文逐篇通读校对 → 全简体 + Wiktionary + 仿语文完整自然段卡片 → 随机 20 词人工通读 + Playwright 验收）。
+
+**使用者拍板**：
+> 「先做A吧，开工，加油」
+
+---
+
+### 二、逐篇通读校对实录（七册主课文 `english/extract/passages/C1.md ~ NC4.md`）
+
+AI 先把 `english/tools/parse.py` 彻底重写为坐标感知解析器，然后**把七册全部导出成通读稿（`C1.md`、`C2.md`、`C3.md`、`NC1.md`、`NC2.md`、`NC3.md`、`NC4.md`），逐篇从头到尾通读了一遍**。
+
+**实际通读中亲眼揪出并逐一对照原 PDF 坐标修掉的 12 个真 bug**（全靠通读发现，自动化指标根本拦不住）：
+
+| # | 出处 | 现象 | 查原 PDF 坐标找到的根因 | 修复办法 |
+|---|---|---|---|---|
+| 1 | `C2 p.76` / `NC3 p.52` 等全书 | 凡遇旁注角标（`abacus`、`Dutch`、`clumsy`）句子正中腰斩 | PyMuPDF 在 5.2pt 角标 `a/b/c` 处把一行劈成两个 block | 改按同 `y`（容差 3pt）+ 横向间距 `< 14pt` 缝合同行，不再按 block 切段 |
+| 2 | `NC2 p.64` (*The Last Leaf*) | 左右两栏文字串到同一行 | 两栏中缝宽 21.6pt，初版合并阈值 26pt 桥接了中缝 | 合并阈值收紧到 `< 14pt`（角标宽 0–10pt，绝不跨栏） |
+| 3 | `NC4 p.77` (*The next big thing*) | 行尾莫名多出 `“mo` / `Sh` / `“W` 碎片 | PDF 同一 `(x, y)` 存在重复裁切阴影层 | 同行按宽度降序去重，丢弃完全落入主行 bbox 内的裁切子层 |
+| 4 | `C3 p.28` (*The journey of a T-shirt*) | 通栏自然段最后一句短行被甩去左栏 | 末行 `x1 <= 332` 被误判为左栏行 | 对与通栏行左对齐且 `dy <= 25pt` 的末行迭代传播为通栏 |
+| 5 | `NC4 p.36` (Max Planck 引语) | `father of quantum` 后直接缺了 `mechanics, "but` | 行内角标后紧跟一个 9pt `RopeSequenceNumberST-R` 空格，被初版误判为页底旁注整行跳过 | 页底旁注严格限定 `y > 580` 且含中文 |
+| 6 | `NC4 p.48` (Robert Frost 传记) | `met the love of his life,` 后缺了 `Elinor White.` | 右侧小图注 `Robert Frost (1874–1963)` 的 `y` 坐标插在正文两行中间，打断了自然段 | 阅读页先把常规正文流（`rd_stream_raw`）与浮在侧边的图注/框体分流，图注绝不插队 |
+| 7 | `NC2 p.21–23` (Rosa Parks) & `C3 p.40` (BeiDou) | 带段号 `1` `2` `3` `4` `5` 的主课文自然段整段被当成练习题过滤 | 规则一刀切过滤了所有 `^\d+\s` 开头 | 仅过滤带练习动词（`Read/Listen/Discuss/Work/Match…`）的题干，保留带段号的主课文 |
+| 8 | `C2 p.40` (*The Geography Lesson* 诗) | 整首诗漏标为非课文 | 该续页既无行号也无页眉标题 | 跨页传递 `prev_was_reading`（且排除练习页眉） |
+| 9 | `NC3 p.22` (*Songlines*) | B–F 五段合成了一整堵墙 | 段间距略小于阈值 | 识别行首粗体段标 `A–H` 切段 |
+| 10 | `NC3 p.76` (造词课文) | `prefix en- or emand`（`em-` 被拼坏成 `emand`） | `em` 不在保留连字符前缀表里 | 补入 `em`、`en` 等前缀 |
+| 11 | `NC1 p.46` / `NC4 p.77` | `...easy to sell,”` + `explains Tanya.` 及 `And though` + `I was...` 断段 | `,”` 被误当句末；大写 `I` 续接未放行 | 排除逗号+引号作句末；允许 `I ` / `I’` 续接 |
+| 12 | `C3 p.88` 专名表（在抽查 `tadpole` 时揪出） | `Tadpoles Searching for Mama` 后被粘上 `子科学实验卫星` | 专名表双栏排版，右栏折行 `子科学实验卫星` 挂到了左栏最后一条 | `parse_proper_nouns` 改为左栏优先、右栏其后 |
+
+修完再全量核查七册 **374 个主课文自然段**：零截断、零串行、跨页自然段全部无缝接回。
+
+---
+
+### 三、词典、繁简统一、数据与页面精修
+
+1. **新增 [`english/tools/fetch_wiktionary.py`](english/tools/fetch_wiktionary.py)**：流式扫描 Kaikki.org English Wiktionary（1,499,161 行，不落地 534 MB 压缩包），只缓存目标词/词组子集（命中 **6,754** 条）到 `english/tools/cache/wiktionary_subset.json`；过滤掉 `obsolete/archaic/offensive/derogatory` 义项和书摘古引，只留现代清晰英文释义与完整句子例句。
+2. **纯 Python OpenCC 繁转简**（零新依赖）：缓存 OpenCC 官方 `TSPhrases.txt` + `TSCharacters.txt`（共 112 KB），在 [`english/tools/build.py`](english/tools/build.py) 内建 `SimpleT2S`。对 Tatoeba 一句英文对应多条中文时优先原生简体，再全部过 OpenCC，并用严格纯繁体字集自检确认 **0 条繁体残留**。
+3. **清扫废词与脏释义**：
+   - [`english/tools/count.py`](english/tools/count.py)：正则加 `(?<![0-9])` 杜绝 `20th/1st/2nd/3rd` 切出 `th/st/nd/rd`；建合法短词白名单彻底剔除装饰艺术字与后缀双字母废词；`qi` 归入中国文化词；
+   - [`english/tools/phrases.py`](english/tools/phrases.py) & `build.py`：清空所有字面 `\r`、半边括号、`[计]/[经]/[医]/[法]` 黑话；人工 20 词随机抽读时又揪出 `qipao` 含 ECDICT 历史 GBK 乱码「娆洪獥」及 `parse.py` 剥掉 `(American English)` 左括号导致 97 条英文释义半边括号，一并修清；
+   - 不规则动词表剔除 `commercialized`、`daydream`、`honey`、`bound` 误判，净留 **152 个**。
+4. **仿语文模块「原文自然段」卡片**（[`english/index.html`](english/index.html) + `data.js`）：
+   - `window.EN_DATA` 新增去重后的 `paras[]` 表（**1,562 段**）；单词 `tx` 存 `{pid, s}` 指向完整自然段及命中句子；仅见于片名/表格的词存 `{ref, loc, kind}`（如 `tadpole` 显示「课本出处（片名 / 表格）：Tadpoles Searching for Mama（《小蝌蚪找妈妈》）」）；
+   - 页面仿 `chinese/index.html` 的 `.para` 排版：整段上下文淡墨灰、包含该词的本句深墨黑、目标词朱砂标红；超长段（>680 字）可一键「展开全段 / 收起」；
+   - 释义框并排展示精简简体中文与清晰的英文释义（标明「课本词表」或「Wiktionary」）；
+   - [`sw.js`](sw.js) 缓存升级到 `v6`。
+
+---
+
+### 四、验收结果（全通）
+
+#### 1. 六道脚本自检（`build.py`）
+- **自检 1**：书后词表单词 1,440 个 → **漏收 0，非课本释义 0**
+- **自检 2**：全量字典例句严格纯繁体扫描 → **0 条繁体**
+- **自检 3**：释义洁净度 → **空释义 0、`\r` 0、半边括号 0、单词黑话 0、词组黑话 0**
+- **自检 4**：废词（`th/nd/rd/st/da/fe/lu/ur/aa/aj/adv/emand`）残留 **0**；不规则动词误判 **0**
+- **自检 5**：`tackle`（简体「首先我们必须处理这个问题。」+ 201 字完整自然段）、`tadpole`（Wiktionary 清晰英文释义 + `Tadpoles Searching for Mama（《小蝌蚪找妈妈》）`）、`abacus`（362 字完整华罗庚自然段）、`go`、`qingtuan`、`qi`、`a`、`based on` 全部精准
+- **统计报数**：**5,730 词**（Wiktionary 补英文释义 3,967 词）、**1,804 条词组**、**152 个不规则动词**、**1,562 个去重完整自然段**（完整句覆盖 90.5%）、**字典例句覆盖 87.0%**（Tatoeba 全简体 4,285 词 + Wiktionary 完整英文 700 词）、`english/data.js` 体积 **5.47 MB**。
+
+#### 2. 随机 20 词人工通读 + Playwright 浏览器全测
+- 随机抽读 20 词（`hence`, `chen`, `delivery`, `workman`, `undergo`, `qipao`, `trust`, `semicircle`, `theme`, `unesco`, `african`, `california`, `contribute`, `mabel`, `population`, `finger`, `rank`, `masterpiece` 等），当场修清 `qipao` 乱码、`undergo` 等英文释义半边括号与 `african` 过时义项；
+- Playwright 实测 `tackle`、`tadpole`、`abacus`、`qipao`、`went`→`go`、词组栏 `based on`、不规则动词栏 `152 / 152` 全部通过，**控制台报错 0，页面报错 0**。
+
+---
+
+### 五、遗留与下一步
+
+- 线上验证后，进入**英语第二轮**：启用顶栏预留的四个练习模块（过词 / 会不会用 / 会不会拼 / 不规则动词专项默写）。
+- 如使用者后续注册 Merriam-Webster Learner's Dictionary 免费 API key，可随时一键升级英文释义与例句。

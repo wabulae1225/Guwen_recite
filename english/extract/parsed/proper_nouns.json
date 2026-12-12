@@ -385,7 +385,7 @@
  },
  {
   "name": "Downton Abbey",
-  "zh": "《唐顿庄园》 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "zh": "《唐顿庄园》",
   "book": "C1",
   "unit": 4
  },
@@ -775,7 +775,7 @@
  },
  {
   "name": "Tsinghua University",
-  "zh": "清华大学 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "zh": "清华大学",
   "book": "C2",
   "unit": 4
  },
@@ -1129,7 +1129,7 @@
  },
  {
   "name": "Jed",
-  "zh": "杰德 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "zh": "杰德",
   "book": "C3",
   "unit": 4
  },
@@ -1315,7 +1315,7 @@
  },
  {
   "name": "Appalachian Trail",
-  "zh": "阿巴拉契亚山道 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "zh": "阿巴拉契亚山道",
   "book": "NC1",
   "unit": 4
  },
@@ -1687,7 +1687,7 @@
  },
  {
   "name": "the Philippines",
-  "zh": "菲律宾 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "zh": "菲律宾",
   "book": "NC2",
   "unit": 4
  },
@@ -2011,7 +2011,7 @@
  },
  {
   "name": "The Lion King",
-  "zh": "《狮子王》 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "zh": "《狮子王》",
   "book": "NC3",
   "unit": 4
  },
@@ -2275,7 +2275,7 @@
  },
  {
   "name": "Yutu",
-  "zh": "玉兔号月球车 the national honour of People’s Scientist “人民科学 家”国家荣誉称号 Proper nouns 说明： 专有名词表包括人名、地名、机构名、作品名和专有概念名。",
+  "zh": "玉兔号月球车 the national honour of People’s Scientist “人民科学 家”国家荣誉称号",
   "book": "NC4",
   "unit": 4
  }

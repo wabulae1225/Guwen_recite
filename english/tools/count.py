@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
 第二步：用哈希表统计七册正文里出现的所有不同单词，归回原形，并和课本词表/旁注/专名表/ECDICT 对齐。
+已排除数字粘连的序数词后缀（20th/1st/2nd/3rd）和无效双字母碎片。
 
 产物：
-  english/extract/parsed/word_stats.json        每个原形词的统计（次数、变形写法、首次出处、单元分布、词表等级、分类）
-  english/extract/parsed/unknown_review.json    字典里查不到的词（供人工复核）
+  english/extract/parsed/word_stats.json
+  english/extract/parsed/unknown_review.json
 """
 import csv, json, os, re, urllib.request
 from collections import defaultdict
@@ -19,7 +20,15 @@ ECDICT_URL = "https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict
 BOOK_ORDER = ["C1", "C2", "C3", "NC1", "NC2", "NC3", "NC4"]
 BOOK_RANK = {b: i for i, b in enumerate(BOOK_ORDER)}
 
-# 常见缩写拆分（不单独作为生词，也不扔掉其中的实词）
+# 合法的 1~2 字母英文词与常用缩写白名单（剔除艺术字/后缀/元素符号误匹配，如 th/nd/rd/st/da/fe/lu/ur/er/es）
+VALID_SHORT_WORDS = {
+    "a", "i",
+    "ad", "ah", "am", "an", "ar", "as", "at", "be", "by", "cd", "cv", "do",
+    "dr", "gm", "go", "he", "hi", "id", "if", "in", "is", "it", "kg", "km",
+    "ma", "me", "mr", "ms", "my", "no", "of", "oh", "ok", "on", "or", "qi",
+    "so", "to", "tv", "uk", "up", "us", "vs", "we",
+}
+
 CONTRACTIONS = {
     "i'm": ["i", "be"], "you're": ["you", "be"], "we're": ["we", "be"], "they're": ["they", "be"],
     "he's": ["he", "be"], "she's": ["she", "be"], "it's": ["it", "be"], "that's": ["that", "be"],
@@ -39,8 +48,9 @@ CONTRACTIONS = {
     "mightn't": ["might", "not"], "needn't": ["need", "not"], "shan't": ["shall", "not"],
 }
 
-# 人工复核过的白名单：中国文化词（拼音）与课本里确认保留的词
+# 人工复核过的白名单：中国文化词（拼音）
 CULTURE_WORDS = {
+    "qi": ("n.", "气（太极与中国传统哲学中的「气」，vital energy）", "课本+补充"),
     "qingtuan": ("n.", "青团（清明节传统绿色糯米团子，有甜咸馅）", "课本+补充"),
     "jiaozi": ("n.", "饺子", "补充"),
     "zongzi": ("n.", "粽子", "补充"),
@@ -78,7 +88,7 @@ CULTURE_WORDS = {
     "renmin": ("n.", "人民（课本例词）", "课本+补充"),
 }
 
-# 已知课本/常见新词（ECDICT 较老未收，但正经英语词或课本专名）
+# 已知课本/常见新词（ECDICT 未收，但正经英语词或课本专名）
 EXTRA_ENGLISH = {
     "kleftiko": ("n.", "希腊慢烤羊肉（课本饮食文化词）"),
     "d'orsay": ("n.", "奥赛（巴黎奥赛博物馆 Musée d'Orsay）"),
@@ -109,6 +119,9 @@ EXTRA_ENGLISH = {
     "unfarmed": ("adj.", "未耕种的"),
 }
 
+# 明确排除的语法缩写/标签噪音（如正文讲解里的 adj./adv./prep.）
+SKIP_NOISE_WORDS = {"adj", "adv", "prep", "conj", "pron", "interj", "abbr", "etc", "eg", "ie", "p", "pp", "bds"}
+
 
 def ensure_ecdict():
     if os.path.exists(ECDICT_PATH):
@@ -126,7 +139,6 @@ def load_ecdict():
         for r in csv.DictReader(f):
             w = r["word"]
             lw = w.lower()
-            # 保留小写主词条优先
             if lw not in D or w == lw:
                 D[lw] = r
             ex = r["exchange"]
@@ -140,12 +152,10 @@ def load_ecdict():
 
 
 def is_proper_in_ecdict(r):
-    """判断 ECDICT 词条是否人名或地名/专有名词。"""
     tr = r["translation"] or ""
     if any(k in tr for k in ("男子名", "女子名", "人名", "姓氏", "教名")):
         return "人名"
     if r["word"][0].isupper() and r["word"].lower() != r["word"]:
-        # 仅当词条首字母大写且没有小写词条时
         if any(k in tr for k in ("国名", "首都", "城市", "州名", "省名", "岛", "海", "河", "山", "洲", "组织", "简称")):
             return "地名/专名"
     return None
@@ -158,7 +168,6 @@ def main():
     glosses = json.load(open(os.path.join(PARSED, "glosses.json"), encoding="utf-8"))
     proper = json.load(open(os.path.join(PARSED, "proper_nouns.json"), encoding="utf-8"))
 
-    # 建立课本词表索引（按小写原形）
     vocab_idx = {}
     for v in vocab["words"]:
         lw = v["word"].lower()
@@ -171,7 +180,6 @@ def main():
         if lw not in gloss_idx:
             gloss_idx[lw] = g
 
-    # 建立专有名词索引（整串 + 单个词组件）
     proper_full = {}
     proper_parts = {}
     for p in proper:
@@ -179,35 +187,39 @@ def main():
         proper_full[nm.lower()] = p
         for tok in re.findall(r"[A-Za-z]+(?:['’-][A-Za-z]+)*", nm.replace("’", "'")):
             tl = tok.lower()
-            if tl not in {"the", "of", "and", "in", "on", "at", "for", "to", "a", "an", "new", "north", "south", "east", "west", "old", "great", "st", "mr", "mrs", "ms", "dr"}:
+            if len(tl) >= 3 and tl not in {"the", "of", "and", "in", "on", "at", "for", "to", "new", "north", "south", "east", "west", "old", "great", "mrs", "day"}:
                 proper_parts.setdefault(tl, p)
 
-    # 哈希表统计正文所有词次
     raw_counts = defaultdict(int)
     raw_first = {}
     raw_units = defaultdict(set)
-    raw_caps = defaultdict(lambda: [0, 0])  # [lower_count, upper_count]
+    raw_caps = defaultdict(lambda: [0, 0])
     total_tokens = 0
 
     for page in body:
         bk, u, pg = page["book"], page["unit"], page["page"]
         loc = (BOOK_RANK[bk], u, pg)
-        for para in page["paras"]:
+        for p_obj in page["paras"]:
+            para = p_obj["text"] if isinstance(p_obj, dict) else p_obj
             norm = para.replace("’", "'").replace("‘", "'")
-            for m in re.finditer(r"[A-Za-z]+(?:['-][A-Za-z]+)*", norm):
+            # (?<![0-9]) 确保绝不从 20th / 1st / 2nd / 3rd / 3D / 50p 里切出 th/st/nd/rd/p
+            for m in re.finditer(r"(?<![0-9])[A-Za-z]+(?:['-][A-Za-z]+)*", norm):
                 tok = m.group(0)
                 lw = tok.lower()
-                # 处理所有格 's
                 if lw.endswith("'s") and lw not in CONTRACTIONS:
                     lw = lw[:-2]
                     tok = tok[:-2]
-                if not lw or len(lw) == 1 and lw not in ("a", "i"):
+                if not lw or lw in SKIP_NOISE_WORDS:
+                    continue
+                if len(lw) <= 2 and lw not in VALID_SHORT_WORDS:
                     continue
                 if lw in CONTRACTIONS:
                     pieces = CONTRACTIONS[lw]
                 else:
                     pieces = [lw]
                 for p_tok in pieces:
+                    if len(p_tok) <= 2 and p_tok not in VALID_SHORT_WORDS:
+                        continue
                     total_tokens += 1
                     raw_counts[p_tok] += 1
                     if tok[0].isupper():
@@ -218,8 +230,6 @@ def main():
                         raw_first[p_tok] = (loc, bk, u, pg)
                     raw_units[p_tok].add(f"{bk}-U{u}")
 
-    # 归回原形（合并变形）
-    # 特殊：额外英语新词的归并
     extra_lemma = {
         "cyberbullies": "cyberbully", "flashmobs": "flashmob",
         "flashmobbers": "flashmobber", "staycationers": "staycationer",
@@ -230,14 +240,12 @@ def main():
 
     def get_lemma(w):
         if w in vocab_idx:
-            # 课本词表本身作为词头，不强行归并掉（如 goods, surroundings, exciting, amazed）
             return w
         if w in extra_lemma:
             return extra_lemma[w]
         if w in lemma_map:
             base = lemma_map[w]
-            # 如果 base 本身也在 ECDICT，归回 base
-            if base in D:
+            if base in D and (len(base) > 2 or base in VALID_SHORT_WORDS):
                 return base
         return w
 
@@ -280,11 +288,9 @@ def main():
             rec["first"] = {"book": bk, "unit": u, "page": pg}
         rec["units"].update(raw_units[tok])
 
-    # 确保书后词表 1561 词全部在 lemmas 中（即便某个词在正文里以罕见写法出现或只出现在词表）
     vocab_added = 0
     for lw, v in vocab_idx.items():
         if lw not in lemmas:
-            # 忽略多词词条（如带空格的词表项，放到词组表）
             if " " in lw:
                 continue
             lemmas[lw] = {
@@ -297,7 +303,6 @@ def main():
             }
             vocab_added += 1
 
-    # 分类标签
     cat_counts = defaultdict(int)
     out_list = []
     for lm in sorted(lemmas.keys()):
@@ -305,7 +310,7 @@ def main():
         r = D.get(lm)
         tags = []
         if lm in vocab_idx:
-            tags.append(vocab_idx[lm]["level"])  # 必修 / 选必 / 高频
+            tags.append(vocab_idx[lm]["level"])
         elif lm in gloss_idx:
             tags.append("旁注")
 

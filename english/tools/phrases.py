@@ -124,13 +124,20 @@ def load_ecdict_multi():
     return multi, lemma_map
 
 
+PHRASE_OVERRIDES = {
+    "based on": "基于；以……为基础",
+    "end result": "最终结果；结局",
+}
+
+
 def clean_ecdict_tr(tr):
+    tr = (tr or "").replace("\\r", "").replace("\r", "")
     lines = [l.strip() for l in tr.replace("\\n", "\n").splitlines() if l.strip()]
-    # 去掉 [网络] / [经] / [法] / [医] 等专业前缀行，除非没有普通行
     normal = [l for l in lines if not l.startswith("[")]
     use = normal[:2] if normal else lines[:1]
     res = "；".join(use)
-    res = re.sub(r"\s+", " ", res).strip()
+    res = re.sub(r"\[(?:计|经|法|医|化|电|建|军|农|体|音|数|物|生|地|史|政|商|网络|人名|地名)\]\s*", "", res)
+    res = re.sub(r"\s+", " ", res).strip("；; ")
     return res[:120]
 
 
@@ -225,13 +232,14 @@ def main():
     for page in body:
         bk, u, pg = page["book"], page["unit"], page["page"]
         u_tag = f"{bk}-U{u}"
-        for para in page["paras"]:
-            # 简单切句，方便顺手收词组例句
+        for p_obj in page["paras"]:
+            para = p_obj["text"] if isinstance(p_obj, dict) else p_obj
+            is_rd = p_obj.get("reading", page["is_reading"]) if isinstance(p_obj, dict) else page["is_reading"]
             sents = re.split(r"(?<=[.!?])\s+", para)
             for sent in sents:
-                if len(sent) < 12 or len(sent) > 260:
+                if len(sent) < 16 or len(sent) > 260 or not re.search(r"[.!?\"”]$", sent.strip()):
                     continue
-                raw_toks = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?", sent.replace("’", "'"))
+                raw_toks = re.findall(r"(?<![0-9])[A-Za-z]+(?:['’][A-Za-z]+)?", sent.replace("’", "'"))
                 low_toks = [t.lower() for t in raw_toks]
                 lem_toks = [lemma_map.get(t, t) for t in low_toks]
                 n_tok = len(low_toks)
@@ -245,7 +253,6 @@ def main():
                         elif g_lem in multi:
                             matched = g_lem
                         elif n >= 2 and lem_toks[i] != low_toks[i]:
-                            # 仅首词归原形（如 looked forward to -> look forward to）
                             g_head = lem_toks[i] + " " + " ".join(low_toks[i + 1:i + n])
                             if g_head in multi:
                                 matched = g_head
@@ -253,15 +260,15 @@ def main():
                             hits[matched] += 1
                             hit_units[matched].add(u_tag)
                             if len(hit_sents[matched]) < 2 and sent not in [x["en"] for x in hit_sents[matched]]:
-                                hit_sents[matched].append({"en": sent, "loc": f"{u_tag} p.{pg}", "reading": page["is_reading"]})
+                                hit_sents[matched].append({"en": sent, "loc": f"{u_tag} p.{pg}", "reading": is_rd})
 
-    # 筛选 ECDICT 命中：出现 >= 2 次，或在 KEEP_HIGH_VALUE / 习语（>=3词）里出现 >= 1 次
     ec_added = 0
     for g, cnt in hits.items():
         toks = g.split()
         if cnt >= 2 or len(toks) >= 3 or g in KEEP_HIGH_VALUE or g in phrases:
             r = multi[g]
-            add_phrase(g, clean_ecdict_tr(r["translation"]), "ECDICT", count=cnt)
+            zh_tr = PHRASE_OVERRIDES.get(g) or clean_ecdict_tr(r["translation"])
+            add_phrase(g, zh_tr, "ECDICT", count=cnt)
             phrases[g]["count"] = max(phrases[g]["count"], cnt)
             phrases[g]["units"].update(hit_units[g])
             if not phrases[g]["examples"]:
