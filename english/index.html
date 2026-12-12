@@ -169,6 +169,57 @@ table.irr td.v.hl{color:var(--cinnabar)}
 .empty{padding:36px 16px;text-align:center;color:var(--ink-soft);font-size:14px}
 .pager{display:flex;justify-content:center;gap:8px;padding:12px;border-top:1px solid var(--rule)}
 
+/* 拼写练习区 */
+.spell-box{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:14px 15px;margin-bottom:14px}
+.spell-input-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spell-input{flex:1;min-width:180px;background:var(--paper-card);border:1.5px solid var(--rule);border-radius:2px;
+  padding:10px 12px;font-family:var(--mono);font-size:19px;letter-spacing:.04em;color:var(--ink)}
+.spell-input:focus{outline:none;border-color:var(--cinnabar);background:#fff}
+.btn.primary{background:var(--ink);color:var(--paper-card);border-color:var(--ink)}
+.btn.primary:hover{background:var(--cinnabar);border-color:var(--cinnabar);color:#F3F5F1}
+.spell-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.hint-banner{margin-top:10px;padding:8px 12px;background:#FAF8F2;border:1px dashed var(--gold);border-radius:2px;
+  font-family:var(--mono);font-size:17px;letter-spacing:.14em;color:var(--ink);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hint-banner .hint-len{font-family:var(--sans);font-size:12px;letter-spacing:0;color:var(--ink-soft)}
+.blank{display:inline-block;min-width:44px;border-bottom:1.8px solid var(--cinnabar);color:var(--cinnabar);
+  font-family:var(--mono);font-weight:600;text-align:center;padding:0 4px;margin:0 1px;line-height:1.2}
+
+/* 揭晓反馈与逐字母纠错 */
+.verdict{border-radius:3px;padding:12px 15px;margin-bottom:14px;border:1px solid var(--rule)}
+.verdict.ok{background:#EEF5F0;border-color:rgba(63,107,82,.45);color:var(--moss)}
+.verdict.bad{background:#FBF1F0;border-color:rgba(158,43,37,.4);color:var(--cinnabar)}
+.verdict-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.diff-wrap{margin-top:9px;font-family:var(--mono);font-size:16px;line-height:1.8;color:var(--ink)}
+.diff-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.diff-lab{font-family:var(--sans);font-size:12px;color:var(--ink-soft);min-width:52px}
+.ch-ok{color:var(--moss);font-weight:600}
+.ch-err{background:#F6D6D3;color:var(--cinnabar);text-decoration:line-through;padding:0 2px;border-radius:2px}
+.ch-miss{background:#FCE8C5;color:var(--gold);font-weight:700;padding:0 2px;border-radius:2px}
+.next-bar{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.next-bar .spacer{flex:1}
+
+/* 错题本浮层 */
+.overlay{position:fixed;inset:0;background:rgba(35,36,31,.45);z-index:30;
+  display:flex;align-items:center;justify-content:center;padding:16px}
+.overlay[hidden]{display:none}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-radius:3px;
+  width:100%;max-width:560px;max-height:85vh;display:flex;flex-direction:column}
+.sheet .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 15px;border-bottom:1px solid var(--rule)}
+.sheet .head b{font-family:var(--serif);font-size:16px}
+.sheet .head .spacer{flex:1}
+.sheet .body{overflow-y:auto;padding:6px 0}
+.wrow{display:flex;align-items:center;gap:10px;padding:9px 15px;border-bottom:1px solid rgba(198,202,191,.5);font-size:13.5px}
+.wrow:last-child{border-bottom:none}
+.wrow .ww{font-weight:600;font-family:var(--mono);font-size:15px}
+.wrow .wzh{color:var(--ink-soft);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .wcnt{font-size:11.5px;color:var(--cinnabar)}
+.sheet .foot{padding:11px 15px;border-top:1px solid var(--rule);display:flex;gap:8px;flex-wrap:wrap}
+.summary-list{margin:12px 0 0;padding:0;list-style:none}
+.summary-list li{padding:8px 11px;background:#fff;border:1px solid rgba(198,202,191,.7);border-radius:2px;margin-bottom:6px;
+  display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px}
+.summary-list .sw{font-family:var(--mono);font-weight:700;color:var(--cinnabar);font-size:15px}
+.summary-list .smy{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);text-decoration:line-through}
+
 @media(max-width:480px){
   .wrap{padding:16px 12px 60px}
   .card{padding:17px 14px}
@@ -188,11 +239,11 @@ table.irr td.v.hl{color:var(--cinnabar)}
 
   <nav class="tabs" id="tabs">
     <button data-tab="words" aria-pressed="true">词汇手册</button>
+    <button data-tab="spell" aria-pressed="false">会不会拼</button>
     <button data-tab="phrases" aria-pressed="false">词组与搭配</button>
     <button data-tab="irregular" aria-pressed="false">不规则动词</button>
-    <button disabled title="第二轮建设">过词（待建）</button>
-    <button disabled title="第二轮建设">会不会用（待建）</button>
-    <button disabled title="第二轮建设">会不会拼（待建）</button>
+    <button disabled title="后续建设">过词（待建）</button>
+    <button disabled title="后续建设">会不会用（待建）</button>
   </nav>
 
   <!-- 词汇手册面板 -->
@@ -251,6 +302,60 @@ table.irr td.v.hl{color:var(--cinnabar)}
     <div id="w-stage"></div>
   </section>
 
+  <!-- 拼写练习面板（会不会拼） -->
+  <section id="panel-spell" hidden>
+    <div class="opts">
+      <div class="optrow">
+        <div class="field">
+          <label for="s-book">书册 / 单元</label>
+          <select id="s-book"></select>
+        </div>
+        <div class="field">
+          <label for="s-tag">范围 / 分类</label>
+          <select id="s-tag">
+            <option value="">全部词表</option>
+            <option value="__wrong">只练拼错过的</option>
+            <option value="必修">必修词表</option>
+            <option value="选必">选必词表</option>
+            <option value="高频">课标外高频</option>
+            <option value="旁注">课文旁注</option>
+            <option value="高考">高考词</option>
+            <option value="基础">基础词</option>
+            <option value="人名">人名</option>
+            <option value="中国文化">中国文化词</option>
+            <option value="专有名词">专有名词</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-order">顺序</label>
+          <select id="s-order">
+            <option value="shuffle" selected>打乱</option>
+            <option value="az">字母顺序 A→Z</option>
+            <option value="first">课本首次出现</option>
+            <option value="freq">高频优先</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-count">题量</label>
+          <select id="s-count">
+            <option value="10">10 词</option>
+            <option value="20" selected>20 词</option>
+            <option value="30">30 词</option>
+            <option value="50">50 词</option>
+            <option value="0">全部</option>
+          </select>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span id="s-tally">准备开始</span>
+        <span class="spacer"></span>
+        <button class="linkbtn" id="btn-open-wrong" style="margin-left:0">我的拼写错题（0）</button>
+        <button class="btn sm" id="btn-spell-restart">重新抽题</button>
+      </div>
+    </div>
+    <div id="s-stage"></div>
+  </section>
+
   <!-- 词组与搭配面板 -->
   <section id="panel-phrases" hidden>
     <div class="opts">
@@ -292,6 +397,10 @@ table.irr td.v.hl{color:var(--cinnabar)}
   </section>
 </div>
 
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" id="sheet"></div>
+</div>
+
 <script>
 (function(){
   const DATA = window.EN_DATA;
@@ -316,7 +425,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
   const wordIndex = new Map();
   WORDS.forEach((w, idx) => {
     wordIndex.set(w.w, idx);
-    const formVals = w.f ? Object.values(w.f) : [];
+    const formVals = w.f ? Object.values(w.f).flatMap(v => String(v).split(/[/,;]+/).map(s => s.trim()).filter(Boolean)) : [];
     const seenVals = w.seen || [];
     const phVals = w.ph ? w.ph.map(p => p.p) : [];
     w._forms = new Set([w.w, ...formVals.map(s=>s.toLowerCase()), ...seenVals.map(s=>s.toLowerCase())]);
@@ -338,6 +447,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
     sel.innerHTML = html;
   }
   fillBookSelect(document.getElementById("f-book"), true);
+  fillBookSelect(document.getElementById("s-book"), true);
   fillBookSelect(document.getElementById("f-pbook"), false);
 
   const azBar = document.getElementById("az-bar");
@@ -658,6 +768,591 @@ table.irr td.v.hl{color:var(--cinnabar)}
     });
   }
 
+  /* ================= 拼写练习（会不会拼） ================= */
+  const WRONG_KEY = "xkfx_en_spell_wrong";
+  let wrongMap = {};
+  try{ wrongMap = JSON.parse(localStorage.getItem(WRONG_KEY) || "{}") || {}; }catch(e){ wrongMap = {}; }
+
+  function saveWrong(){
+    try{ localStorage.setItem(WRONG_KEY, JSON.stringify(wrongMap)); }catch(e){}
+    updateWrongBtn();
+  }
+  function updateWrongBtn(){
+    const n = Object.keys(wrongMap).length;
+    document.getElementById("btn-open-wrong").textContent = `我的拼写错题（${n}）`;
+  }
+
+  /**
+   * 防露底挖空：把文本中出现的目标词及所有变形（含撇号/连字符词、弯撇号）统一替换成空白下划线。
+   * 先对纯文本做占位符替换再 HTML 转义，避免 &amp;/&quot; 等实体被误伤。
+   */
+  function buildTargetRegex(wordObj){
+    const forms = [...wordObj._forms]
+      .filter(f => f && (f.length >= 2 || f === wordObj.w))
+      .sort((a,b) => b.length - a.length);
+    if(!forms.length) return null;
+    const alt = forms.map(f =>
+      f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+       .replace(/['’]/g, "['’]")
+       .replace(/[-–—]/g, "[-–—]")
+    ).join("|");
+    return new RegExp("(^|[^A-Za-z])(" + alt + ")(?![A-Za-z])", "gi");
+  }
+
+  function maskTargetHtml(text, wordObj){
+    if(!text) return "";
+    const rx = buildTargetRegex(wordObj);
+    if(!rx) return esc(text);
+    const marked = String(text).replace(rx, "$1\u0001BLANK\u0002");
+    return esc(marked).replace(/\u0001BLANK\u0002/g, '<span class="blank">______</span>');
+  }
+
+  function renderMaskedParagraph(fullText, targetSent, wordObj, expanded){
+    const pos = targetSent ? fullText.indexOf(targetSent) : -1;
+    if(pos < 0){
+      return `<span class="here">${maskTargetHtml(fullText, wordObj)}</span>`;
+    }
+    let before = fullText.slice(0, pos);
+    let after = fullText.slice(pos + targetSent.length);
+    const isLong = fullText.length > 680;
+    if(isLong && !expanded){
+      if(before.length > 180) before = "…" + before.slice(-180).replace(/^\S*\s+/, "");
+      if(after.length > 180) after = after.slice(0, 180).replace(/\s+\S*$/, "") + "…";
+    }
+    return `${maskTargetHtml(before, wordObj)}<span class="here">${maskTargetHtml(targetSent, wordObj)}</span>${maskTargetHtml(after, wordObj)}`;
+  }
+
+  /**
+   * 渐进提示（点「加点提示」触发）：
+   *   level 1：显示首字母 + 尾字母 + 字母数（如 t _ _ _ _ e）
+   *   level 2+：每次从左右交替多透出一个字母，直到只剩最多 1 个空白
+   *   连字符 '-' 与撇号 "'" 原样显示，不难为人。
+   */
+  function buildHintMask(word, level){
+    const chars = [...word];
+    const letterIdxs = [];
+    chars.forEach((c, i) => { if(/[A-Za-zÀ-ÿ]/.test(c)) letterIdxs.push(i); });
+    const L = letterIdxs.length;
+    const shown = new Set();
+    if(L <= 1){
+      // 1 字母词只给长度
+    } else if(L === 2){
+      shown.add(letterIdxs[0]);
+    } else {
+      // level 1：首尾字母
+      shown.add(letterIdxs[0]);
+      shown.add(letterIdxs[L - 1]);
+      let left = 1, right = L - 2;
+      let extra = level - 1;
+      let side = 0;
+      while(extra > 0 && left < right){
+        if(side % 2 === 0){ shown.add(letterIdxs[left]); left++; }
+        else { shown.add(letterIdxs[right]); right--; }
+        extra--;
+        side++;
+      }
+    }
+    const display = chars.map((c, i) => {
+      if(!/[A-Za-zÀ-ÿ]/.test(c)) return c;
+      return shown.has(i) ? c : "_";
+    }).join(" ");
+    const remaining = Math.max(0, L - shown.size);
+    return { display, len: L, remaining };
+  }
+
+  function normSpell(s){
+    return String(s || "").trim().toLowerCase().replace(/[‘’]/g, "'").replace(/[–—]/g, "-");
+  }
+
+  /**
+   * 逐字母编辑距离对齐：清楚标红拼错/多余字母和漏掉字母。
+   */
+  function renderSpellDiff(typed, target){
+    const a = [...normSpell(typed)];
+    const b = [...normSpell(target)];
+    const m = a.length, n = b.length;
+    const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+    for(let i = 0; i <= m; i++) dp[i][0] = i;
+    for(let j = 0; j <= n; j++) dp[0][j] = j;
+    for(let i = 1; i <= m; i++){
+      for(let j = 1; j <= n; j++){
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      }
+    }
+    const myOut = [], ansOut = [];
+    let i = m, j = n;
+    while(i > 0 || j > 0){
+      if(i > 0 && j > 0 && a[i - 1] === b[j - 1]){
+        myOut.push(`<span class="ch-ok">${esc(a[i - 1])}</span>`);
+        ansOut.push(`<span class="ch-ok">${esc(b[j - 1])}</span>`);
+        i--; j--;
+      } else if(i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1){
+        myOut.push(`<span class="ch-err">${esc(a[i - 1])}</span>`);
+        ansOut.push(`<span class="ch-miss">${esc(b[j - 1])}</span>`);
+        i--; j--;
+      } else if(i > 0 && dp[i][j] === dp[i - 1][j] + 1){
+        myOut.push(`<span class="ch-err">${esc(a[i - 1])}</span>`);
+        i--;
+      } else {
+        ansOut.push(`<span class="ch-miss">${esc(b[j - 1])}</span>`);
+        j--;
+      }
+    }
+    myOut.reverse();
+    ansOut.reverse();
+    return `<div class="diff-wrap">
+      <div class="diff-row"><span class="diff-lab">你的拼写</span><span>${myOut.join("") || '<i style="color:var(--ink-faint)">（空）</i>'}</span></div>
+      <div class="diff-row"><span class="diff-lab">正确拼写</span><span>${ansOut.join("")}</span></div>
+    </div>`;
+  }
+
+  let spellQueue = [];
+  let spellPos = 0;
+  let spellHintLvl = 0;
+  let spellRevealed = false;
+  let spellLastResult = null; // { ok, typed, gaveUp }
+  let spellSession = { done: 0, yes: 0, no: 0, wrong: [] };
+
+  function updateSpellTally(){
+    const el = document.getElementById("s-tally");
+    if(!spellQueue.length){
+      el.textContent = "当前范围暂无题目";
+      return;
+    }
+    el.textContent = `进度 ${Math.min(spellPos + (spellRevealed ? 1 : 0), spellQueue.length)} / ${spellQueue.length} · 对 ${spellSession.yes} · 错 ${spellSession.no}`;
+  }
+
+  function startSpellRound(customWords){
+    let pool;
+    if(customWords){
+      pool = customWords.slice();
+    } else {
+      const bk = document.getElementById("s-book").value;
+      const tag = document.getElementById("s-tag").value;
+      pool = WORDS.filter(w => {
+        if(bk){
+          if(bk.includes("-U")){
+            if(!w.u || !w.u.includes(bk)) return false;
+          } else {
+            if(!w.u || !w.u.some(u => u.startsWith(bk + "-"))) return false;
+          }
+        }
+        if(tag === "__wrong"){
+          if(!wrongMap[w.w]) return false;
+        } else if(tag){
+          if(!w.tags || !w.tags.includes(tag)) return false;
+        }
+        return true;
+      });
+    }
+
+    const order = document.getElementById("s-order").value;
+    if(order === "shuffle"){
+      pool = pool.slice();
+      for(let i = pool.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+    } else if(order === "first"){
+      pool = pool.slice().sort((a,b) => a._firstKey - b._firstKey || a.w.localeCompare(b.w));
+    } else if(order === "freq"){
+      pool = pool.slice().sort((a,b) => b.cnt - a.cnt || a.w.localeCompare(b.w));
+    } else {
+      pool = pool.slice().sort((a,b) => a.w.localeCompare(b.w));
+    }
+
+    const cnt = +document.getElementById("s-count").value;
+    if(!customWords && cnt > 0 && pool.length > cnt) pool = pool.slice(0, cnt);
+
+    spellQueue = pool;
+    spellPos = 0;
+    spellHintLvl = 0;
+    spellRevealed = false;
+    spellLastResult = null;
+    spellSession = { done: 0, yes: 0, no: 0, wrong: [] };
+    renderSpell();
+  }
+
+  function submitSpell(giveUp){
+    if(spellRevealed || spellPos >= spellQueue.length) return;
+    const w = spellQueue[spellPos];
+    const inp = document.getElementById("spell-input");
+    const typed = inp ? inp.value.trim() : "";
+    if(!giveUp && !typed){
+      if(inp) inp.focus();
+      return;
+    }
+    const ok = !giveUp && normSpell(typed) === normSpell(w.w);
+    spellRevealed = true;
+    spellLastResult = { ok, typed, gaveUp: !!giveUp };
+    spellSession.done++;
+    if(ok){
+      spellSession.yes++;
+    } else {
+      spellSession.no++;
+      spellSession.wrong.push({ w, typed: giveUp ? "（看答案）" : typed });
+      const prev = wrongMap[w.w] || { n: 0 };
+      wrongMap[w.w] = { n: (prev.n || 0) + 1, last: giveUp ? "" : typed, t: Date.now() };
+      saveWrong();
+    }
+    renderSpell();
+  }
+
+  function nextSpell(){
+    if(spellPos < spellQueue.length){
+      spellPos++;
+      spellHintLvl = 0;
+      spellRevealed = false;
+      spellLastResult = null;
+      renderSpell();
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function renderSpell(){
+    updateSpellTally();
+    const stage = document.getElementById("s-stage");
+    if(!spellQueue.length){
+      const isWrongOnly = document.getElementById("s-tag").value === "__wrong";
+      stage.innerHTML = `<div class="card empty">${isWrongOnly ? "拼写错题本目前是空的！先切回「全部词表」或某一单元练一轮吧。" : "当前筛选范围内没有词，试试放宽书册或分类。"}</div>`;
+      return;
+    }
+
+    // 一轮结束总结
+    if(spellPos >= spellQueue.length){
+      const rate = spellSession.done ? Math.round(spellSession.yes * 100 / spellSession.done) : 0;
+      const wrongListHtml = spellSession.wrong.length
+        ? `<div class="sec"><div class="sec-title">本轮拼错（${spellSession.wrong.length} 词）</div><ul class="summary-list">` +
+          spellSession.wrong.map(item => `<li><span class="sw">${esc(item.w.w)}</span><span class="ripa">${esc(item.w.ipa)}</span><span class="smy">${esc(item.typed)}</span><span style="color:var(--ink-soft)">${esc(item.w.zh)}</span></li>`).join("") +
+          `</ul></div>`
+        : `<div class="sec" style="color:var(--moss);font-weight:600">全对！这一轮一词未错。</div>`;
+      stage.innerHTML = `<div class="card">
+        <div style="font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:8px">本轮拼写完成</div>
+        <div style="color:var(--ink-soft);font-size:14px">共完成 <b>${spellSession.done}</b> 词 · 拼对 <b style="color:var(--moss)">${spellSession.yes}</b> 词（${rate}%）· 拼错 <b style="color:var(--cinnabar)">${spellSession.no}</b> 词</div>
+        ${wrongListHtml}
+        <div class="next-bar">
+          ${spellSession.wrong.length ? '<button class="btn primary" id="btn-retry-wrong">只练本轮错词</button>' : ""}
+          <button class="btn" id="btn-again">再来一轮</button>
+        </div>
+      </div>`;
+      const rw = document.getElementById("btn-retry-wrong");
+      if(rw) rw.onclick = () => startSpellRound(spellSession.wrong.map(x => x.w));
+      document.getElementById("btn-again").onclick = () => startSpellRound();
+      return;
+    }
+
+    const w = spellQueue[spellPos];
+    const tagsHtml = (w.tags || []).map(t => `<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join("");
+
+    // ===== 状态 A：作答中（隐藏词头与变形，全文本防露底挖空） =====
+    if(!spellRevealed){
+      let hintHtml = "";
+      if(spellHintLvl > 0){
+        const h = buildHintMask(w.w, spellHintLvl);
+        hintHtml = `<div class="hint-banner" id="spell-hint"><span>${esc(h.display)}</span><span class="hint-len">共 ${h.len} 个字母${h.remaining > 0 ? `（还剩 ${h.remaining} 处未显示）` : "（已全部提示）"}</span></div>`;
+      }
+
+      // 词组（挖掉目标词）
+      let phHtml = "";
+      if(w.ph && w.ph.length){
+        phHtml = `<div class="sec"><div class="sec-title">词组与固定搭配（已挖空）</div><div class="ph-list">` +
+          w.ph.map(p => `<div class="ph-item"><span class="p-en">${maskTargetHtml(p.p, w)}</span><span class="p-zh">${maskTargetHtml(p.zh, w)}</span><span class="p-src">${esc(p.src)}</span></div>`).join("") +
+          `</div></div>`;
+      }
+
+      // 课本原文段落（挖掉目标词及变形）
+      let txHtml = "";
+      if(w.tx && w.tx.length){
+        const hasRealPara = w.tx.some(e => typeof e.pid === "number");
+        const titleTxt = hasRealPara ? "课本原文段落（已挖空）" : "课本出处（已挖空）";
+        const boxes = w.tx.map((e, idx) => {
+          if(typeof e.pid === "number" && PARAS[e.pid]){
+            const pObj = PARAS[e.pid];
+            return `<div class="para-box">
+              <div class="para-text">${renderMaskedParagraph(pObj.t, e.s, w, false)}</div>
+              <div class="para-meta">
+                ${pObj.rd ? '<span class="rd-pill">主课文自然段</span>' : '<span class="rd-pill" style="color:var(--ink-soft);border-color:var(--rule)">课本正文</span>'}
+                <span>出处：${esc(pObj.loc)}</span>
+              </div>
+            </div>`;
+          }
+          return `<div class="para-box ref">
+            <div class="para-text"><span class="here">${maskTargetHtml(e.ref || e.en || "", w)}</span></div>
+            <div class="para-meta"><span>${esc(e.loc || "")}</span></div>
+          </div>`;
+        }).join("");
+        txHtml = `<div class="sec"><div class="sec-title">${titleTxt}</div><div class="para-list">${boxes}</div></div>`;
+      }
+
+      // 字典例句（挖掉目标词及变形，保留简体中文）
+      let dxHtml = "";
+      if(w.dx && w.dx.length){
+        dxHtml = `<div class="sec"><div class="sec-title">字典例句（已挖空）</div><div class="ex-list">` +
+          w.dx.map(e => `<div class="ex-item"><div class="ex-en">${maskTargetHtml(e.en, w)}</div>` +
+            (e.zh ? `<div class="ex-zh">${maskTargetHtml(e.zh, w)}</div>` : "") +
+            `<div class="ex-loc">来源：${esc(e.src === "Wiktionary" ? "Wiktionary（纯英文例句）" : e.src)}</div></div>`).join("") +
+          `</div></div>`;
+      }
+
+      stage.innerHTML = `<div class="card">
+        <div class="card-head">
+          ${w.ipa ? `<span class="ipa" style="font-size:18px;color:var(--ink)">${esc(w.ipa)}</span>` : '<span class="ipa">（无音标）</span>'}
+          ${w.pos ? `<span class="pos">${esc(w.pos)}</span>` : ""}
+          <button class="speak" id="btn-s-speak" title="听发音">朗读</button>
+          <span class="meta-txt">第 ${spellPos + 1} / ${spellQueue.length} 词</span>
+        </div>
+        <div class="tags">${tagsHtml}</div>
+
+        <div class="spell-box">
+          <div class="spell-input-row">
+            <input id="spell-input" class="spell-input" type="text" placeholder="输入单词拼写，回车检查…"
+              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="latin">
+            <button class="btn primary" id="btn-s-check">检查</button>
+          </div>
+          <div class="spell-actions">
+            <button class="btn sm" id="btn-s-hint">加点提示</button>
+            <button class="btn sm" id="btn-s-giveup">看答案</button>
+            <span style="font-size:12px;color:var(--ink-faint);margin-left:auto">不区分大小写 · 回车提交</span>
+          </div>
+          ${hintHtml}
+        </div>
+
+        <div class="def-block">
+          <div class="zh">${maskTargetHtml(w.zh, w)}</div>
+          ${w.en ? `<div class="en-def"><span class="esrc">${esc(w.esrc || "英文释义")}</span>${maskTargetHtml(w.en, w)}</div>` : ""}
+        </div>
+        ${phHtml}${txHtml}${dxHtml}
+      </div>`;
+
+      const inp = document.getElementById("spell-input");
+      if(inp){
+        inp.focus();
+        inp.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); submitSpell(false); } };
+      }
+      document.getElementById("btn-s-speak").onclick = () => speakWord(w.w);
+      document.getElementById("btn-s-check").onclick = () => submitSpell(false);
+      document.getElementById("btn-s-hint").onclick = () => {
+        const curVal = inp ? inp.value : "";
+        spellHintLvl++;
+        renderSpell();
+        const inp2 = document.getElementById("spell-input");
+        if(inp2){ inp2.value = curVal; inp2.focus(); }
+      };
+      document.getElementById("btn-s-giveup").onclick = () => submitSpell(true);
+      return;
+    }
+
+    // ===== 状态 B：揭晓后（无论拼对拼错，完整展示单词卡片 + 「下一词 →」） =====
+    const r = spellLastResult;
+    const verdictHtml = r.ok
+      ? `<div class="verdict ok"><div class="verdict-head"><span>✓ 拼写正确：<code>${esc(w.w)}</code></span>${wrongMap[w.w] ? '<button class="btn sm" id="btn-drop-wrong" style="margin-left:auto">已掌握，移出错题本</button>' : ""}</div></div>`
+      : `<div class="verdict bad"><div class="verdict-head"><span>${r.gaveUp ? "已看答案" : "✗ 拼写有误"}（已记入拼写错题本）</span></div>${r.gaveUp ? "" : renderSpellDiff(r.typed, w.w)}</div>`;
+
+    let formsHtml = "";
+    if(w.f && Object.keys(w.f).length){
+      const order = ["p","d","i","3","s","r","t"];
+      const chips = order.filter(k => w.f[k]).map(k =>
+        `<div class="form-chip"><span>${FORM_NAMES[k]}</span><b>${esc(w.f[k])}</b></div>`
+      ).join("");
+      const seenExtra = w.seen && w.seen.length ? `<div class="src-note">课本出现写法：${esc(w.seen.join(" / "))}</div>` : "";
+      formsHtml = `<div class="sec"><div class="sec-title">词形变化</div><div class="forms-grid">${chips}</div>${seenExtra}</div>`;
+    } else if(w.seen && w.seen.length > 1){
+      formsHtml = `<div class="sec"><div class="sec-title">课本出现写法</div><div class="src-note">${esc(w.seen.join(" / "))}</div></div>`;
+    }
+
+    let phHtml = "";
+    if(w.ph && w.ph.length){
+      phHtml = `<div class="sec"><div class="sec-title">词组与固定搭配（${w.ph.length}）</div><div class="ph-list">` +
+        w.ph.map(p => `<div class="ph-item"><span class="p-en">${esc(p.p)}</span><span class="p-zh">${esc(p.zh)}</span><span class="p-src">${esc(p.src)}</span></div>`).join("") +
+        `</div></div>`;
+    }
+
+    let txHtml = "";
+    if(w.tx && w.tx.length){
+      const hasRealPara = w.tx.some(e => typeof e.pid === "number");
+      const titleTxt = hasRealPara ? "课本原文段落" : "课本出处（片名 / 表格）";
+      const boxes = w.tx.map((e, idx) => {
+        if(typeof e.pid === "number" && PARAS[e.pid]){
+          const pObj = PARAS[e.pid];
+          const isLong = pObj.t.length > 680;
+          return `<div class="para-box">
+            <div class="para-text" id="spt-${idx}">${renderParagraphWithSentence(pObj.t, e.s, w, false)}</div>
+            <div class="para-meta">
+              ${pObj.rd ? '<span class="rd-pill">主课文自然段</span>' : '<span class="rd-pill" style="color:var(--ink-soft);border-color:var(--rule)">课本正文</span>'}
+              <span>出处：${esc(pObj.loc)}</span>
+              ${isLong ? `<button class="linkbtn" data-stoggle="${idx}" data-exp="0">展开全段</button>` : ""}
+            </div>
+          </div>`;
+        }
+        return `<div class="para-box ref">
+          <div class="para-text"><span class="here">${highlightWord(e.ref || e.en || "", w)}</span></div>
+          <div class="para-meta"><span>${esc(e.loc || "")}</span></div>
+        </div>`;
+      }).join("");
+      txHtml = `<div class="sec"><div class="sec-title">${titleTxt}${hasRealPara ? '<span class="badge">本句深色 · 上下文淡灰</span>' : ''}</div><div class="para-list">${boxes}</div></div>`;
+    }
+
+    let dxHtml = "";
+    if(w.dx && w.dx.length){
+      dxHtml = `<div class="sec"><div class="sec-title">字典例句</div><div class="ex-list">` +
+        w.dx.map(e => `<div class="ex-item"><div class="ex-en">${highlightWord(e.en, w)}</div>` +
+          (e.zh ? `<div class="ex-zh">${esc(e.zh)}</div>` : "") +
+          `<div class="ex-loc">来源：${esc(e.src === "Wiktionary" ? "Wiktionary（纯英文例句）" : e.src)}</div></div>`).join("") +
+        `</div></div>`;
+    }
+
+    const unitsTxt = (w.u && w.u.length) ? w.u.slice(0,8).join("、") + (w.u.length>8 ? ` 等 ${w.u.length} 单元` : "") : "";
+    const isLast = spellPos >= spellQueue.length - 1;
+
+    stage.innerHTML = `<div class="card">
+      ${verdictHtml}
+      <div class="card-head">
+        <span class="headword">${esc(w.w)}</span>
+        ${w.ipa ? `<span class="ipa">${esc(w.ipa)}</span>` : ""}
+        ${w.pos ? `<span class="pos">${esc(w.pos)}</span>` : ""}
+        <button class="speak" id="btn-s-speak" title="朗读单词">朗读</button>
+      </div>
+      <div class="tags">
+        ${tagsHtml}
+        <span class="meta-txt">出现 ${w.cnt} 次 · 首次 ${esc(w.first)}</span>
+      </div>
+      <div class="def-block">
+        <div class="zh">${esc(w.zh)}</div>
+        ${w.en ? `<div class="en-def"><span class="esrc">${esc(w.esrc || "英文释义")}</span>${esc(w.en)}</div>` : ""}
+        <div class="src-note">中文释义来源：${esc(w.src)}${unitsTxt ? " · 分布：" + esc(unitsTxt) : ""}</div>
+      </div>
+      ${formsHtml}${phHtml}${txHtml}${dxHtml}
+      <div class="next-bar">
+        <span style="font-size:12.5px;color:var(--ink-faint)">第 ${spellPos + 1} / ${spellQueue.length} 词 · 按回车也可切换</span>
+        <span class="spacer"></span>
+        <button class="btn primary" id="btn-s-next">${isLast ? "查看本轮结果 →" : "下一词 →"}</button>
+      </div>
+    </div>`;
+
+    document.getElementById("btn-s-speak").onclick = () => speakWord(w.w);
+    const nextBtn = document.getElementById("btn-s-next");
+    nextBtn.onclick = nextSpell;
+    nextBtn.focus();
+    const dropBtn = document.getElementById("btn-drop-wrong");
+    if(dropBtn){
+      dropBtn.onclick = () => {
+        delete wrongMap[w.w];
+        saveWrong();
+        dropBtn.textContent = "已移出";
+        dropBtn.disabled = true;
+      };
+    }
+    stage.querySelectorAll("button[data-stoggle]").forEach(btn => {
+      btn.onclick = () => {
+        const i = +btn.dataset.stoggle;
+        const exp = btn.dataset.exp === "0";
+        btn.dataset.exp = exp ? "1" : "0";
+        btn.textContent = exp ? "收起" : "展开全段";
+        const e = w.tx[i];
+        document.getElementById("spt-" + i).innerHTML =
+          renderParagraphWithSentence(PARAS[e.pid].t, e.s, w, exp);
+      };
+    });
+  }
+
+  /* 拼写错题本浮层 */
+  function openWrongSheet(){
+    const ov = document.getElementById("overlay");
+    const sh = document.getElementById("sheet");
+    const keys = Object.keys(wrongMap).sort((a,b) => (wrongMap[b].t || 0) - (wrongMap[a].t || 0));
+    const rows = keys.length
+      ? keys.map(k => {
+          const idx = wordIndex.get(k);
+          const wObj = idx !== undefined ? WORDS[idx] : null;
+          const info = wrongMap[k];
+          return `<div class="wrow">
+            <span class="ww">${esc(k)}</span>
+            <span class="wzh">${esc(wObj ? wObj.zh : "")}</span>
+            <span class="wcnt">错 ${info.n || 1} 次</span>
+            <button class="btn sm" data-del="${esc(k)}">移除</button>
+          </div>`;
+        }).join("")
+      : '<div class="empty">还没有拼写错题。</div>';
+
+    sh.innerHTML = `<div class="head">
+        <b>我的拼写错题（${keys.length}）</b>
+        <span class="spacer"></span>
+        <button class="btn sm" id="w-close">关闭</button>
+      </div>
+      <div class="body">${rows}</div>
+      <div class="foot">
+        ${keys.length ? '<button class="btn primary sm" id="w-practice">只练这些</button>' : ""}
+        <button class="btn sm" id="w-export">导出备份</button>
+        <button class="btn sm" id="w-import">导入备份</button>
+        ${keys.length ? '<button class="btn sm" id="w-clear" style="margin-left:auto;color:var(--cinnabar)">清空</button>' : ""}
+      </div>`;
+    ov.hidden = false;
+
+    document.getElementById("w-close").onclick = () => { ov.hidden = true; };
+    ov.onclick = e => { if(e.target === ov) ov.hidden = true; };
+    sh.querySelectorAll("button[data-del]").forEach(btn => {
+      btn.onclick = () => {
+        delete wrongMap[btn.dataset.del];
+        saveWrong();
+        openWrongSheet();
+      };
+    });
+    const wp = document.getElementById("w-practice");
+    if(wp) wp.onclick = () => {
+      ov.hidden = true;
+      document.getElementById("s-tag").value = "__wrong";
+      document.getElementById("s-book").value = "";
+      startSpellRound();
+    };
+    const wc = document.getElementById("w-clear");
+    if(wc) wc.onclick = () => {
+      if(confirm(`清空全部 ${keys.length} 条英语拼写错题？不可撤销。`)){
+        wrongMap = {};
+        saveWrong();
+        openWrongSheet();
+      }
+    };
+    document.getElementById("w-export").onclick = () => {
+      const blob = new Blob([JSON.stringify(wrongMap, null, 2)], {type: "application/json"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "english_spell_wrong.json";
+      a.click();
+    };
+    document.getElementById("w-import").onclick = () => {
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = ".json";
+      inp.onchange = () => {
+        const f = inp.files[0];
+        if(!f) return;
+        const fr = new FileReader();
+        fr.onload = () => {
+          try{
+            const parsed = JSON.parse(fr.result);
+            if(parsed && typeof parsed === "object"){
+              for(const k in parsed){
+                if(wordIndex.has(k)){
+                  const prev = wrongMap[k] || { n: 0, t: 0 };
+                  wrongMap[k] = {
+                    n: Math.max(prev.n || 0, parsed[k].n || 1),
+                    last: parsed[k].last || prev.last || "",
+                    t: Math.max(prev.t || 0, parsed[k].t || Date.now()),
+                  };
+                }
+              }
+              saveWrong();
+              openWrongSheet();
+            }
+          }catch(err){ alert("导入失败：JSON 格式无效"); }
+        };
+        fr.readAsText(f);
+      };
+      inp.click();
+    };
+  }
+
   function jumpToWord(w){
     if(!wordIndex.has(w)) return;
     switchTab("words");
@@ -679,8 +1374,13 @@ table.irr td.v.hl{color:var(--cinnabar)}
       b.setAttribute("aria-pressed", String(b.dataset.tab === tab));
     });
     document.getElementById("panel-words").hidden = (tab !== "words");
+    document.getElementById("panel-spell").hidden = (tab !== "spell");
     document.getElementById("panel-phrases").hidden = (tab !== "phrases");
     document.getElementById("panel-irregular").hidden = (tab !== "irregular");
+    if(tab === "spell"){
+      if(!spellQueue.length) startSpellRound();
+      else renderSpell();
+    }
     if(tab === "phrases") renderPhrases();
     if(tab === "irregular") renderIrregular();
   }
@@ -711,6 +1411,13 @@ table.irr td.v.hl{color:var(--cinnabar)}
     renderWords();
   };
 
+  document.getElementById("s-book").addEventListener("change", () => startSpellRound());
+  document.getElementById("s-tag").addEventListener("change", () => startSpellRound());
+  document.getElementById("s-order").addEventListener("change", () => startSpellRound());
+  document.getElementById("s-count").addEventListener("change", () => startSpellRound());
+  document.getElementById("btn-spell-restart").onclick = () => startSpellRound();
+  document.getElementById("btn-open-wrong").onclick = openWrongSheet;
+
   document.getElementById("q-phrase").addEventListener("input", () => { phrasePage = 0; renderPhrases(); });
   document.getElementById("f-psrc").addEventListener("change", () => { phrasePage = 0; renderPhrases(); });
   document.getElementById("f-pbook").addEventListener("change", () => { phrasePage = 0; renderPhrases(); });
@@ -724,11 +1431,19 @@ table.irr td.v.hl{color:var(--cinnabar)}
   };
 
   document.addEventListener("keydown", e => {
-    if(activeTab !== "words" || document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "SELECT") return;
-    if(e.key === "ArrowLeft" && cardIdx > 0){ cardIdx--; renderWords(); window.scrollTo(0,0); }
-    if(e.key === "ArrowRight" && cardIdx < filteredWords.length - 1){ cardIdx++; renderWords(); window.scrollTo(0,0); }
+    if(activeTab === "words"){
+      if(document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "SELECT") return;
+      if(e.key === "ArrowLeft" && cardIdx > 0){ cardIdx--; renderWords(); window.scrollTo(0,0); }
+      if(e.key === "ArrowRight" && cardIdx < filteredWords.length - 1){ cardIdx++; renderWords(); window.scrollTo(0,0); }
+    } else if(activeTab === "spell" && spellRevealed && e.key === "Enter"){
+      if(document.getElementById("overlay").hidden && document.activeElement.tagName !== "BUTTON"){
+        e.preventDefault();
+        nextSpell();
+      }
+    }
   });
 
+  updateWrongBtn();
   applyWordFilter();
 })();
 </script>
