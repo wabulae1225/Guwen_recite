@@ -24,12 +24,6 @@
   "upper_ratio": 1.0
  },
  {
-  "word": "e'll",
-  "count": 3,
-  "first": "NC3-U1 p.15",
-  "upper_ratio": 0.0
- },
- {
   "word": "hawkinses",
   "count": 3,
   "first": "C1-U4 p.78",
@@ -40,18 +34,6 @@
   "count": 3,
   "first": "NC4-U2 p.42",
   "upper_ratio": 1.0
- },
- {
-  "word": "ecame",
-  "count": 2,
-  "first": "C2-U3 p.50",
-  "upper_ratio": 0.0
- },
- {
-  "word": "ecome",
-  "count": 2,
-  "first": "C2-U3 p.50",
-  "upper_ratio": 0.0
  },
  {
   "word": "liangfu",
@@ -78,93 +60,15 @@
   "upper_ratio": 1.0
  },
  {
-  "word": "piz",
-  "count": 2,
-  "first": "NC2-U3 p.45",
-  "upper_ratio": 0.0
- },
- {
-  "word": "ancing",
-  "count": 1,
-  "first": "NC2-U3 p.51",
-  "upper_ratio": 0.0
- },
- {
   "word": "boondi",
   "count": 1,
   "first": "C1-U2 p.40",
   "upper_ratio": 1.0
  },
  {
-  "word": "bserved",
+  "word": "cafés",
   "count": 1,
-  "first": "C3-U1 p.15",
-  "upper_ratio": 0.0
- },
- {
-  "word": "djustable",
-  "count": 1,
-  "first": "NC4-U2 p.50",
-  "upper_ratio": 0.0
- },
- {
-  "word": "dvanced",
-  "count": 1,
-  "first": "NC4-U2 p.50",
-  "upper_ratio": 0.0
- },
- {
-  "word": "e're",
-  "count": 1,
-  "first": "NC1-U2 p.33",
-  "upper_ratio": 0.0
- },
- {
-  "word": "eeded",
-  "count": 1,
-  "first": "NC2-U4 p.69",
-  "upper_ratio": 0.0
- },
- {
-  "word": "eedn't",
-  "count": 1,
-  "first": "NC3-U4 p.81",
-  "upper_ratio": 0.0
- },
- {
-  "word": "egree",
-  "count": 1,
-  "first": "C2-U3 p.50",
-  "upper_ratio": 0.0
- },
- {
-  "word": "eifer",
-  "count": 1,
-  "first": "NC2-U1 p.15",
-  "upper_ratio": 0.0
- },
- {
-  "word": "eing",
-  "count": 1,
-  "first": "C2-U3 p.51",
-  "upper_ratio": 0.0
- },
- {
-  "word": "eparated",
-  "count": 1,
-  "first": "C2-U3 p.50",
-  "upper_ratio": 0.0
- },
- {
-  "word": "everal",
-  "count": 1,
-  "first": "C1-U1 p.15",
-  "upper_ratio": 0.0
- },
- {
-  "word": "fforts",
-  "count": 1,
-  "first": "NC1-U3 p.51",
+  "first": "NC1-U3 p.53",
   "upper_ratio": 0.0
  },
  {
@@ -180,51 +84,9 @@
   "upper_ratio": 1.0
  },
  {
-  "word": "hether",
-  "count": 1,
-  "first": "NC3-U2 p.39",
-  "upper_ratio": 0.0
- },
- {
-  "word": "hould",
-  "count": 1,
-  "first": "NC3-U4 p.81",
-  "upper_ratio": 0.0
- },
- {
-  "word": "houldn't",
-  "count": 1,
-  "first": "NC3-U4 p.81",
-  "upper_ratio": 0.0
- },
- {
-  "word": "hrough",
-  "count": 1,
-  "first": "C1-U1 p.15",
-  "upper_ratio": 0.0
- },
- {
   "word": "icient",
   "count": 1,
   "first": "NC2-U1 p.19",
-  "upper_ratio": 0.0
- },
- {
-  "word": "idn't",
-  "count": 1,
-  "first": "NC3-U4 p.81",
-  "upper_ratio": 0.0
- },
- {
-  "word": "igh-tech",
-  "count": 1,
-  "first": "NC4-U2 p.50",
-  "upper_ratio": 0.0
- },
- {
-  "word": "igital",
-  "count": 1,
-  "first": "C3-U1 p.15",
   "upper_ratio": 0.0
  },
  {
@@ -288,51 +150,9 @@
   "upper_ratio": 0.0
  },
  {
-  "word": "omeday",
+  "word": "piz",
   "count": 1,
-  "first": "C2-U1 p.15",
-  "upper_ratio": 0.0
- },
- {
-  "word": "omeone",
-  "count": 1,
-  "first": "NC4-U1 p.15",
-  "upper_ratio": 0.0
- },
- {
-  "word": "ometimes",
-  "count": 1,
-  "first": "NC2-U1 p.15",
-  "upper_ratio": 0.0
- },
- {
-  "word": "otton",
-  "count": 1,
-  "first": "NC1-U3 p.51",
-  "upper_ratio": 0.0
- },
- {
-  "word": "ounded",
-  "count": 1,
-  "first": "NC2-U4 p.69",
-  "upper_ratio": 0.0
- },
- {
-  "word": "owever",
-  "count": 1,
-  "first": "C1-U4 p.69",
-  "upper_ratio": 0.0
- },
- {
-  "word": "pacious",
-  "count": 1,
-  "first": "NC4-U2 p.50",
-  "upper_ratio": 0.0
- },
- {
-  "word": "pset",
-  "count": 1,
-  "first": "C3-U4 p.69",
+  "first": "NC2-U3 p.45",
   "upper_ratio": 0.0
  },
  {
@@ -340,30 +160,6 @@
   "count": 1,
   "first": "NC4-U3 p.68",
   "upper_ratio": 1.0
- },
- {
-  "word": "reated",
-  "count": 1,
-  "first": "NC2-U4 p.69",
-  "upper_ratio": 0.0
- },
- {
-  "word": "rganizes",
-  "count": 1,
-  "first": "NC2-U4 p.69",
-  "upper_ratio": 0.0
- },
- {
-  "word": "roubled",
-  "count": 1,
-  "first": "C3-U4 p.69",
-  "upper_ratio": 0.0
- },
- {
-  "word": "t'll",
-  "count": 1,
-  "first": "NC3-U1 p.15",
-  "upper_ratio": 0.0
  },
  {
   "word": "tiantian",
@@ -381,18 +177,6 @@
   "word": "tlin",
   "count": 1,
   "first": "C3-U1 p.18",
-  "upper_ratio": 0.0
- },
- {
-  "word": "tudents",
-  "count": 1,
-  "first": "NC1-U1 p.15",
-  "upper_ratio": 0.0
- },
- {
-  "word": "ught",
-  "count": 1,
-  "first": "NC3-U4 p.81",
   "upper_ratio": 0.0
  },
  {

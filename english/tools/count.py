@@ -20,12 +20,12 @@ ECDICT_URL = "https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict
 BOOK_ORDER = ["C1", "C2", "C3", "NC1", "NC2", "NC3", "NC4"]
 BOOK_RANK = {b: i for i, b in enumerate(BOOK_ORDER)}
 
-# 合法的 1~2 字母英文词与常用缩写白名单（剔除艺术字/后缀/元素符号误匹配，如 th/nd/rd/st/da/fe/lu/ur/er/es）
+## 合法的 1~2 字母英文词与常用缩写白名单（剔除艺术字/后缀/元素符号误匹配，如 th/nd/rd/st/da/fe/lu/ur/er/es/ma）
 VALID_SHORT_WORDS = {
     "a", "i",
     "ad", "ah", "am", "an", "ar", "as", "at", "be", "by", "cd", "cv", "do",
     "dr", "gm", "go", "he", "hi", "id", "if", "in", "is", "it", "kg", "km",
-    "ma", "me", "mr", "ms", "my", "no", "of", "oh", "ok", "on", "or", "qi",
+    "me", "mr", "ms", "my", "no", "of", "oh", "ok", "on", "or", "qi",
     "so", "to", "tv", "uk", "up", "us", "vs", "we",
 }
 
@@ -43,7 +43,7 @@ CONTRACTIONS = {
     "don't": ["do", "not"], "doesn't": ["do", "not"], "didn't": ["do", "not"],
     "isn't": ["be", "not"], "aren't": ["be", "not"], "wasn't": ["be", "not"], "weren't": ["be", "not"],
     "haven't": ["have", "not"], "hasn't": ["have", "not"], "hadn't": ["have", "not"],
-    "won't": ["will", "not"], "wouldn't": ["would", "not"], "can't": ["can", "not"], "cannot": ["can", "not"],
+    "won't": ["will", "not"], "wouldn't": ["will", "not"], "can't": ["can", "not"], "cannot": ["can", "not"],
     "couldn't": ["could", "not"], "shouldn't": ["should", "not"], "mustn't": ["must", "not"],
     "mightn't": ["might", "not"], "needn't": ["need", "not"], "shan't": ["shall", "not"],
 }
@@ -74,6 +74,7 @@ CULTURE_WORDS = {
     "kunshan": ("n.", "昆山（江苏地名，昆曲发源地）", "课本+补充"),
     "taxkorgan": ("n.", "塔什库尔干（新疆地名）", "课本+补充"),
     "nanhu": ("n.", "南湖", "课本+补充"),
+    "nanning": ("n.", "南宁（广西壮族自治区首府）", "课本+补充"),
     "longping": ("n.", "隆平（袁隆平 Yuan Longping，杂交水稻之父）", "课本+补充"),
     "luogeng": ("n.", "罗庚（华罗庚 Hua Luogeng，著名数学家）", "课本+补充"),
     "cixin": ("n.", "慈欣（刘慈欣 Liu Cixin，科幻作家）", "课本+补充"),
@@ -92,6 +93,9 @@ CULTURE_WORDS = {
 EXTRA_ENGLISH = {
     "kleftiko": ("n.", "希腊慢烤羊肉（课本饮食文化词）"),
     "d'orsay": ("n.", "奥赛（巴黎奥赛博物馆 Musée d'Orsay）"),
+    "musée": ("n.", "博物馆（法语，见于巴黎奥赛博物馆 Musée d'Orsay）"),
+    "málaga": ("n.", "马拉加（西班牙城市，毕加索出生地）"),
+    "lumière": ("n.", "卢米埃尔（法国电影先驱卢米埃尔兄弟 the Lumière Brothers）"),
     "remarkables": ("n.", "卓越山脉（新西兰 The Remarkables）"),
     "shotover": ("n.", "沙特欧瓦河（新西兰 Shotover River）"),
     "cyberbully": ("n. / v.", "网络霸凌者；进行网络霸凌"),
@@ -120,7 +124,17 @@ EXTRA_ENGLISH = {
 }
 
 # 明确排除的语法缩写/标签噪音（如正文讲解里的 adj./adv./prep.）
-SKIP_NOISE_WORDS = {"adj", "adv", "prep", "conj", "pron", "interj", "abbr", "etc", "eg", "ie", "p", "pp", "bds"}
+SKIP_NOISE_WORDS = {"adj", "adv", "prep", "conj", "pron", "interj", "abbr", "etc", "eg", "ie", "p", "pp", "bds", "lápiz"}
+
+# 绝不让 ECDICT 词形还原误切尾字母的专名、固定复数与独立形容词（避免 Archimedes->archimede, Dumas->duma, Ernest->erne, Mars->mar, Wales->wale, Nanning->nan, Xmas->xma 等）
+DO_NOT_LEMMATIZE = {
+    "archimedes", "bowers", "carlos", "carterets", "charles", "cummins",
+    "davies", "demoiselles", "dumas", "ernest", "evans", "fels", "hans",
+    "hutchins", "hymers", "james", "mars", "martins", "nanning", "olympics",
+    "rubens", "simpsons", "thomas", "wales", "xmas",
+    "overjoyed", "underdeveloped", "unmanned", "grey-haired",
+    "bearded", "songlines", "icefalls",
+}
 
 
 def ensure_ecdict():
@@ -185,7 +199,7 @@ def main():
     for p in proper:
         nm = p["name"]
         proper_full[nm.lower()] = p
-        for tok in re.findall(r"[A-Za-z]+(?:['’-][A-Za-z]+)*", nm.replace("’", "'")):
+        for tok in re.findall(r"[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*", nm.replace("’", "'")):
             tl = tok.lower()
             if len(tl) >= 3 and tl not in {"the", "of", "and", "in", "on", "at", "for", "to", "new", "north", "south", "east", "west", "old", "great", "mrs", "day"}:
                 proper_parts.setdefault(tl, p)
@@ -194,6 +208,8 @@ def main():
     raw_first = {}
     raw_units = defaultdict(set)
     raw_caps = defaultdict(lambda: [0, 0])
+    raw_mid_case = defaultdict(lambda: defaultdict(int))
+    raw_all_case = defaultdict(lambda: defaultdict(int))
     total_tokens = 0
 
     for page in body:
@@ -202,8 +218,18 @@ def main():
         for p_obj in page["paras"]:
             para = p_obj["text"] if isinstance(p_obj, dict) else p_obj
             norm = para.replace("’", "'").replace("‘", "'")
-            # (?<![0-9]) 确保绝不从 20th / 1st / 2nd / 3rd / 3D / 50p 里切出 th/st/nd/rd/p
-            for m in re.finditer(r"(?<![0-9])[A-Za-z]+(?:['-][A-Za-z]+)*", norm):
+            # 跳过明显倒排/竖排艺术字行（如 'lis t he re! ur yo ke Ma' / 'ea s h er e! id ur yo te Wri'）
+            if re.search(r"\bur yo\b", norm):
+                continue
+            # 先把紧贴正文词前的段落/注脚数字（如 5Maggie / 4Kelvin / 8dying / 2Their）拆开，同时完整保护序数词与单位（20th/1st/2nd/3rd/3D/50p）
+            norm = re.sub(
+                r"(?<![A-Za-zÀ-ÿ0-9])(\d+)(?!(?:st|nd|rd|th)\b)([A-Za-zÀ-ÿ]{3,})",
+                r"\1 \2",
+                norm,
+                flags=re.I,
+            )
+            # (?<![0-9A-Za-zÀ-ÿ]) 确保既不从 20th/1st/2nd/3rd/3D/50p 切出残片，也不切掉任何词的首字母
+            for m in re.finditer(r"(?<![0-9A-Za-zÀ-ÿ])[A-Za-zÀ-ÿ]+(?:['-][A-Za-zÀ-ÿ]+)*", norm):
                 tok = m.group(0)
                 lw = tok.lower()
                 if lw.endswith("'s") and lw not in CONTRACTIONS:
@@ -213,16 +239,23 @@ def main():
                     continue
                 if len(lw) <= 2 and lw not in VALID_SHORT_WORDS:
                     continue
+                before = norm[:m.start()].rstrip()
+                is_sent_start = (not before) or before[-1] in ".!?:;\"“‘(\n—–" or before.endswith("...")
                 if lw in CONTRACTIONS:
                     pieces = CONTRACTIONS[lw]
+                    raw_toks = [tok if p_t == lw else (p_t.upper() if p_t == "i" else p_t) for p_t in pieces]
                 else:
                     pieces = [lw]
-                for p_tok in pieces:
+                    raw_toks = [tok]
+                for p_tok, orig_tok in zip(pieces, raw_toks):
                     if len(p_tok) <= 2 and p_tok not in VALID_SHORT_WORDS:
                         continue
                     total_tokens += 1
                     raw_counts[p_tok] += 1
-                    if tok[0].isupper():
+                    raw_all_case[p_tok][orig_tok] += 1
+                    if not is_sent_start:
+                        raw_mid_case[p_tok][orig_tok] += 1
+                    if orig_tok[0].isupper():
                         raw_caps[p_tok][1] += 1
                     else:
                         raw_caps[p_tok][0] += 1
@@ -236,10 +269,12 @@ def main():
         "screenagers": "screenager", "dreamcatchers": "dreamcatcher",
         "multitasked": "multitask", "supersizing": "supersize",
         "depeopled": "depeople",
+        "panicked": "panic", "ruined": "ruin", "sharpest": "sharp",
+        "tvs": "tv", "cafés": "café",
     }
 
     def get_lemma(w):
-        if w in vocab_idx:
+        if w in vocab_idx or w in DO_NOT_LEMMATIZE or w in CULTURE_WORDS:
             return w
         if w in extra_lemma:
             return extra_lemma[w]
@@ -275,6 +310,8 @@ def main():
                 "word": lm,
                 "count": 0,
                 "forms_seen": defaultdict(int),
+                "mid_case": defaultdict(int),
+                "all_case": defaultdict(int),
                 "first_loc": None,
                 "first": None,
                 "units": set(),
@@ -282,6 +319,12 @@ def main():
         rec = lemmas[lm]
         rec["count"] += cnt
         rec["forms_seen"][tok] += cnt
+        # 仅当 tok 本身就是原形时记录精确大小写分布，避免复数/词尾干扰原形大小写判断
+        if tok == lm:
+            for k_c, v_c in raw_mid_case[tok].items():
+                rec["mid_case"][k_c] += v_c
+            for k_c, v_c in raw_all_case[tok].items():
+                rec["all_case"][k_c] += v_c
         loc, bk, u, pg = raw_first[tok]
         if rec["first_loc"] is None or loc < rec["first_loc"]:
             rec["first_loc"] = loc
@@ -297,6 +340,8 @@ def main():
                 "word": lw,
                 "count": 0,
                 "forms_seen": {},
+                "mid_case": {},
+                "all_case": {},
                 "first_loc": (BOOK_RANK[v["book"]], v["unit"], 0),
                 "first": {"book": v["book"], "unit": v["unit"], "page": 0},
                 "units": {f"{v['book']}-U{v['unit']}"},
@@ -339,6 +384,8 @@ def main():
             "word": lm,
             "count": rec["count"],
             "forms_seen": dict(sorted(rec["forms_seen"].items(), key=lambda x: -x[1])),
+            "mid_case": dict(sorted(rec["mid_case"].items(), key=lambda x: -x[1])),
+            "all_case": dict(sorted(rec["all_case"].items(), key=lambda x: -x[1])),
             "first": rec["first"],
             "units": sorted(rec["units"], key=lambda s: (BOOK_RANK[s.split("-")[0]], int(s.split("U")[1]))),
             "tags": tags,

@@ -3,16 +3,16 @@
 v0.38 起英语模块采用**「轻主索引 `english/data.js` + 26 字母牛津分片 `english/oald/a.js`..`z.js`」**双层结构，由 `english/tools/build.py` 从七册课本 PDF 解析稿与 `english/OALDdict/oald.mdx` 自动生成。
 
 ```js
-// 1. english/data.js（首屏加载，4.25 MB）
+// 1. english/data.js（首屏加载，4.24 MB）
 window.EN_DATA = {
-  meta: { ... },      // 版本（v0.39）、七册代号、覆盖统计
+  meta: { ... },      // 版本（v0.40）、七册代号、覆盖统计
   paras: [ ... ],     // 去重后的课本完整自然段表（1559 段），每项 {t, loc, rd}
-  words: [ ... ],     // 按字母顺序排列的全部原形词（5708 条）
+  words: [ ... ],     // 按字母顺序排列的全部原形词（5701 条，人名/专名/缩写保留规范大小写）
   phrases: [ ... ],   // 按字母顺序排列的词组与固定搭配（1233 条）
-  irregular: [ ... ]  // 按字母顺序排列的不规则动词表（160 条）
+  irregular: [ ... ]  // 按字母顺序排列的不规则动词表（145 条）
 };
 
-// 2. english/oald/a.js .. z.js（按首字母按需动态加载，均 397 KB）
+// 2. english/oald/a.js .. z.js（按首字母按需动态加载，均 396 KB；键名统一为小写词形）
 window.EN_OALD["t"]["tackle"] = {
   s: [ ... ],         // 牛津英汉双解义项（上限 15 条，精简核心标 b:1）
   ex: [ ... ],        // 牛津双语例句（上限 10 句，按 si 内嵌至对应义项下，机翻标 ai:1）
@@ -30,13 +30,13 @@ window.EN_OALD["t"]["tackle"] = {
 
 | 字段 | 类型 | 必填 | 含义 |
 |---|---|---|---|
-| `w` | string | 是 | 单词原形（小写） |
+| `w` | string | 是 | 单词规范拼写（人名、国名、地名、国籍、语言、月份、星期、缩写与代词 `I` 保留标准大小写，其余小写；前端按 `w.toLowerCase()` 做索引与分片定位） |
 | `syl` | string | 否 | 牛津音节拆分（如 `tack·le`） |
 | `ipa` | string | 是 | 主音标（牛津英音优先，课本音标兜底） |
 | `uk` / `us` | string | 否 | 牛津英音 / 美音 IPA（`us` 与 `uk` 不同时才存储） |
 | `ox` | string | 否 | 牛津核心词表：`Ox3000` / `Ox5000` |
 | `cefr` | string | 否 | CEFR 等级：`A1` / `A2` / `B1` / `B2` / `C1` / `C2` |
-| `pos` | string | 是 | 词性（课本优先，其余取牛津） |
+| `pos` | string | 是 | 词性（课本优先，其余取牛津；多词性规范为 `adj. / adv.` 等） |
 | `zh` | string | 是 | 简明简体中文摘要（供列表浏览与检索，零繁体/黑话） |
 | `src` | string | 是 | 主来源：`课本词表` / `课文旁注` / `牛津高阶` / `中国文化` / `课本专名` / `复合词` / `补充`（零 ECDICT） |
 | `tb` | object | 否 | 课内释义块 `{src, pos, zh, en?}`（仅书后词表与课文旁注词存在） |
@@ -54,12 +54,12 @@ window.EN_OALD["t"]["tackle"] = {
 
 ---
 
-## 二、`window.EN_OALD[letter][w]` 单条结构（`english/oald/*.js`）
+## 二、`window.EN_OALD[letter][w_lower]` 单条结构（`english/oald/*.js`）
 
 | 字段 | 类型 | 含义 |
 |---|---|---|
 | `s` | object[] | 义项列表（≤15 条）：`{pos, g?, cf?, lb?, cefr?, en, zh, ai?, b?}`；`b:1` 为默认简要释义（≤6 条） |
-| `ex` | object[] | 双语例句（≤10 句）：`{en, zh, si, ai?}`；按 `si` 内嵌在对应义项下方（精简每义 1 句，完整全展开，`ai:1` 标「机翻」） |
+| `ex` | object[] | 双语例句（≤10 句）：`{en, zh, si, ai?}`；按 `si` 内嵌在对应义项下方（精简每义 1 句，完整全展开，含全部 Extra Examples 中文译文，`ai:1` 标「机翻」） |
 | `infl` | string[] | 牛津官方不规则变形说明（如 `plural phenomena /fəˈnɒmɪnə/`） |
 | `vfr` | object[] | 牛津官方动词五态 `[{lab, w, ipa}]` |
 | `wf` | object[] | 牛津原生 Word Family `[{w, pos, opp?}]` |
@@ -71,4 +71,4 @@ window.EN_OALD["t"]["tackle"] = {
 ## 三、`phrases[]` 与 `irregular[]`
 
 - **`phrases[]`（1233 条）**：来源仅限 `课本词表`（127）/ `课本旁注`（42）/ `动词句型`（40）/ `牛津高阶`（1024），有效跳转锚点 1227 条，零 ECDICT。
-- **`irregular[]`（160 条）**：`{base, past, pp, ing, s3, zh, tags}`，融合牛津官方动词五态并校准双词性词的动词中文释义。
+- **`irregular[]`（145 条）**：`{base, past, pp, ing, s3, zh, tags}`，融合牛津官方动词五态并校准双词性词的动词中文释义，已剔除全部误判。

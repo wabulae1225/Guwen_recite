@@ -68,7 +68,8 @@ commit message 从 v0.2 起带版本号，代码改动和日志条目对得上�
 | v0.38 | 12-13 | 使用者供 OALD + 拍板取舍 + AI 重构全测 | **英语全面接入牛津高阶英汉双解（`oald.mdx`）**：轻主索引 `data.js`（4.24 MB）+ 26 字母分片 `oald/a..z.js`（10.08 MB）按需加载；可见来源仅「课内 + 牛津高阶」（删 Wiktionary/Tatoeba，ECDICT 退后台仅做归原形/规则变形）；暖黄条一键切简要/完整义项（≤6/≤15）与例句（3/≤10，机翻标「机翻」）；收牛津官方变形/Word Family/习语短语动词与搭配；拼写反推双模式 5,710 词零露底 | 见该节 |
 | v0.38.1 | 12-13 | 使用者反馈 + AI 定位修复 | **修 PWA 缓存错配导致老用户看不到牛津释义**：旧 `sw.js` 导航走网络、静态资源走缓存，导致新版 `index.html` 配上了旧 `v0.36` 的 `data.js`（无 `w.od` 字段）；给 `data.js` 与 `oald/*.js` 加 `?v=0.38.1` 穿透旧缓存、收紧 `sw.js` 仅读当前版本缓存并升至 `v9`、补版本错配自检条与分片失败重试 | 见该节 |
 | v0.38.2 | 12-13 | 使用者反馈 + AI 立即改版 | **牛津例句改为内嵌在每条对应释义正下方**：按例句已有 `si` 索引精确挂回对应义项下（默认每义 1 句精简、点暖黄条「例句完整」在各义项内原地展开该义全部例句），移除底部例句堆积区；`sw.js` 升 `v10` | 见该节 |
-| v0.39 | 12-13 | 使用者要求全面自查 + AI 深度排雷精修 | **英语全栈自查与 9 处真 bug 修复**：救回 `depend`/`deprive`/`rid`/`behalf` 等 12 个短语动词/习语型真英语词、清零 39 处 `vfr`/`infl` 中英粘连、词组死锚点由 125 降至 6（99.5% 可跳词卡）、剔除 4 个不规则动词误判并校准 `tear`/`slide` 等动词义、修 131 条课本英释连句、清 `a→As`/`i→Is` 与 2 处 PDF 碎片、增「含牛津词族」筛选与文案精修 | 见该节 |
+| v0.39 | 12-13 | 使用者要求全面自查 + AI 深度排雷精修 | **英语全栈自查与 9 处真 bug 修复**：救回 `depend`/`deprive`/`rid`/`behalf` 等 12 个短语动词/习语型真英语词、清零 39 处 `vfr`/`infl` 中英粘连、词组死锚点由 125 降至 6（99.5% 可跳词卡）、剔除 4 个不规则动词误判并校准 `tear`/`slide` 等动词义、修 131 条课本英释连句、清 `a→As`/`i→Is` 与 2 处 PDF 碎片、增「含牛津词族」筛选与文案精修 | `5dab18a` |
+| v0.40 | 12-13 | 使用者指正人名未大写 + 启动第二轮深度自查精修 | **英语第二轮深度排雷与架构精修（11 项根因级修复）**：732 个人名/地名/国家/国籍/月份/星期/缩写与代词 `I` 规范大写；修复 ECDICT 归原形误切 20+ 专名（`Archimedes`/`Charles`/`Dumas`/`Ernest`/`James`/`Mars`/`Nanning`/`Wales`/`Xmas` 等）与注脚数字切掉首字母（`5Maggie→aggie`/`4Kelvin→elvin`/`8dying→ying`）；纠偏 38 组牛津双大小写同形词误配（`John` 不再显示厕所、`Tom` 不再显示公猫、`China` 先显中国、`Shanghai` 不再显示诓骗、`do`/`an`/`am`/`Ms`/`ID` 归正）；恢复 235 条 Extra Examples 中文译文；剥离词缀/带点缩写捆绑与 54 处复合词性逗号、清除 `div.collapse` 漏中文与 `<br>` 粘连；救回 `must-read`/`pick-up` 与重音词 `café`/`Málaga`/`Lumière`/`Musée`；修正 v0.39 `tb.en` 误插分号并清 `tb.zh`/`tb.en` 乱码音标；通用专名兜底 62→0、不规则动词误判 160→145 净清零；拼写与检索全面大小写兼容并增专名大小写温馨提醒 | 见该节 |
 
 
 ---
@@ -3140,7 +3141,7 @@ AI 编写专项全库审计脚本，逐条扫描 5,710 词、26 个牛津分片�
 | 3 | **125 / 1,233 条词组点击无反应（死锚点）**（如 `based on` 锚点为 `based`、`according to` 为 `according`、`be going on` 为 `going`） | [`phrases.py`](english/tools/phrases.py) `pick_anchor()` 未对锚点归原形也未核对 `word_set` | `pick_anchor()` 改为归原形 + 规则词尾回退匹配 `word_set`，死锚点由 125 → **6**（**99.5% 可直跳词卡**），极少数无锚点词组在前端标 `.no-jump` 不误导点击 |
 | 4 | **不规则动词表混入 4 个假动词 + 双词性词显示名词释义**（`carter`/`details`/`ok`/`grave` 误判；`tear` 标「眼泪」、`slide` 标「幻灯片」） | `build.py` 判定条件过宽且直接复用 `w.zh` | 剔除 4 个误判（净留 **160 个**），对双词性不规则动词优先抽取牛津 `pos == "v."` 的动词义中文（`tear` → 撕裂/扯破） |
 | 5 | **单字母词 `a`/`i` 带误判复数 `As`/`Is`，`id` 带 `ID’d`/`ID’ing`** | ECDICT/OALD 词形表带入字母复数与缩写弯撇号形态，还会在 `a`/`i` 拼写题里误遮 `as`/`is` | `build.py` 剥离单字母词误判复数与弯撇号缩写形态 |
-| 6 | **131 条课本英文释义多义连写缺分号**（如 `abandon`: `...to stay to leave somebody...`） | 课本词表 PDF 换行合并时只插了空格 | `build.py` 自动在多条 `to ...` / `the fact of ...` 释义间补 `; ` 分隔 |
+| 6 | **131 条课本英文释义多义连写缺分号**（如 `abandon`: `...to stay to leave somebody...`） | 课本词表 PDF 换行合并时只插了空格 | `build.py` 自动在多条 `to ...` / `the fact of ...` 释义间补 `; ` 分隔（注：宽泛的 `to <verb>` 正则会在单句内如 `impossible or dangerous to stay` 误插分号，**已在 v0.40 修正为仅在词性切换处补分号并同步清除 5 条词表乱码音标**） |
 | 7 | **3 词（`anyhow`/`arcade`/`ms`）精简模式无例句但完整模式有例句** | 首条精简义项恰好在牛津里无例句 | `oald.py` 当整词有例句而精简义项均无例句时，自动把首条带例句的义项纳入精简核心（3 → **0**） |
 | 8 | **残留 2 个 PDF 排版碎片（`eff`、`ight`）** | v0.36 因 ECDICT 奇怪条目逃逸 | 纳入 `PDF_JUNK_WORDS` 剔除，词表净为 **5,708 词** |
 | 9 | **前端补强与文案精修（[`english/index.html`](english/index.html)）** | 死 CSS、搜索提示用了课本里不存在的 `stimuli`、缺 Word Family 筛选、标题不统一 | 标题改为「英语 · 学科复习」、搜索提示改为真实课本不规则复数 `went / phenomena`、新增「含牛津词族 (Word Family)」筛选（精准 100 词）、清理 `.ex-list`/`.ex-item` 死样式、按钮文案精修为「展开完整例句 / 收起例句」、版本升级 `ASSET_VER = "0.39"` + `sw.js` `v11` |
@@ -3150,6 +3151,40 @@ AI 编写专项全库审计脚本，逐条扫描 5,710 词、26 个牛津分片�
 - **`build.py` 八道自动自检全过**：书后词表 1,440 词 0 漏收、零第三方可见源、0 繁体、0 粘连（`vfr=0, infl=0`）、0 精简无例句、词组有效跳转锚点 **1,227 / 1,233**、不规则动词 **160 个**；
 - **全量 5,708 词 × 26 分片拼写双模式零露底扫描**：**0 露底 / 5,708**；
 - **Playwright 桌面 + 移动 390px + 本地 `file://` 全测**：验证 `depend`/`deprive`/`rid`/`behalf`/`dive`/`fulfil`/`abandon`/`a`、Word Family 100 词筛选、`based on` 跳转 `base`、`tear` 动词义、`tackle` 内嵌例句、拼写完整态零露底、移动端零溢出与本地直开，**控制台/页面报错 0**。
+
+---
+---
+
+# v0.40（2026-12-13）　人名/专名规范大写 + 第二轮深度排雷与架构精修
+
+## 一、缘起
+
+> 使用者：「人名未大写，以及启动第二轮自查，深度剖析问题并惊醒精修优化」
+
+顺着「人名未大写」往深处挖，第二轮审计一路刨出了 **11 类隐藏很深的根因级问题**（从 PDF 词频统计正则、ECDICT 归原形误切、牛津双大小写同形词排序、Extra Examples DOM 兄弟节点结构、到前端大小写与重音字母兼容），逐一连根拔除。
+
+## 二、11 项根因剖析与精修清单
+
+| # | 揪出的深层问题 | 根因剖析 | 修复结果 |
+|---|---|---|---|
+| 1 | **人名、国名、地名、国籍、语言、月份、星期、缩写与代词 `I` 全部小写** | `count.py` 全量转小写作为索引键，构建与前端未区分「展示拼写」与「内部键」 | [`count.py`](english/tools/count.py) 记录句中实际大小写分布 `mid_case`/`all_case`；[`oald.py`](english/tools/oald.py) 新增 `get_headwords()` 去音节点 `·` 读取牛津权威词头大小写；[`build.py`](english/tools/build.py) 规范化 **732 / 5,701 词**（`Shakespeare`/`Einstein`/`Confucius`/`China`/`Shanghai`/`Beijing`/`John`/`Monday`/`April`/`I`/`ID`/`Ms`/`TV`/`UK`/`USA`/`UNESCO`/`T-shirt`/`Wi-Fi` 等），同时保证零普通词误大写 |
+| 2 | **ECDICT 归原形误切 20+ 个专名与独立词**（`Archimedes→archimede`、`Dumas→duma`、`Charles→charle`、`Ernest→erne`、`James→jame`、`Thomas→thoma`、`Mars→mar`、`Wales→wale`、`Nanning→nan`、`Xmas→xma`、`Rubens→ruben`、`panicked→panick`、`ruined→ruine`、`sharpest→sharpe`） | `count.py` `get_lemma()` 盲信 ECDICT `0:` 映射，把以 `-s/-es/-est/-ing` 结尾的人名地名当成复数/最高级/分词切尾 | `count.py` 新增 `DO_NOT_LEMMATIZE` 保护专名/固定复数/独立形容词，修正 `panicked→panic`、`ruined→ruin`、`sharpest→sharp`、`tvs→tv`、`cafés→café`；`Archimedes`/`Charles`/`Dumas`/`Ernest`/`James`/`Mars`/`Nanning`/`Thomas`/`Wales`/`Xmas` 全数恢复原貌并命中牛津原条 |
+| 3 | **38 组牛津双大小写同形词与短词严重误配释义**（`John` 显「厕所」、`Tom` 显「公猫」、`Jimmy` 显「短撬棍」、`Matt` 显「无光泽」、`Nick` 显「监狱」、`Mali` 显「园丁」、`Oxford` 显「牛津鞋」、`China` 先显「瓷器」、`August` 先显「威严的」、`Shanghai` 显「诓骗」、`Qin` 显「下巴」、`Tang` 显「刺鼻气味」、`Twain` 显「二」、`ID` 显「本我」、`Ms` 显「多发性硬化」、`am` 显「威尔士议员」、`an` 显「后缀 -an」、`do` 先显「同上」） | OALD 同条 HTML 内把小写生僻同形词、词缀条目（`-an`/`i-`/`-able`）与带点缩写（`do.`/`in.`/`no.`）排在常用词或大写专名之前 | `oald.py` 过滤捆绑词缀（54 词）与带点缩写（14 词），新增 `prefer_case` / `strict_case` 精准优先或限定匹配规范大小写条目；`build.py` 补 `SKIP_OALD_PROPER` 与干净兜底；所有误配全部归正 |
+| 4 | **235 条牛津 Extra Examples 缺失中文译文**（如 `actual` 的 `"I need the actual figures, not an estimate."`） | 主例句 `<span class="x">` 内嵌 `<xt><chn>`，而 Extra Examples `<span class="unx">` 的中文译文在父 `<li>` 的同级 `<undt><chn>` 里，`oald.py` 在 `span.unx` 内部查找落空 | `oald.py` 改为按 `ul.examples > li` 配对抓取 `sp` 与同级 `<undt>/<unxt>`，缺译例句 **235 → 0** |
+| 5 | **OALD `<div class="collapse">` 把文化小框中文泄进 `sense.en`（`liberty`），`<br>` 换行无空格把莎翁诗句粘连（`hamlet`/`othello` 出现 `sufferThe`/`mockThe`），54 词复合词性残留逗号（`alone` 显 `adjective,`）** | `_Node.get_text()` 未给 `<br>` 补空格、未排除 `collapse` 与 `unboxx`、`_norm_pos` 未拆分逗号分隔词性 | `oald.py` `<br>` 吐空格、义项抽取排除 `collapse`/`unboxx`/`chn`、`_norm_pos` 规范拆分逗号词性为 `adj. / adv.`、`n. / adj.` 等 |
+| 6 | **注脚/段落数字切掉词首字母 + 倒排艺术字残留 + 重音字母断词**（`5Maggie→aggie`、`4Kelvin→elvin`、`8dying→ying`；`ur yo ke Ma→ma`；`Málaga→laga`、`Lumière→lumi`、`Musée→mus`；`café` 缺正文段落） | `word_stats.json` 时间戳早于 `body.json` 未重跑；`(?<![0-9])[A-Za-z]+` 遇数字粘词时跳过首字母且不识别 `À-ÿ` | `count.py` 与 `build.py` 统一先拆分数字与 3+ 字母正文词（保护 `20th/1st/3D/50p`）、过滤倒排艺术字行、正则升级为 `[A-Za-zÀ-ÿ]` 并全链路重跑 `count → phrases → build`；未知词由 72 降至 **35**，`café`/`Málaga`/`Lumière`/`Musée` 完整入库 |
+| 7 | **救回 `must-read` / `must-see` / `pick-up` 牛津双解** | 前两者顶层为 `<span class="idm-g">` 无 `div.entry`，后者 `<ol>` 嵌套在 `<span class="pv-g">` 内 | `oald.py` 兼容顶层 `span.idm-g`/`pv-g` 与嵌套 `pv-g > ol`，全部补全双解与例句 |
+| 8 | **修正 v0.39 `tb.en` 误插分号并清除 `tb.zh`/`tb.en` 乱码音标** | v0.39 宽泛 `to <verb>` 正则把 `impossible or dangerous to stay` 切错；`graduate`/`export`/`advocate`/`contract`/`upper-class` 的课本词表混入旧版字体音标乱码（如 `GrCdZuRt/`、`Ik9spO:t/`） | `build.py` 写 `clean_tb_en()` / `clean_tb_zh()` 彻底清除全部乱码音标并仅在词性切换处（`n./v./adj./adv.`）补规范分号 |
+| 9 | **62 条通用「人名 / 专名（课本出现）」兜底全数替换为精准释义 + 校准 `人名`/`专有名词` 标签** | 课本中未进专名表的中外人物/地名/朝代此前共用泛化文案，且 ECDICT 误把 `checklist`/`foody`/`umami` 标为 `人名` | 逐条按课本上下文补全 62 词中文说明（通用兜底 **62 → 0**），校准所有人物名与专名标签并清理误标 |
+| 10 | **不规则动词表再清 15 处误判（160 → 145）** | 重跑干净 `count.py` + 过滤专名动词形态后，自动消除 `affixation`/`blogs`/`emails`/`humbleness`/`quizzes`/`vending` 等 15 条误判 | 不规则动词表精简为 **145 个**纯净真实不规则动词 |
+| 11 | **前端全面大小写兼容与拼写体验升级（[`english/index.html`](english/index.html)）** | `w.w` 改为规范大小写后需保证索引、分片、A-Z 栏、词组跳卡、错题本与防露底全链路无缝兼容 | 前端统一以 `w._k = w.w.toLowerCase()` 做索引/分片/排序/错题本键（自动兼容迁移旧版小写 `localStorage` 错题）；防露底正则支持重音字母 `[A-Za-zÀ-ÿ]`；拼写「加点提示」与对照保留专名大写（如 `S _ _ _ _ _ _ _ _ _ e`），拼对专名/缩写但全小写输入时仍判对并温和提示「注意专名/缩写大小写」；拼写栏同步补齐「含牛津词族 (Word Family)」筛选；`ASSET_VER = "0.40"` + `sw.js` 升至 **`v12`** |
+
+## 三、验收结果（全通）
+
+- **`build.py` 十道自动自检全过**：书后词表 1,440 词 0 漏收、零第三方可见源、0 繁体、0 粘连（`vfr=0, infl=0`）、0 精简无例句、**缺译例句 0**、**英释含中文 0**、**词性残逗号 0**、**tb 乱码音标 0**、**通用专名兜底 0**、**732 词规范大小写与同形词纠偏全过**；
+- **全量 5,701 词 × 26 分片拼写双模式零露底扫描**：**0 露底 / 5,701**；
+- **Playwright 桌面 + 移动 390px + 本地 `file://` 全测**：验证 22 个核心修复词条（`Shakespeare`/`John`/`Tom`/`China`/`Shanghai`/`Charles`/`Archimedes`/`Dumas`/`Mars`/`Nanning`/`Ms`/`ID`/`do`/`an`/`am`/`actual` 展开 Extra Examples/`must-read`/`pick-up`/`alone`/`abandon`/`graduate`/`café`）、`S` + `人名` 筛选、拼写专名大写提示/小写判对+大小写提醒/错题本大写显示/Word Family 筛选、145 不规则动词、移动端 390px 零溢出与本地 `file://` 直开，**控制台/页面报错 0**。
+
 
 
 

@@ -105,6 +105,9 @@ class _Node:
             if node.tag is None:
                 parts.append(node.text)
                 return
+            if node.tag == "br":
+                parts.append(" ")
+                return
             if node.tag in exclude_tags:
                 return
             if exclude_cls and any(c in exclude_cls for c in node.cls_list()):
@@ -159,7 +162,10 @@ def _clean_zh(s):
 
 
 def _norm_pos(raw_pos):
-    p = (raw_pos or "").strip().lower()
+    p = (raw_pos or "").strip(" ,.;\t\r\n").lower()
+    if "," in p:
+        parts = [POS_ABBR.get(x.strip(), x.strip()) for x in p.split(",") if x.strip()]
+        return " / ".join(dict.fromkeys(parts))
     return POS_ABBR.get(p, p)
 
 
@@ -357,10 +363,52 @@ class OALDDict:
                 out["ex"]["ai"] = 1
         return out
 
-    def parse_word(self, word, seen_forms=None, max_senses=15, max_brief_senses=6, max_examples=10):
+    def _entry_hw_pos(self, ent):
+        """提取单个 div.entry 的干净词头（去音节点 · 与同形编号尾数）及词性。"""
+        webtop = ent.find("div", "webtop")
+        hw_txt = ""
+        pos_raw = ""
+        if webtop:
+            hw = webtop.find("h1", "headword")
+            if hw:
+                hw_txt = hw.get_text().replace("·", "").strip()
+                hw_txt = re.sub(r"\d+$", "", hw_txt)
+            pos_n = webtop.find("span", "pos")
+            if pos_n:
+                pos_raw = pos_n.get_text().strip(" ,.;\t\r\n").lower()
+        return hw_txt, pos_raw
+
+    def get_headwords(self, word):
+        """返回 OALD 中与 word 同拼写的规范词头写法列表（去音节点、排除捆绑的词缀与缩写点词条）。"""
+        res = self.lookup_raw(word)
+        if not res:
+            return []
+        _, html = res
+        wl = word.lower()
+        out = []
+        for m in re.finditer(r'<div class="entry"[^>]*>.*?<div class="webtop">(.*?)</div>', html, re.S):
+            wt = m.group(1)
+            m_hw = re.search(r'<h1[^>]*class="headword"[^>]*>(.*?)</h1>', wt, re.S)
+            m_pos = re.search(r'<span class="pos"[^>]*>(.*?)</span>', wt, re.S)
+            if not m_hw:
+                continue
+            hw = re.sub(r"<[^>]+>", "", m_hw.group(1)).replace("·", "").strip()
+            hw = re.sub(r"\d+$", "", hw)
+            pos = re.sub(r"<[^>]+>", "", m_pos.group(1)).strip(" ,.;").lower() if m_pos else ""
+            if hw.startswith("-") or hw.endswith("-") or hw.endswith(".") or pos in ("prefix", "suffix", "combining form"):
+                continue
+            if hw.lower() == wl and hw not in out:
+                out.append(hw)
+        return out
+
+    def parse_word(self, word, seen_forms=None, prefer_case=None, strict_case=False,
+                   max_senses=15, max_brief_senses=6, max_examples=10):
         """
         解析单个词的完整牛津双解结构。
-        若原形未命中（如 ECDICT 过度剥离生成的 overjoy/underdevelop），自动尝试 seen_forms 中的实际写法。
+        - 若原形未命中，自动尝试 seen_forms 中的实际写法。
+        - 自动过滤捆绑在普通词里的词缀条目（-able/-an/i-）与带点缩写（do./in./no.）。
+        - 支持 prefer_case / strict_case，优先/限定匹配专名或规范大小写条目（如 China、John、Ms、ID）。
+        - 支持顶层 span.idm-g（must-read/must-see）与 span.pv-g（pick-up）。
         """
         res = self.lookup_raw(word)
         matched_via = word
@@ -378,7 +426,40 @@ class OALDDict:
         dom = _parse_dom(html)
         entries = dom.find_all("div", "entry")
         if not entries:
-            return None
+            # 兜底支持顶层习语/短语动词条目（如 must-read / must-see）
+            top_ig = dom.find("span", "idm-g") or dom.find("span", "pv-g")
+            if not top_ig:
+                return None
+            entries = [top_ig]
+
+        # 过滤捆绑在普通词中的词缀与带点缩写条目（仅当存在正常条目时过滤，保留纯词缀教学词如 -ing/-ness）
+        wl = word.lower()
+        if len(entries) > 1:
+            meta_list = [(ent, *self._entry_hw_pos(ent)) for ent in entries]
+            if not (wl.startswith("-") or wl.endswith("-")):
+                non_affix = [
+                    x for x in meta_list
+                    if not (x[1].startswith("-") or x[1].endswith("-") or x[2] in ("prefix", "suffix", "combining form"))
+                ]
+                if non_affix:
+                    meta_list = non_affix
+            if not wl.endswith("."):
+                non_dot = [x for x in meta_list if not x[1].endswith(".")]
+                if non_dot:
+                    meta_list = non_dot
+            if prefer_case:
+                exact_case = [x for x in meta_list if x[1] == prefer_case]
+                other_case = [x for x in meta_list if x[1] != prefer_case]
+                if exact_case:
+                    if strict_case:
+                        meta_list = exact_case
+                    else:
+                        meta_list = exact_case + other_case
+            entries = [x[0] for x in meta_list]
+        elif len(entries) == 1 and strict_case and prefer_case:
+            hw0, _ = self._entry_hw_pos(entries[0])
+            if hw0 and hw0.lower() == prefer_case.lower() and hw0 != prefer_case:
+                return None
 
         syl = ""
         uk_ipa = ""
@@ -417,6 +498,10 @@ class OALDDict:
                 if pos_n:
                     pos_raw = _norm_pos(pos_n.get_text())
                     if pos_raw and pos_raw not in pos_list:
+                        pos_list.append(pos_raw)
+                elif ent.has_class("idm-g"):
+                    pos_raw = "idiom"
+                    if pos_raw not in pos_list:
                         pos_list.append(pos_raw)
 
                 # CEFR symbols
@@ -519,81 +604,97 @@ class OALDDict:
                                 item["opp"] = wfo.get_text().strip("() ")
                             word_family.append(item)
 
-            # 主义项（只从 ent 直接子级的 ol.senses_multiple / ol.sense_single 抽，绝不混入 idioms）
+            # 主义项（优先从 ent 直接子级的 ol.senses_multiple / ol.sense_single 抽，若无则支持 span.pv-g 内的 ol）
+            ol_nodes = [
+                ch for ch in ent.children
+                if ch.tag == "ol" and (ch.has_class("senses_multiple") or ch.has_class("sense_single"))
+            ]
+            if not ol_nodes:
+                for ch in ent.children:
+                    if ch.tag == "span" and ch.has_class("pv-g"):
+                        for sub in ch.children:
+                            if sub.tag == "ol" and (sub.has_class("senses_multiple") or sub.has_class("sense_single")):
+                                ol_nodes.append(sub)
+
             cur_senses = []
-            for ch in ent.children:
-                if ch.tag == "ol" and (ch.has_class("senses_multiple") or ch.has_class("sense_single")):
-                    for li in ch.find_all("li", "sense"):
-                        d_el = li.find("span", "def")
-                        if not d_el:
-                            continue
-                        en_def = d_el.get_text(exclude_tags=("labelx",))
-                        if not en_def:
-                            continue
-                        deft = li.find("deft")
-                        zh_el = deft.find("chn") if deft else None
-                        zh_def = _clean_zh(zh_el.get_text()) if zh_el else ""
-                        def_ai = bool(zh_el and zh_el.find("ai"))
+            for ch in ol_nodes:
+                for li in ch.find_all("li", "sense"):
+                    d_el = li.find("span", "def")
+                    if not d_el:
+                        continue
+                    en_def = d_el.get_text(exclude_cls=("collapse",), exclude_tags=("labelx", "unboxx", "chn"))
+                    if not en_def:
+                        continue
+                    deft = li.find("deft")
+                    zh_el = deft.find("chn") if deft else None
+                    zh_def = _clean_zh(zh_el.get_text()) if zh_el else ""
+                    def_ai = bool(zh_el and zh_el.find("ai"))
 
-                        gr_el = li.find("span", "grammar")
-                        cf_el = li.find("span", "cf")
-                        lb_el = li.find("span", "labels")
-                        s_cefr = (li.attrs.get("cefr") or li.attrs.get("fkcefr") or "").upper()
-                        if s_cefr and (not best_cefr or CEFR_RANK.get(s_cefr, 9) < CEFR_RANK.get(best_cefr, 9)):
-                            best_cefr = s_cefr
+                    gr_el = li.find("span", "grammar")
+                    cf_el = li.find("span", "cf")
+                    lb_el = li.find("span", "labels")
+                    s_cefr = (li.attrs.get("cefr") or li.attrs.get("fkcefr") or "").upper()
+                    if s_cefr and (not best_cefr or CEFR_RANK.get(s_cefr, 9) < CEFR_RANK.get(best_cefr, 9)):
+                        best_cefr = s_cefr
 
-                        # 收集该义项下的主例句 + Extra Examples
-                        s_examples = []
-                        for ul in li.find_all("ul", "examples"):
-                            for sp in ul.find_all("span"):
-                                is_x = sp.has_class("x")
-                                is_unx = sp.has_class("unx")
-                                if not (is_x or is_unx):
-                                    continue
-                                xt = sp.find("xt") if is_x else sp.find("unxt")
-                                chn = xt.find("chn") if xt else None
-                                xzh = _clean_zh(chn.get_text()) if chn else ""
-                                is_ai = bool(chn and chn.find("ai"))
-                                xen = sp.get_text(exclude_tags=("xt", "unxt", "a", "labelx"))
-                                if xen and len(xen) >= 12:
-                                    s_examples.append({
-                                        "en": xen,
-                                        "zh": xzh,
-                                        "ai": 1 if is_ai else 0,
-                                        "extra": 1 if is_unx else 0,
-                                    })
-
-                        # 收集该义项内嵌的 Oxford Collocations Dictionary（snippet）
-                        for col_box in li.find_all("span", attr=("unbox", "snippet")):
-                            body_sp = col_box.find("span", "body")
-                            if not body_sp:
+                    # 收集该义项下的主例句（span.x 内含 xt）与 Extra Examples（span.unx 同级紧跟 <undt>/<unxt>）
+                    s_examples = []
+                    for ul in li.find_all("ul", "examples"):
+                        for ex_li in ul.find_all("li"):
+                            sp = ex_li.find("span", "x")
+                            is_unx = False
+                            if not sp:
+                                sp = ex_li.find("span", "unx")
+                                is_unx = bool(sp)
+                            if not sp:
                                 continue
-                            cur_cat = ""
-                            for cch in body_sp.children:
-                                if cch.tag == "span" and cch.has_class("unbox"):
-                                    cur_cat = cch.get_text(exclude_tags=("labelx",))
-                                elif cch.tag == "ul" and cch.has_class("collocs_list"):
-                                    items = [
-                                        cli.get_text(exclude_tags=("labelx",))
-                                        for cli in cch.find_all("li")
-                                        if cli.get_text(exclude_tags=("labelx",)) and cli.get_text(exclude_tags=("labelx",)) not in ("…", "...")
-                                    ]
-                                    if items and cur_cat and cur_cat not in col_seen and len(collocations) < 4:
-                                        col_seen.add(cur_cat)
-                                        collocations.append({"cat": cur_cat, "items": items[:6]})
+                            if not is_unx:
+                                xt = sp.find("xt") or ex_li.find("xt")
+                            else:
+                                xt = ex_li.find("undt") or ex_li.find("unxt") or sp.find("unxt")
+                            chn = xt.find("chn") if xt else None
+                            xzh = _clean_zh(chn.get_text()) if chn else ""
+                            is_ai = bool(chn and chn.find("ai"))
+                            xen = sp.get_text(exclude_tags=("xt", "unxt", "undt", "a", "labelx", "chn"))
+                            if xen and len(xen) >= 12:
+                                s_examples.append({
+                                    "en": xen,
+                                    "zh": xzh,
+                                    "ai": 1 if is_ai else 0,
+                                    "extra": 1 if is_unx else 0,
+                                })
 
-                        sd = {
-                            "pos": pos_raw,
-                            "g": gr_el.get_text(exclude_tags=("labelx",)) if gr_el else "",
-                            "cf": cf_el.get_text(exclude_tags=("labelx",)) if cf_el else "",
-                            "lb": lb_el.get_text(exclude_tags=("labelx",)) if lb_el else "",
-                            "cefr": s_cefr,
-                            "en": en_def,
-                            "zh": zh_def,
-                            "ai": 1 if def_ai else 0,
-                            "_exs": s_examples,
-                        }
-                        cur_senses.append(sd)
+                    # 收集该义项内嵌的 Oxford Collocations Dictionary（snippet）
+                    for col_box in li.find_all("span", attr=("unbox", "snippet")):
+                        body_sp = col_box.find("span", "body")
+                        if not body_sp:
+                            continue
+                        cur_cat = ""
+                        for cch in body_sp.children:
+                            if cch.tag == "span" and cch.has_class("unbox"):
+                                cur_cat = cch.get_text(exclude_tags=("labelx",))
+                            elif cch.tag == "ul" and cch.has_class("collocs_list"):
+                                items = [
+                                    cli.get_text(exclude_tags=("labelx",))
+                                    for cli in cch.find_all("li")
+                                    if cli.get_text(exclude_tags=("labelx",)) and cli.get_text(exclude_tags=("labelx",)) not in ("…", "...")
+                                ]
+                                if items and cur_cat and cur_cat not in col_seen and len(collocations) < 4:
+                                    col_seen.add(cur_cat)
+                                    collocations.append({"cat": cur_cat, "items": items[:6]})
+
+                    sd = {
+                        "pos": pos_raw,
+                        "g": gr_el.get_text(exclude_tags=("labelx",)) if gr_el else "",
+                        "cf": cf_el.get_text(exclude_tags=("labelx",)) if cf_el else "",
+                        "lb": lb_el.get_text(exclude_tags=("labelx",)) if lb_el else "",
+                        "cefr": s_cefr,
+                        "en": en_def,
+                        "zh": zh_def,
+                        "ai": 1 if def_ai else 0,
+                        "_exs": s_examples,
+                    }
+                    cur_senses.append(sd)
             if cur_senses:
                 entries_senses.append((pos_raw, cur_senses))
 
@@ -615,7 +716,7 @@ class OALDDict:
                     d0 = s0.find("span", "def")
                     deft0 = s0.find("deft")
                     z0 = deft0.find("chn") if deft0 else None
-                    en0 = d0.get_text(exclude_tags=("labelx",)) if d0 else ""
+                    en0 = d0.get_text(exclude_cls=("collapse",), exclude_tags=("labelx", "unboxx", "chn")) if d0 else ""
                     zh0 = _clean_zh(z0.get_text()) if z0 else ""
                     if not en0 and not zh0:
                         continue
@@ -625,7 +726,7 @@ class OALDDict:
                     if x0:
                         xt0 = x0.find("xt")
                         xzh0 = _clean_zh(xt0.find("chn").get_text()) if (xt0 and xt0.find("chn")) else ""
-                        xen0 = x0.get_text(exclude_tags=("xt", "a", "labelx"))
+                        xen0 = x0.get_text(exclude_tags=("xt", "a", "labelx", "chn"))
                         if xen0:
                             rec_idm["ex"] = [xen0, xzh0]
                     idioms.append(rec_idm)

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#9E2B25">
 <link rel="icon" href="../icons/icon-192.png">
 <script src="../pwa.js" defer></script>
-<script src="data.js?v=0.39"></script>
+<script src="data.js?v=0.40"></script>
 
 <style>
 :root{
@@ -398,6 +398,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
             <option value="CEFR:B1">CEFR B1</option>
             <option value="CEFR:B2">CEFR B2</option>
             <option value="CEFR:C1">CEFR C1</option>
+            <option value="__wf">含牛津词族 (Word Family)</option>
             <option value="人名">人名</option>
             <option value="中国文化">中国文化词</option>
             <option value="专有名词">专有名词</option>
@@ -487,8 +488,8 @@ table.irr td.v.hl{color:var(--cinnabar)}
     return;
   }
 
-  const ASSET_VER = "0.39";
-  const EXPECT_DATA_VER = "v0.39";
+  const ASSET_VER = "0.40";
+  const EXPECT_DATA_VER = "v0.40";
   window.EN_OALD = window.EN_OALD || {};
   const shardWaiters = {};
   const shardFailed = {};
@@ -498,7 +499,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
     const warn = document.createElement("div");
     warn.className = "mode-bar clickable";
     warn.style.marginBottom = "12px";
-    warn.innerHTML = `<span class="mb-label">检测到浏览器缓存了旧版词库（${esc((DATA.meta && DATA.meta.version) || "旧版")}），因此暂时未显示牛津双解。</span><span class="mb-btn">点此刷新加载牛津版</span>`;
+    warn.innerHTML = `<span class="mb-label">检测到浏览器缓存了旧版词库（${esc((DATA.meta && DATA.meta.version) || "旧版")}），因此暂时未显示最新版内容。</span><span class="mb-btn">点此刷新加载新版</span>`;
     warn.onclick = () => {
       if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
         navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.update()))).finally(() => location.reload());
@@ -550,12 +551,12 @@ table.irr td.v.hl{color:var(--cinnabar)}
 
   function getOaldRec(w){
     if(!w || !w.od) return null;
-    const b = getBucket(w.w);
-    return (window.EN_OALD[b] && window.EN_OALD[b][w.w]) || null;
+    const b = getBucket(w._k);
+    return (window.EN_OALD[b] && window.EN_OALD[b][w._k]) || null;
   }
 
   function prefetchWord(w){
-    if(w && w.od) ensureOaldShard(w.w, null);
+    if(w && w.od) ensureOaldShard(w._k, null);
   }
 
   const FORM_NAMES = {
@@ -572,19 +573,20 @@ table.irr td.v.hl{color:var(--cinnabar)}
   const WORDS = DATA.words;
   const wordIndex = new Map();
   WORDS.forEach((w, idx) => {
-    wordIndex.set(w.w, idx);
+    w._k = w.w.toLowerCase();
+    wordIndex.set(w._k, idx);
     const formVals = w.f ? Object.values(w.f).flatMap(v => String(v).split(/[/,;]+/).map(s => s.trim()).filter(Boolean)) : [];
     const seenVals = w.seen || [];
     const extraVals = w.xf || [];
     const phVals = w.ph ? w.ph.map(p => p.p) : [];
     w._forms = new Set([
-      w.w,
+      w._k,
       ...formVals.map(s=>s.toLowerCase()),
       ...seenVals.map(s=>s.toLowerCase()),
       ...extraVals.map(s=>s.toLowerCase())
     ]);
     w._search = (
-      w.w + " " + [...w._forms].join(" ") + " " + (w.zh||"") + " " +
+      w._k + " " + [...w._forms].join(" ") + " " + (w.zh||"") + " " +
       (w.tb ? ((w.tb.zh||"") + " " + (w.tb.en||"")) : "") + " " + phVals.join(" ")
     ).toLowerCase();
     const m = (w.first||"").match(/^([A-Z]+\d)-U(\d)(?:\s+p\.(\d+))?/);
@@ -660,12 +662,12 @@ table.irr td.v.hl{color:var(--cinnabar)}
   }
 
   /**
-   * 构造目标词与全部变形（含不规则复数如 stimuli、弯撇号如 Chang’e、连字符）匹配正则。
+   * 构造目标词与全部变形（含不规则复数、重音字母 café/Málaga、弯撇号 Chang’e、连字符）匹配正则。
    * 用于揭晓态高亮（highlightTargetHtml）与拼写态防露底挖空（maskTargetHtml）。
    */
   function buildTargetRegex(wordObj){
     const forms = [...wordObj._forms]
-      .filter(f => f && (f.length >= 2 || f === wordObj.w))
+      .filter(f => f && (f.length >= 2 || f === wordObj._k))
       .sort((a,b) => b.length - a.length);
     if(!forms.length) return null;
     const alt = forms.map(f =>
@@ -673,7 +675,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
        .replace(/['’]/g, "['’]")
        .replace(/[-–—]/g, "[-–—]")
     ).join("|");
-    return new RegExp("(^|[^A-Za-z])(" + alt + ")(?![A-Za-z])", "gi");
+    return new RegExp("(^|[^A-Za-zÀ-ÿ])(" + alt + ")(?![A-Za-zÀ-ÿ])", "gi");
   }
 
   function highlightTargetHtml(text, wordObj){
@@ -759,9 +761,9 @@ table.irr td.v.hl{color:var(--cinnabar)}
       </div>`;
     }
     if(!odRec){
-      const b = getBucket(w.w);
+      const b = getBucket(w._k);
       if(shardFailed[b]){
-        return `<div class="loading-note">牛津高阶双解分片（<code>oald/${esc(b)}.js</code>）暂未加载成功（可能是离线或网络波动）。<button class="linkbtn" data-retry-shard="${esc(w.w)}">点击重试</button></div>`;
+        return `<div class="loading-note">牛津高阶双解分片（<code>oald/${esc(b)}.js</code>）暂未加载成功（可能是离线或网络波动）。<button class="linkbtn" data-retry-shard="${esc(w._k)}">点击重试</button></div>`;
       }
       return `<div class="loading-note">正在加载牛津高阶双解分片…</div>`;
     }
@@ -867,8 +869,8 @@ table.irr td.v.hl{color:var(--cinnabar)}
     if(odRec && odRec.wf && odRec.wf.length){
       const wfChips = odRec.wf.map(item => {
         const lw = item.w.toLowerCase();
-        const canJump = wordIndex.has(lw) && lw !== w.w;
-        return `<span class="wf-chip${canJump ? " jump" : ""}" ${canJump ? `data-jump="${esc(lw)}" title="点击跳转到 ${esc(lw)}"` : ""}>
+        const canJump = wordIndex.has(lw) && lw !== w._k;
+        return `<span class="wf-chip${canJump ? " jump" : ""}" ${canJump ? `data-jump="${esc(lw)}" title="点击跳转到 ${esc(item.w)}"` : ""}>
           <span class="wf-w">${esc(item.w)}</span>
           ${item.pos ? `<span class="wf-p">${esc(item.pos)}</span>` : ""}
           ${item.opp ? `<span class="wf-o">${esc(item.opp)}</span>` : ""}
@@ -999,7 +1001,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
     const sort = document.getElementById("f-sort").value;
 
     let res = WORDS.filter(w => {
-      if(curLetter && !w.w.startsWith(curLetter)) return false;
+      if(curLetter && !w._k.startsWith(curLetter)) return false;
       if(bk){
         if(bk.includes("-U")){
           if(!w.u || !w.u.includes(bk)) return false;
@@ -1014,15 +1016,15 @@ table.irr td.v.hl{color:var(--cinnabar)}
 
     if(q){
       res = res.slice().sort((a,b) => {
-        const ae = (a.w === q) ? 0 : (a._forms.has(q) ? 1 : (a.w.startsWith(q) ? 2 : 3));
-        const be = (b.w === q) ? 0 : (b._forms.has(q) ? 1 : (b.w.startsWith(q) ? 2 : 3));
+        const ae = (a._k === q) ? 0 : (a._forms.has(q) ? 1 : (a._k.startsWith(q) ? 2 : 3));
+        const be = (b._k === q) ? 0 : (b._forms.has(q) ? 1 : (b._k.startsWith(q) ? 2 : 3));
         if(ae !== be) return ae - be;
-        return a.w.localeCompare(b.w);
+        return a._k.localeCompare(b._k);
       });
     } else if(sort === "first"){
-      res = res.slice().sort((a,b) => a._firstKey - b._firstKey || a.w.localeCompare(b.w));
+      res = res.slice().sort((a,b) => a._firstKey - b._firstKey || a._k.localeCompare(b._k));
     } else if(sort === "freq"){
-      res = res.slice().sort((a,b) => b.cnt - a.cnt || a.w.localeCompare(b.w));
+      res = res.slice().sort((a,b) => b.cnt - a.cnt || a._k.localeCompare(b._k));
     }
 
     filteredWords = res;
@@ -1047,10 +1049,10 @@ table.irr td.v.hl{color:var(--cinnabar)}
       const w = filteredWords[cardIdx];
       const odRec = getOaldRec(w);
       if(w.od && !odRec){
-        const curW = w.w;
-        ensureOaldShard(curW, () => {
+        const curK = w._k;
+        ensureOaldShard(curK, () => {
           if(activeTab === "words" && document.getElementById("f-view").value === "card"
-            && filteredWords[cardIdx] && filteredWords[cardIdx].w === curW){
+            && filteredWords[cardIdx] && filteredWords[cardIdx]._k === curK){
             renderWords();
           }
         });
@@ -1151,9 +1153,10 @@ table.irr td.v.hl{color:var(--cinnabar)}
     const totalPages = Math.ceil(res.length / PAGE_SIZE);
     stage.innerHTML = `<div class="list-wrap">` +
       slice.map(p => {
-        const canJump = wordIndex.has(p.a);
+        const ak = (p.a || "").toLowerCase();
+        const canJump = wordIndex.has(ak);
         return `
-        <div class="row-item${canJump ? "" : " no-jump"}" ${canJump ? `data-anchor="${esc(p.a)}"` : ""}>
+        <div class="row-item${canJump ? "" : " no-jump"}" ${canJump ? `data-anchor="${esc(ak)}"` : ""}>
           <span class="rw">${esc(p.p)}</span>
           <span class="rzh">${esc(p.zh)}</span>
           <span class="rmeta">${esc(p.src)}${p.cnt ? " · "+p.cnt+"次" : ""}</span>
@@ -1208,7 +1211,20 @@ table.irr td.v.hl{color:var(--cinnabar)}
   /* ================= 拼写练习（会不会拼） ================= */
   const WRONG_KEY = "xkfx_en_spell_wrong";
   let wrongMap = {};
-  try{ wrongMap = JSON.parse(localStorage.getItem(WRONG_KEY) || "{}") || {}; }catch(e){ wrongMap = {}; }
+  try{
+    const rawWrong = JSON.parse(localStorage.getItem(WRONG_KEY) || "{}") || {};
+    for(const k in rawWrong){
+      const lk = k.toLowerCase();
+      const prev = wrongMap[lk];
+      if(!prev || (rawWrong[k].t || 0) >= (prev.t || 0)){
+        wrongMap[lk] = {
+          n: Math.max((prev && prev.n) || 0, rawWrong[k].n || 1),
+          last: rawWrong[k].last || (prev && prev.last) || "",
+          t: Math.max((prev && prev.t) || 0, rawWrong[k].t || Date.now()),
+        };
+      }
+    }
+  }catch(e){ wrongMap = {}; }
 
   function saveWrong(){
     try{ localStorage.setItem(WRONG_KEY, JSON.stringify(wrongMap)); }catch(e){}
@@ -1255,8 +1271,10 @@ table.irr td.v.hl{color:var(--cinnabar)}
   }
 
   function renderSpellDiff(typed, target){
-    const a = [...normSpell(typed)];
-    const b = [...normSpell(target)];
+    const rawA = [...String(typed || "").trim().replace(/[‘’]/g, "'").replace(/[–—]/g, "-")];
+    const rawB = [...String(target || "").trim().replace(/[‘’]/g, "'").replace(/[–—]/g, "-")];
+    const a = rawA.map(c => c.toLowerCase());
+    const b = rawB.map(c => c.toLowerCase());
     const m = a.length, n = b.length;
     const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
     for(let i = 0; i <= m; i++) dp[i][0] = i;
@@ -1271,18 +1289,18 @@ table.irr td.v.hl{color:var(--cinnabar)}
     let i = m, j = n;
     while(i > 0 || j > 0){
       if(i > 0 && j > 0 && a[i - 1] === b[j - 1]){
-        myOut.push(`<span class="ch-ok">${esc(a[i - 1])}</span>`);
-        ansOut.push(`<span class="ch-ok">${esc(b[j - 1])}</span>`);
+        myOut.push(`<span class="ch-ok">${esc(rawA[i - 1])}</span>`);
+        ansOut.push(`<span class="ch-ok">${esc(rawB[j - 1])}</span>`);
         i--; j--;
       } else if(i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1){
-        myOut.push(`<span class="ch-err">${esc(a[i - 1])}</span>`);
-        ansOut.push(`<span class="ch-miss">${esc(b[j - 1])}</span>`);
+        myOut.push(`<span class="ch-err">${esc(rawA[i - 1])}</span>`);
+        ansOut.push(`<span class="ch-miss">${esc(rawB[j - 1])}</span>`);
         i--; j--;
       } else if(i > 0 && dp[i][j] === dp[i - 1][j] + 1){
-        myOut.push(`<span class="ch-err">${esc(a[i - 1])}</span>`);
+        myOut.push(`<span class="ch-err">${esc(rawA[i - 1])}</span>`);
         i--;
       } else {
-        ansOut.push(`<span class="ch-miss">${esc(b[j - 1])}</span>`);
+        ansOut.push(`<span class="ch-miss">${esc(rawB[j - 1])}</span>`);
         j--;
       }
     }
@@ -1328,7 +1346,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
           }
         }
         if(tag === "__wrong"){
-          if(!wrongMap[w.w]) return false;
+          if(!wrongMap[w._k]) return false;
         } else if(!matchTagFilter(w, tag)){
           return false;
         }
@@ -1344,11 +1362,11 @@ table.irr td.v.hl{color:var(--cinnabar)}
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
     } else if(order === "first"){
-      pool = pool.slice().sort((a,b) => a._firstKey - b._firstKey || a.w.localeCompare(b.w));
+      pool = pool.slice().sort((a,b) => a._firstKey - b._firstKey || a._k.localeCompare(b._k));
     } else if(order === "freq"){
-      pool = pool.slice().sort((a,b) => b.cnt - a.cnt || a.w.localeCompare(b.w));
+      pool = pool.slice().sort((a,b) => b.cnt - a.cnt || a._k.localeCompare(b._k));
     } else {
-      pool = pool.slice().sort((a,b) => a.w.localeCompare(b.w));
+      pool = pool.slice().sort((a,b) => a._k.localeCompare(b._k));
     }
 
     const cnt = +document.getElementById("s-count").value;
@@ -1375,16 +1393,18 @@ table.irr td.v.hl{color:var(--cinnabar)}
       return;
     }
     const ok = !giveUp && normSpell(typed) === normSpell(w.w);
+    const typedClean = typed.replace(/[‘’]/g, "'").replace(/[–—]/g, "-");
+    const caseNote = ok && /[A-Z]/.test(w.w) && typedClean !== w.w;
     spellRevealed = true;
-    spellLastResult = { ok, typed, gaveUp: !!giveUp };
+    spellLastResult = { ok, typed, gaveUp: !!giveUp, caseNote };
     spellSession.done++;
     if(ok){
       spellSession.yes++;
     } else {
       spellSession.no++;
       spellSession.wrong.push({ w, typed: giveUp ? "（看答案）" : typed });
-      const prev = wrongMap[w.w] || { n: 0 };
-      wrongMap[w.w] = { n: (prev.n || 0) + 1, last: giveUp ? "" : typed, t: Date.now() };
+      const prev = wrongMap[w._k] || { n: 0 };
+      wrongMap[w._k] = { n: (prev.n || 0) + 1, last: giveUp ? "" : typed, t: Date.now() };
       saveWrong();
     }
     renderSpell();
@@ -1437,9 +1457,9 @@ table.irr td.v.hl{color:var(--cinnabar)}
     const w = spellQueue[spellPos];
     const odRec = getOaldRec(w);
     if(w.od && !odRec){
-      const curW = w.w;
-      ensureOaldShard(curW, () => {
-        if(activeTab === "spell" && spellQueue[spellPos] && spellQueue[spellPos].w === curW){
+      const curK = w._k;
+      ensureOaldShard(curK, () => {
+        if(activeTab === "spell" && spellQueue[spellPos] && spellQueue[spellPos]._k === curK){
           const inp0 = document.getElementById("spell-input");
           renderSpell(inp0 ? inp0.value : undefined);
         }
@@ -1508,7 +1528,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
     // ===== 状态 B：揭晓后（无论拼对拼错，完整展示单词卡片 + 「下一词 →」） =====
     const r = spellLastResult;
     const verdictHtml = r.ok
-      ? `<div class="verdict ok"><div class="verdict-head"><span>✓ 拼写正确：<code>${esc(w.w)}</code></span>${wrongMap[w.w] ? '<button class="btn sm" id="btn-drop-wrong" style="margin-left:auto">已掌握，移出错题本</button>' : ""}</div></div>`
+      ? `<div class="verdict ok"><div class="verdict-head"><span>✓ 拼写正确：<code>${esc(w.w)}</code>${r.caseNote ? ' <span class="ai-pill" title="专名/缩写书写时建议保留规范大写">注意专名/缩写大小写</span>' : ""}</span>${wrongMap[w._k] ? '<button class="btn sm" id="btn-drop-wrong" style="margin-left:auto">已掌握，移出错题本</button>' : ""}</div></div>`
       : `<div class="verdict bad"><div class="verdict-head"><span>${r.gaveUp ? "已看答案" : "✗ 拼写有误"}（已记入拼写错题本）</span></div>${r.gaveUp ? "" : renderSpellDiff(r.typed, w.w)}</div>`;
 
     const unitsTxt = (w.u && w.u.length) ? w.u.slice(0,8).join("、") + (w.u.length>8 ? ` 等 ${w.u.length} 单元` : "") : "";
@@ -1547,7 +1567,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
     const dropBtn = document.getElementById("btn-drop-wrong");
     if(dropBtn){
       dropBtn.onclick = () => {
-        delete wrongMap[w.w];
+        delete wrongMap[w._k];
         saveWrong();
         dropBtn.textContent = "已移出";
         dropBtn.disabled = true;
@@ -1566,7 +1586,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
           const wObj = idx !== undefined ? WORDS[idx] : null;
           const info = wrongMap[k];
           return `<div class="wrow">
-            <span class="ww">${esc(k)}</span>
+            <span class="ww">${esc(wObj ? wObj.w : k)}</span>
             <span class="wzh">${esc(wObj ? wObj.zh : "")}</span>
             <span class="wcnt">错 ${info.n || 1} 次</span>
             <button class="btn sm" data-del="${esc(k)}">移除</button>
@@ -1632,9 +1652,10 @@ table.irr td.v.hl{color:var(--cinnabar)}
             const parsed = JSON.parse(fr.result);
             if(parsed && typeof parsed === "object"){
               for(const k in parsed){
-                if(wordIndex.has(k)){
-                  const prev = wrongMap[k] || { n: 0, t: 0 };
-                  wrongMap[k] = {
+                const lk = k.toLowerCase();
+                if(wordIndex.has(lk)){
+                  const prev = wrongMap[lk] || { n: 0, t: 0 };
+                  wrongMap[lk] = {
                     n: Math.max(prev.n || 0, parsed[k].n || 1),
                     last: parsed[k].last || prev.last || "",
                     t: Math.max(prev.t || 0, parsed[k].t || Date.now()),
@@ -1653,7 +1674,8 @@ table.irr td.v.hl{color:var(--cinnabar)}
   }
 
   function jumpToWord(w){
-    if(!wordIndex.has(w)) return;
+    const lw = String(w || "").toLowerCase();
+    if(!wordIndex.has(lw)) return;
     switchTab("words");
     document.getElementById("q-word").value = "";
     document.getElementById("f-book").value = "";
@@ -1662,7 +1684,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
     azBar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.l === ""));
     document.getElementById("f-view").value = "card";
     applyWordFilter();
-    const idx = filteredWords.findIndex(x => x.w === w);
+    const idx = filteredWords.findIndex(x => x._k === lw);
     if(idx >= 0){ cardIdx = idx; wordDefFull = false; wordExFull = false; renderWords(); }
     window.scrollTo(0, 0);
   }
