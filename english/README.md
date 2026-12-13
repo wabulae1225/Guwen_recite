@@ -1,8 +1,8 @@
 # 英语模块 `english/`
 
-从**上海教育出版社普通高中英语教科书**七册 PDF（必修 1–3 `SH_EN_C_1~3.pdf`、选择性必修 1–4 `SH_EN_NC_1~4.pdf`）自动提取并整理的全量词汇手册。
+从**上海教育出版社普通高中英语教科书**七册 PDF（必修 1–3 `SH_EN_C_1~3.pdf`、选择性必修 1–4 `SH_EN_NC_1~4.pdf`）与用户提供的**牛津高阶英汉双解词典**（`OALDdict/oald.mdx`）构建的全量词汇手册与拼写练习工具。
 
-**v0.37**：在 v0.36 七册主课文逐篇精校语料基础上，新增**「会不会拼」拼写练习模式**（默认音标/朗读/词性/简体释义 + 防露底挖空原文与例句，按需点「加点提示」显首尾字母与词长并渐进提示，提交后逐字母纠错并揭晓完整单词卡片，内置错题本与 JSON 备份）。后续再补齐「过词」与「会不会用」。
+**v0.38**：全面接入牛津高阶英汉双解（26 个字母分片按需加载），页面可见来源仅保留**「课内（词表/旁注）+ 牛津高阶」**两项；彻底移除 Wiktionary 与 Tatoeba，ECDICT 退居后台仅负责归原形与规则词形变化表补全。
 
 ---
 
@@ -10,25 +10,27 @@
 
 ```
 english/
-├── index.html             词汇手册 + 「会不会拼」拼写练习 + 词组与搭配 + 不规则动词表（含拼写错题本）
-├── data.js                生成的语料文件（window.EN_DATA，含 paras/words/phrases/irregular），请勿手改
+├── index.html             词汇手册 + 「会不会拼」反推拼写练习 + 词组与搭配 + 不规则动词表
+├── data.js                主索引与课本语料（window.EN_DATA，4.24 MB），请勿手改
+├── oald/                  按首字母拆分的 26 个结构化牛津双解分片（a.js .. z.js，共 10.08 MB），请勿手改
+├── OALDdict/oald.mdx      牛津高阶英汉双解原文件（54 MB，仓库保留源，不发布到网页）
 ├── README.md              本文件
-├── data_structure.md      data.js 字段格式说明
+├── data_structure.md      data.js 与 oald/*.js 字段格式说明
 ├── SH_EN_C_1~3.pdf        必修 1–3 教材 PDF
 ├── SH_EN_NC_1~4.pdf       选择性必修 1–4 教材 PDF
 ├── extract/
 │   ├── parsed/            结构化中间稿（body/vocab/glosses/proper_nouns/word_stats/phrases/unknown_review）
 │   ├── passages/          七册主课文通读校对稿（C1.md ~ NC4.md，共 374 个主课文自然段）
 │   ├── raw/               逐页逐字体段原始提取（.gitignore 忽略，跑 pdfdump.py 重建）
-│   └── 复核表.md           字典外未知词人工复核记录
+│   └── 复核表.md           未知词人工复核记录
 └── tools/
     ├── pdfdump.py         第一步：PDF → raw JSON（保留字体与坐标）
     ├── parse.py           坐标感知解析（同行去重、角标断行缝合、分栏、跨页自然段缝合、去艺术字、IPA 解码）
-    ├── count.py           第二步：哈希表词频统计 + 归回原形 + 分类标签（排除序数词后缀与双字母废词）
-    ├── phrases.py         第三步：三来源提取词组与动词句型（课本词表 / 旁注 / ECDICT 按原形匹配）
-    ├── fetch_wiktionary.py 从 Kaikki.org (English Wiktionary, CC BY-SA 4.0) 流式抽取目标词英文释义与完整例句
-    ├── build.py           第四步：OpenCC 繁转简、去重自然段表、释义精校、不规则动词表，输出 data.js 并跑六道自检
-    └── cache/             词典与繁简表缓存（ECDICT / Tatoeba / OpenCC / Wiktionary 子集，.gitignore 忽略）
+    ├── count.py           第二步：哈希表词频统计 + 归回原形 + 分类标签
+    ├── oald.py            牛津高阶 MDX v2.0 纯标准库解析器（零第三方依赖，剥离脚本，抽取结构化双解）
+    ├── phrases.py         第三步：三来源提取词组与动词句型（课本词表 / 旁注 / 牛津高阶多词条目匹配）
+    ├── build.py           第四步：融合课内与牛津、OpenCC 繁转简清零、生成 data.js + oald/a..z.js 并跑七道自检
+    └── cache/             后台缓存（ECDICT 仅用于归原形/规则变形 + OpenCC 繁简表，.gitignore 忽略）
 ```
 
 ---
@@ -37,16 +39,17 @@ english/
 
 ```bash
 python3 english/tools/pdfdump.py          # 仅在更换 PDF 时需要重跑
-python3 english/tools/fetch_wiktionary.py # 仅在需刷新 Wiktionary 缓存时运行
 python3 english/tools/parse.py && python3 english/tools/count.py && python3 english/tools/phrases.py && python3 english/tools/build.py
 ```
 
 ---
 
-## 数据来源与优先级
+## 数据来源与规则（v0.38）
 
-1. **中文释义**：精校释义 / 课本词表（1561 词）＞ 课文旁注（378 条）＞ 中国文化词白名单 ＞ 课本专有名词表（380 条）＞ 清洗后的 ECDICT（全部经 OpenCC 统一为简体，清除 `\r` 与 `[计]/[经]/[医]/[法]` 黑话）。
-2. **英文释义**：课本自带牛津系释义 ＞ English Wiktionary（Kaikki, CC BY-SA 4.0，补齐 3967 词）。
-3. **课本原文自然段**：1562 个去重完整自然段（优先主课文 374 段），卡片仿语文模块高亮展示；仅见于标题/表格的词（如 `tadpole` 出自《小蝌蚪找妈妈》）如实标注。
-4. **字典例句**：Tatoeba 英中句对经 OpenCC 繁转简统一为**全简体**（4285 词）+ Wiktionary 完整英文例句（700 词），合计覆盖 87.0%。
-
+1. **两来源显示**：凡书后词表（1440 词）或课文旁注（378 条）有记录的，卡片顶部独立保留**「课内释义」**；下方接**「牛津高阶双解」**（覆盖 5248 / 5710 词 = 91.9%）。中国文化词（拼音）与专名走课本专名表及白名单兜底。
+2. **精简 ⇄ 完整切换**：
+   - 义项默认精简（各词性核心 2–3 条，总计 ≤6 条），点暖黄条切换完整（总计 ≤15 条）；
+   - 双语例句默认精简（3 句），点切换条展开完整（≤10 句，先保证每个核心义项至少 1 句，人工译文优先，`<ai>` 机翻标「机翻」）；
+   - 全部中文经 OpenCC 过一遍，清除香港版残留繁体字（`食慾/剎车/場合` 等），全库 **0 繁体**。
+3. **官方变形、词族与习语搭配**：吸纳牛津官方不规则变形（如 `phenomenon → phenomena` 含音标）、动词五态、牛津原生 Word Family（100 词族，不猜测）、牛津习语与短语动词（单卡最多 10 条）及牛津搭配提示。
+4. **后台边界**：`ecdict.csv` 仅在构建期后台用于词形归原形与规则变形表补全，页面不展示任何 ECDICT 释义、例句或词组。

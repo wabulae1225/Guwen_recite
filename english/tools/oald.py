@@ -1,0 +1,795 @@
+#!/usr/bin/env python3
+"""
+牛津高阶英汉双解词典（english/OALDdict/oald.mdx）纯标准库解析器（零第三方依赖）。
+
+功能：
+  1. 读取未加密 MDX v2.0 索引与记录块（struct + zlib + LRU 块缓存）
+  2. 彻底剥离 <script>（含 51.la 统计代码）与样式标签，用标准库 HTMLParser 构建 DOM 树
+  3. 为每个单词抽取结构化字段：
+     - 音节拆分（syl）、英/美双音标（uk/us，含重音）、Oxford 3000/5000 与 CEFR 等级
+     - 义项（总上限 15 条，跨词性均衡；标记精简核心义项 <= 6 条，含语法与搭配框架）
+     - 双语例句（总上限 10 句，先保每个核心义项至少 1 句，人工译文优先，机翻标 ai=1）
+     - 官方不规则变形（infl，如 stimulus -> stimuli 含音标）与动词五态（vf）
+     - 官方 Word Family（wf，仅用牛津原生词族栏，不猜测）
+     - 牛津习语（idm，最多 5 条）、短语动词（pv，最多 3 条，自动反查双解）与搭配提示（col）
+  4. 提供多词词组反查接口，供 phrases.py 从牛津直接匹配课文里出现的习语与短语动词
+"""
+import os
+import re
+import struct
+import zlib
+from collections import OrderedDict
+from html.parser import HTMLParser
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+DEFAULT_MDX = os.path.join(ROOT, "OALDdict", "oald.mdx")
+
+POS_ABBR = {
+    "noun": "n.",
+    "verb": "v.",
+    "adjective": "adj.",
+    "adverb": "adv.",
+    "preposition": "prep.",
+    "conjunction": "conj.",
+    "pronoun": "pron.",
+    "determiner": "det.",
+    "exclamation": "excl.",
+    "number": "num.",
+    "modal verb": "modal v.",
+    "auxiliary verb": "aux. v.",
+    "linking verb": "link. v.",
+    "phrasal verb": "phr. v.",
+    "idiom": "idiom",
+    "indefinite article": "art.",
+    "definite article": "art.",
+    "prefix": "prefix",
+    "suffix": "suffix",
+    "abbreviation": "abbr.",
+    "symbol": "sym.",
+}
+
+CEFR_RANK = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
+VOID_TAGS = {"img", "br", "hr", "input", "link", "meta", "area", "base", "col", "embed", "param", "source", "track", "wbr"}
+
+
+class _Node:
+    __slots__ = ("tag", "attrs", "children", "text")
+
+    def __init__(self, tag, attrs=None, text=None):
+        self.tag = tag
+        self.attrs = attrs or {}
+        self.children = []
+        self.text = text
+
+    def cls_list(self):
+        c = self.attrs.get("class")
+        return c.split() if c else ()
+
+    def has_class(self, name):
+        return name in self.cls_list()
+
+    def iter_elements(self):
+        yield self
+        for ch in self.children:
+            if ch.tag is not None:
+                yield from ch.iter_elements()
+
+    def find_all(self, tag=None, cls=None, attr=None):
+        out = []
+        for n in self.iter_elements():
+            if tag and n.tag != tag:
+                continue
+            if cls and not n.has_class(cls):
+                continue
+            if attr and n.attrs.get(attr[0]) != attr[1]:
+                continue
+            out.append(n)
+        return out
+
+    def find(self, tag=None, cls=None, attr=None):
+        for n in self.iter_elements():
+            if tag and n.tag != tag:
+                continue
+            if cls and not n.has_class(cls):
+                continue
+            if attr and n.attrs.get(attr[0]) != attr[1]:
+                continue
+            return n
+        return None
+
+    def get_text(self, exclude_tags=(), exclude_cls=()):
+        parts = []
+
+        def walk(node):
+            if node.tag is None:
+                parts.append(node.text)
+                return
+            if node.tag in exclude_tags:
+                return
+            if exclude_cls and any(c in exclude_cls for c in node.cls_list()):
+                return
+            for ch in node.children:
+                walk(ch)
+
+        walk(self)
+        s = "".join(parts)
+        s = re.sub(r"\s+", " ", s).strip()
+        s = re.sub(r"\s+([,.;:!?])", r"\1", s)
+        s = re.sub(r"\(\s+", "(", s)
+        s = re.sub(r"\s+\)", ")", s)
+        return s
+
+
+class _MiniDOM(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _Node("root")
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = _Node(tag, dict(attrs))
+        self.stack[-1].children.append(node)
+        if tag not in VOID_TAGS:
+            self.stack.append(node)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        if data:
+            self.stack[-1].children.append(_Node(None, text=data))
+
+
+def _parse_dom(html):
+    # 先彻底移除所有 <script>/<style> 标签（包括 51.la 统计脚本）
+    cleaned = re.sub(r"<script[^>]*>.*?</script>", "", html, flags=re.S | re.I)
+    cleaned = re.sub(r"<style[^>]*>.*?</style>", "", cleaned, flags=re.S | re.I)
+    parser = _MiniDOM()
+    parser.feed(cleaned)
+    return parser.root
+
+
+def _clean_zh(s):
+    s = re.sub(r"\s+", " ", s or "").strip()
+    return s
+
+
+def _norm_pos(raw_pos):
+    p = (raw_pos or "").strip().lower()
+    return POS_ABBR.get(p, p)
+
+
+class OALDDict:
+    """读取 english/OALDdict/oald.mdx 并按需解析条目。"""
+
+    def __init__(self, mdx_path=DEFAULT_MDX, cache_blocks=256):
+        self.mdx_path = mdx_path
+        self._fp = open(mdx_path, "rb")
+        self._cache = OrderedDict()
+        self._cache_cap = cache_blocks
+        self.keys = []          # [(record_offset, key_str), ...]
+        self.meta = []          # [(decomp_start, decomp_end, comp_off, comp_sz), ...]
+        self.exact_idx = {}     # key -> first index
+        self.lower_idx = {}     # key.lower() -> [(index, key), ...]
+        self._load_index()
+
+    def close(self):
+        if self._fp:
+            self._fp.close()
+            self._fp = None
+
+    def _load_index(self):
+        f = self._fp
+        f.seek(0)
+        hlen = struct.unpack(">I", f.read(4))[0]
+        hdr_bytes = f.read(hlen)
+        f.read(4)  # adler32
+        hdr = hdr_bytes.decode("utf-16-le", errors="replace")
+        enc_m = re.search(r'Encoding="([^"]+)"', hdr)
+        encoding = enc_m.group(1) if enc_m else "UTF-8"
+        if encoding.upper() in ("", "UTF8", "UTF-8"):
+            encoding = "utf-8"
+        self.encoding = encoding
+
+        num_blocks, _num_entries, _ki_decomp, ki_comp, kb_len = struct.unpack(">5Q", f.read(40))
+        f.read(4)
+        kbc = f.read(ki_comp)
+        kbi = zlib.decompress(kbc[8:]) if kbc[:4] == b"\x02\x00\x00\x00" else kbc[8:]
+
+        pos = 0
+        sizes = []
+        for _ in range(num_blocks):
+            pos += 8
+            fk = struct.unpack(">H", kbi[pos:pos + 2])[0]
+            pos += 2 + fk + 1
+            lk = struct.unpack(">H", kbi[pos:pos + 2])[0]
+            pos += 2 + lk + 1
+            sizes.append(struct.unpack(">2Q", kbi[pos:pos + 16]))
+            pos += 16
+
+        kraw = f.read(kb_len)
+        keys = []
+        kp = 0
+        for cs, _ds in sizes:
+            blk = kraw[kp:kp + cs]
+            kp += cs
+            raw = zlib.decompress(blk[8:]) if blk[:4] == b"\x02\x00\x00\x00" else blk[8:]
+            p = 0
+            n = len(raw)
+            while p < n:
+                off = struct.unpack(">Q", raw[p:p + 8])[0]
+                p += 8
+                nul = raw.index(b"\x00", p)
+                keys.append((off, raw[p:nul].decode(encoding, errors="replace")))
+                p = nul + 1
+        self.keys = keys
+
+        for i, (_, k) in enumerate(keys):
+            self.exact_idx.setdefault(k, i)
+            self.lower_idx.setdefault(k.lower(), []).append((i, k))
+
+        nrb, _, _, _ = struct.unpack(">4Q", f.read(32))
+        rbs = [struct.unpack(">2Q", f.read(16)) for _ in range(nrb)]
+        rs = f.tell()
+        co = rs
+        do = 0
+        meta = []
+        for cs, ds in rbs:
+            meta.append((do, do + ds, co, cs))
+            co += cs
+            do += ds
+        self.meta = meta
+
+    def _get_block(self, m):
+        if m in self._cache:
+            self._cache.move_to_end(m)
+            return self._cache[m]
+        ds, de, co, cs = self.meta[m]
+        self._fp.seek(co)
+        blk = self._fp.read(cs)
+        raw = zlib.decompress(blk[8:]) if blk[:4] == b"\x02\x00\x00\x00" else blk[8:]
+        self._cache[m] = raw
+        if len(self._cache) > self._cache_cap:
+            self._cache.popitem(last=False)
+        return raw
+
+    def _read_idx(self, i):
+        off, _ = self.keys[i]
+        noff = self.keys[i + 1][0] if i + 1 < len(self.keys) else None
+        lo, hi = 0, len(self.meta) - 1
+        while lo <= hi:
+            m = (lo + hi) // 2
+            ds, de, _co, _cs = self.meta[m]
+            if off < ds:
+                hi = m - 1
+            elif off >= de:
+                lo = m + 1
+            else:
+                raw = self._get_block(m)
+                s = off - ds
+                e = (noff - ds) if (noff is not None and noff <= de) else len(raw)
+                return raw[s:e].rstrip(b"\x00").decode(self.encoding, errors="replace")
+        return None
+
+    def lookup_raw(self, word, visited=None):
+        """查找词头并自动跟踪 @@@LINK= 跳转（防环），返回 (命中键, 原始HTML) 或 None。"""
+        if not word:
+            return None
+        if visited is None:
+            visited = set()
+        cands = []
+        if word in self.exact_idx:
+            cands.append(self.exact_idx[word])
+        lw = word.lower()
+        if lw in self.exact_idx and self.exact_idx[lw] not in cands:
+            cands.append(self.exact_idx[lw])
+        for ci, _ in self.lower_idx.get(lw, ()):
+            if ci not in cands:
+                cands.append(ci)
+        for ci in cands:
+            if ci in visited:
+                continue
+            visited.add(ci)
+            val = self._read_idx(ci)
+            if not val:
+                continue
+            if val.startswith("@@@LINK="):
+                tgt = val[8:].strip()
+                res = self.lookup_raw(tgt, visited)
+                if res:
+                    return res
+            else:
+                return self.keys[ci][1], val
+        return None
+
+    def has_word(self, word):
+        return word.lower() in self.lower_idx
+
+    def all_multiword_keys(self):
+        """返回 OALD 中所有 2~5 词的纯字母/空格短语键（小写），用于课文词组匹配。"""
+        out = set()
+        for kl in self.lower_idx.keys():
+            if " " not in kl or kl.startswith("@"):
+                continue
+            if re.match(r"^[a-z]+(?: [a-z]+){1,4}$", kl):
+                out.add(kl)
+        return out
+
+    def lookup_phrase(self, phrase):
+        """查询词组/习语/短语动词，返回精简的 {en, zh, ex} 或 None。"""
+        # 同时尝试空格版和连字符版（如 look forward to -> look-forward-to）
+        res = self.lookup_raw(phrase) or self.lookup_raw(phrase.replace(" ", "-"))
+        if not res:
+            return None
+        _k, html = res
+        dom = _parse_dom(html)
+        # 优先拿第一条义项
+        sense = dom.find("li", "sense")
+        if not sense:
+            return None
+        d_el = sense.find("span", "def")
+        deft = sense.find("deft")
+        zh_el = deft.find("chn") if deft else None
+        en = d_el.get_text() if d_el else ""
+        zh = _clean_zh(zh_el.get_text()) if zh_el else ""
+        if not zh and not en:
+            return None
+        # 取第一句非 AI 例句
+        ex_pair = None
+        for sp in sense.find_all("span", "x"):
+            xt = sp.find("xt")
+            xzh = _clean_zh(xt.find("chn").get_text()) if (xt and xt.find("chn")) else ""
+            is_ai = bool(xt and xt.find("ai"))
+            xen = sp.get_text(exclude_tags=("xt", "unxt", "a"))
+            if xen:
+                if ex_pair is None or (ex_pair[2] and not is_ai):
+                    ex_pair = (xen, xzh, is_ai)
+                    if not is_ai:
+                        break
+        out = {"en": en[:220], "zh": zh[:160]}
+        if ex_pair:
+            out["ex"] = {"en": ex_pair[0], "zh": ex_pair[1]}
+            if ex_pair[2]:
+                out["ex"]["ai"] = 1
+        return out
+
+    def parse_word(self, word, seen_forms=None, max_senses=15, max_brief_senses=6, max_examples=10):
+        """
+        解析单个词的完整牛津双解结构。
+        若原形未命中（如 ECDICT 过度剥离生成的 overjoy/underdevelop），自动尝试 seen_forms 中的实际写法。
+        """
+        res = self.lookup_raw(word)
+        matched_via = word
+        if not res and seen_forms:
+            for sf in seen_forms:
+                if sf != word and self.has_word(sf):
+                    res = self.lookup_raw(sf)
+                    if res:
+                        matched_via = sf
+                        break
+        if not res:
+            return None
+
+        matched_key, html = res
+        dom = _parse_dom(html)
+        entries = dom.find_all("div", "entry")
+        if not entries:
+            return None
+
+        syl = ""
+        uk_ipa = ""
+        us_ipa = ""
+        ox_list = ""
+        best_cefr = ""
+        pos_list = []
+        infl_texts = []
+        infl_tokens = set()
+        verb_forms = {}        # p/d/i/3 -> str
+        verb_forms_rich = []   # [{lab, form, ipa}]
+        word_family = []       # [{w, pos, opp}]
+        wf_seen = set()
+        idioms = []            # [{p, en, zh, ex?}]
+        idm_seen = set()
+        pv_names = []          # 待反查的短语动词名
+        collocations = []      # [{cat, items}]
+        col_seen = set()
+
+        # 按词性收集所有主义项（严格排除 div.idioms 里的义项）
+        entries_senses = []    # [(pos_abbr, [sense_dict, ...]), ...]
+
+        for ent in entries:
+            webtop = ent.find("div", "webtop")
+            pos_raw = ""
+            if webtop:
+                hw = webtop.find("h1", "headword")
+                if hw:
+                    if not syl and hw.attrs.get("syllable"):
+                        syl = hw.attrs["syllable"].strip()
+                    if hw.attrs.get("ox3000") == "y":
+                        ox_list = "Ox3000"
+                    elif hw.attrs.get("ox5000") == "y" and ox_list != "Ox3000":
+                        ox_list = "Ox5000"
+                pos_n = webtop.find("span", "pos")
+                if pos_n:
+                    pos_raw = _norm_pos(pos_n.get_text())
+                    if pos_raw and pos_raw not in pos_list:
+                        pos_list.append(pos_raw)
+
+                # CEFR symbols
+                for sym in webtop.find_all("span"):
+                    for c in sym.cls_list():
+                        m = re.match(r"ox[35]ksym_([abc][12])$", c)
+                        if m:
+                            lv = m.group(1).upper()
+                            if not best_cefr or CEFR_RANK.get(lv, 9) < CEFR_RANK.get(best_cefr, 9):
+                                best_cefr = lv
+
+                # UK / US IPA（只取顶层 webtop 的，不取 verb_forms_table 里的）
+                ph_box = None
+                for ch in webtop.children:
+                    if ch.tag == "span" and ch.has_class("phonetics"):
+                        ph_box = ch
+                        break
+                if ph_box:
+                    if not uk_ipa:
+                        br = ph_box.find("div", "phons_br")
+                        if br:
+                            pn = br.find("span", "phon")
+                            if pn:
+                                uk_ipa = pn.get_text()
+                    if not us_ipa:
+                        us = ph_box.find("div", "phons_n_am")
+                        if us:
+                            pn = us.find("span", "phon")
+                            if pn:
+                                us_ipa = pn.get_text()
+
+                # 官方 Inflections（如 stimulus -> plural stimuli /ˈstɪmjəlaɪ/）
+                for inf_div in webtop.find_all("div", "inflections"):
+                    # 格式化紧凑可读文本：去掉重复的美音（若英美相同）
+                    parts = []
+                    for inf_f in inf_div.find_all("span", "inflected_form"):
+                        tok = inf_f.get_text().lower()
+                        if tok:
+                            infl_tokens.add(tok)
+                    # 提取简洁描述（保留标签、词形与单个英音）
+                    raw_inf = inf_div.get_text(exclude_cls=("phons_n_am",)).strip("() ")
+                    if raw_inf and raw_inf not in infl_texts:
+                        infl_texts.append(raw_inf)
+
+                # 官方 Verb Forms（仅取第一个动词条目的完整五态）
+                if not verb_forms_rich:
+                    vf_box = webtop.find("span", attr=("unbox", "verbforms"))
+                    if vf_box:
+                        for tr in vf_box.find_all("tr", "verb_form"):
+                            f_attr = tr.attrs.get("form", "")
+                            td_f = tr.find("td", "verb_form")
+                            td_p = tr.find("td", "verb_phons")
+                            if not td_f:
+                                continue
+                            form_word = td_f.get_text(exclude_cls=("vf_prefix",)).strip()
+                            br_p = td_p.find("div", "phons_br") if td_p else None
+                            f_ipa = br_p.find("span", "phon").get_text() if (br_p and br_p.find("span", "phon")) else ""
+                            if not form_word:
+                                continue
+                            # 拆分可能的多变体如 "got, gotten" 或 "learnt / learned"
+                            for tok in re.split(r"[/,;]+", form_word):
+                                tl = tok.strip().lower()
+                                if tl and re.match(r"^[a-z'-]+$", tl):
+                                    infl_tokens.add(tl)
+                            lab_map = {
+                                "root": ("原形", None),
+                                "thirdps": ("三单", "3"),
+                                "past": ("过去式", "p"),
+                                "pastpart": ("过去分词", "d"),
+                                "prespart": ("现在分词", "i"),
+                            }
+                            if f_attr in lab_map:
+                                lab_zh, ex_k = lab_map[f_attr]
+                                if ex_k and ex_k not in verb_forms:
+                                    verb_forms[ex_k] = form_word
+                                verb_forms_rich.append({"lab": lab_zh, "w": form_word, "ipa": f_ipa})
+
+            # 官方 Word Family（不猜测，只取牛津原生词族）
+            for wf_box in ent.find_all("span", attr=("unbox", "wordfamily")):
+                for li in wf_box.find_all("li"):
+                    wfw = li.find("span", "wfw")
+                    wfp = li.find("span", "wfp")
+                    wfo = li.find("span", "wfo")
+                    if wfw:
+                        ww = wfw.get_text().strip()
+                        if ww and ww.lower() not in wf_seen:
+                            wf_seen.add(ww.lower())
+                            item = {"w": ww, "pos": _norm_pos(wfp.get_text()) if wfp else ""}
+                            if wfo:
+                                item["opp"] = wfo.get_text().strip("() ")
+                            word_family.append(item)
+
+            # 主义项（只从 ent 直接子级的 ol.senses_multiple / ol.sense_single 抽，绝不混入 idioms）
+            cur_senses = []
+            for ch in ent.children:
+                if ch.tag == "ol" and (ch.has_class("senses_multiple") or ch.has_class("sense_single")):
+                    for li in ch.find_all("li", "sense"):
+                        # 跳过纯交叉引用无释义的空 sense
+                        d_el = li.find("span", "def")
+                        if not d_el:
+                            continue
+                        en_def = d_el.get_text()
+                        if not en_def:
+                            continue
+                        deft = li.find("deft")
+                        zh_el = deft.find("chn") if deft else None
+                        zh_def = _clean_zh(zh_el.get_text()) if zh_el else ""
+                        def_ai = bool(zh_el and zh_el.find("ai"))
+
+                        gr_el = li.find("span", "grammar")
+                        cf_el = li.find("span", "cf")
+                        lb_el = li.find("span", "labels")
+                        s_cefr = (li.attrs.get("cefr") or li.attrs.get("fkcefr") or "").upper()
+                        if s_cefr and (not best_cefr or CEFR_RANK.get(s_cefr, 9) < CEFR_RANK.get(best_cefr, 9)):
+                            best_cefr = s_cefr
+
+                        # 收集该义项下的主例句 + Extra Examples
+                        s_examples = []
+                        for ul in li.find_all("ul", "examples"):
+                            # 避免收集嵌套 unbox 里的非例句，只认 span.x / span.unx
+                            for sp in ul.find_all("span"):
+                                is_x = sp.has_class("x")
+                                is_unx = sp.has_class("unx")
+                                if not (is_x or is_unx):
+                                    continue
+                                xt = sp.find("xt") if is_x else sp.find("unxt")
+                                chn = xt.find("chn") if xt else None
+                                xzh = _clean_zh(chn.get_text()) if chn else ""
+                                is_ai = bool(chn and chn.find("ai"))
+                                xen = sp.get_text(exclude_tags=("xt", "unxt", "a"))
+                                if xen and len(xen) >= 12:
+                                    s_examples.append({
+                                        "en": xen,
+                                        "zh": xzh,
+                                        "ai": 1 if is_ai else 0,
+                                        "extra": 1 if is_unx else 0,
+                                    })
+
+                        # 收集该义项内嵌的 Oxford Collocations Dictionary（snippet）
+                        for col_box in li.find_all("span", attr=("unbox", "snippet")):
+                            body_sp = col_box.find("span", "body")
+                            if not body_sp:
+                                continue
+                            cur_cat = ""
+                            for cch in body_sp.children:
+                                if cch.tag == "span" and cch.has_class("unbox"):
+                                    cur_cat = cch.get_text()
+                                elif cch.tag == "ul" and cch.has_class("collocs_list"):
+                                    items = [
+                                        cli.get_text()
+                                        for cli in cch.find_all("li")
+                                        if cli.get_text() and cli.get_text() not in ("…", "...")
+                                    ]
+                                    if items and cur_cat and cur_cat not in col_seen and len(collocations) < 4:
+                                        col_seen.add(cur_cat)
+                                        collocations.append({"cat": cur_cat, "items": items[:6]})
+
+                        sd = {
+                            "pos": pos_raw,
+                            "g": gr_el.get_text() if gr_el else "",
+                            "cf": cf_el.get_text() if cf_el else "",
+                            "lb": lb_el.get_text(exclude_tags=("labelx",)) if lb_el else "",
+                            "cefr": s_cefr,
+                            "en": en_def,
+                            "zh": zh_def,
+                            "ai": 1 if def_ai else 0,
+                            "_exs": s_examples,
+                        }
+                        cur_senses.append(sd)
+            if cur_senses:
+                entries_senses.append((pos_raw, cur_senses))
+
+            # 习语（div.idioms，最多 6 条）
+            idm_div = ent.find("div", "idioms")
+            if idm_div and len(idioms) < 6:
+                for ig in idm_div.find_all("span", "idm-g"):
+                    if len(idioms) >= 6:
+                        break
+                    idm_el = ig.find("span", "idm")
+                    if not idm_el:
+                        continue
+                    idm_txt = idm_el.get_text()
+                    if not idm_txt or idm_txt.lower() in idm_seen:
+                        continue
+                    s0 = ig.find("li", "sense")
+                    if not s0:
+                        continue
+                    d0 = s0.find("span", "def")
+                    deft0 = s0.find("deft")
+                    z0 = deft0.find("chn") if deft0 else None
+                    en0 = d0.get_text() if d0 else ""
+                    zh0 = _clean_zh(z0.get_text()) if z0 else ""
+                    if not en0 and not zh0:
+                        continue
+                    idm_seen.add(idm_txt.lower())
+                    rec_idm = {"p": idm_txt, "en": en0[:180], "zh": zh0[:120], "k": "idiom"}
+                    # 取 1 条习语例句
+                    x0 = s0.find("span", "x")
+                    if x0:
+                        xt0 = x0.find("xt")
+                        xzh0 = _clean_zh(xt0.find("chn").get_text()) if (xt0 and xt0.find("chn")) else ""
+                        xen0 = x0.get_text(exclude_tags=("xt", "a"))
+                        if xen0:
+                            rec_idm["ex"] = [xen0, xzh0]
+                    idioms.append(rec_idm)
+
+            # 短语动词链接（aside.phrasal_verb_links），最多挑 4 个反查（合计习语+短语动词最多 10 条）
+            pv_aside = ent.find("aside", "phrasal_verb_links")
+            if pv_aside and len(pv_names) < 4:
+                for xh in pv_aside.find_all("span", "xh"):
+                    pv_t = xh.get_text().strip()
+                    if pv_t and pv_t.lower() not in idm_seen and pv_t not in pv_names:
+                        pv_names.append(pv_t)
+                        if len(pv_names) >= 4:
+                            break
+
+        # 反查短语动词释义（最多 4 条），并入 idioms 列表（区分 k="pv"）
+        for pv_t in pv_names:
+            pv_info = self.lookup_phrase(pv_t)
+            if pv_info:
+                rec_pv = {"p": pv_t, "en": pv_info["en"][:180], "zh": pv_info["zh"][:120], "k": "pv"}
+                if pv_info.get("ex"):
+                    rec_pv["ex"] = [pv_info["ex"]["en"], pv_info["ex"]["zh"]]
+                idioms.append(rec_pv)
+
+        # 均衡裁剪义项：总上限 max_senses (15)，精简核心 <= max_brief_senses (6)
+        kept_senses = []
+        if entries_senses:
+            total_avail = sum(len(s) for _, s in entries_senses)
+            if total_avail <= max_senses:
+                for _, s_list in entries_senses:
+                    kept_senses.extend(s_list)
+            else:
+                # 多词性时先为每个词性保底分配（至少 2 条），余量按比例给靠前词性
+                n_pos = len(entries_senses)
+                quotas = [min(len(s), 2) for _, s in entries_senses]
+                rem = max_senses - sum(quotas)
+                for idx_p, (_, s_list) in enumerate(entries_senses):
+                    if rem <= 0:
+                        break
+                    add = min(len(s_list) - quotas[idx_p], rem)
+                    quotas[idx_p] += add
+                    rem -= add
+                for (_, s_list), q in zip(entries_senses, quotas):
+                    kept_senses.extend(s_list[:q])
+
+        # 标记精简模式展示哪些义项：每个词性取 2~3 条，总计不超过 max_brief_senses (6)
+        # 若单词性且有 4+ 条，取前 3 条（让精简/完整切换有清晰层次）
+        pos_seen_cnt = {}
+        n_pos_kept = len({s["pos"] for s in kept_senses})
+        per_pos_cap = 3 if n_pos_kept == 1 else (3 if n_pos_kept == 2 else 2)
+        brief_cnt = 0
+        for s in kept_senses:
+            pk = s["pos"]
+            c = pos_seen_cnt.get(pk, 0)
+            if brief_cnt < max_brief_senses and c < per_pos_cap:
+                s["b"] = 1
+                pos_seen_cnt[pk] = c + 1
+                brief_cnt += 1
+
+        # 例句精选：总上限 max_examples (10)，先保证每个义项至少 1 句，再补足到 10 句；人工译文优先
+        def ex_rank(e):
+            return (e["ai"], e["extra"], abs(len(e["en"]) - 65))
+
+        selected_ex = []
+        used_en = set()
+        per_sense_pool = []
+        for sidx, s in enumerate(kept_senses):
+            pool = sorted(s["_exs"], key=ex_rank)
+            per_sense_pool.append((sidx, pool))
+
+        # 第一轮：每个义项各拿 1 句（优先精简义项，再补其余义项）
+        order_sidxs = [i for i, s in enumerate(kept_senses) if s.get("b")] + [i for i, s in enumerate(kept_senses) if not s.get("b")]
+        for sidx in order_sidxs:
+            if len(selected_ex) >= max_examples:
+                break
+            _, pool = per_sense_pool[sidx]
+            for ex in pool:
+                if ex["en"] not in used_en:
+                    used_en.add(ex["en"])
+                    rec_e = {"en": ex["en"], "zh": ex["zh"], "si": sidx}
+                    if ex["ai"]:
+                        rec_e["ai"] = 1
+                    selected_ex.append(rec_e)
+                    break
+
+        # 第二轮：轮询各义项补齐到 max_examples (10)，仍按人工译文优先
+        round_k = 1
+        while len(selected_ex) < max_examples and round_k < 6:
+            added_any = False
+            for sidx in order_sidxs:
+                if len(selected_ex) >= max_examples:
+                    break
+                _, pool = per_sense_pool[sidx]
+                for ex in pool:
+                    if ex["en"] not in used_en:
+                        used_en.add(ex["en"])
+                        rec_e = {"en": ex["en"], "zh": ex["zh"], "si": sidx}
+                        if ex["ai"]:
+                            rec_e["ai"] = 1
+                        selected_ex.append(rec_e)
+                        added_any = True
+                        break
+            if not added_any:
+                break
+            round_k += 1
+
+        # 清理输出 senses（去掉内部 _exs，空字段不写以省空间）
+        clean_senses = []
+        for s in kept_senses:
+            cs = {"pos": s["pos"], "en": s["en"], "zh": s["zh"]}
+            if s["g"]:
+                cs["g"] = s["g"]
+            if s["cf"]:
+                cs["cf"] = s["cf"]
+            if s["lb"]:
+                cs["lb"] = s["lb"]
+            if s["cefr"]:
+                cs["cefr"] = s["cefr"]
+            if s["ai"]:
+                cs["ai"] = 1
+            if s.get("b"):
+                cs["b"] = 1
+            clean_senses.append(cs)
+
+        # 生成精简中文汇总（用于列表预览与主索引，优先非 AI 的前 3 条义项）
+        zh_parts = []
+        for s in clean_senses:
+            if s["zh"]:
+                part = (f"{s['pos']} " if s["pos"] else "") + s["zh"]
+                if part not in zh_parts:
+                    zh_parts.append(part)
+                if len(zh_parts) >= 3:
+                    break
+        summary_zh = "；".join(zh_parts)
+        summary_en = clean_senses[0]["en"] if clean_senses else ""
+
+        return {
+            "key": matched_key,
+            "via": matched_via,
+            "syl": syl,
+            "uk": uk_ipa,
+            "us": us_ipa,
+            "ox": ox_list,
+            "cefr": best_cefr,
+            "pos": " / ".join(pos_list[:3]),
+            "summary_zh": summary_zh[:180],
+            "summary_en": summary_en[:220],
+            "s": clean_senses,
+            "ex": selected_ex,
+            "infl": infl_texts,
+            "infl_tokens": sorted(infl_tokens),
+            "vf": verb_forms,
+            "vfr": verb_forms_rich,
+            "wf": word_family,
+            "idm": idioms,
+            "col": collocations,
+        }
+
+
+if __name__ == "__main__":
+    import json
+    od = OALDDict()
+    for probe in ["resonate", "stimulus", "tackle", "happy", "go", "tadpole"]:
+        d = od.parse_word(probe)
+        if not d:
+            print(probe, "-> MISS")
+            continue
+        brief_n = sum(1 for x in d["s"] if x.get("b"))
+        ai_ex = sum(1 for x in d["ex"] if x.get("ai"))
+        print(
+            f"{probe:10s} | syl={d['syl']:12s} | uk={d['uk']:14s} | us={d['us']:14s} | "
+            f"{d['ox']:6s} {d['cefr']:2s} | senses={brief_n}/{len(d['s'])} | ex={len(d['ex'])}(ai={ai_ex}) | "
+            f"infl={d['infl']} | wf={len(d['wf'])} | idm+pv={len(d['idm'])} | col={len(d['col'])}"
+        )
+    od.close()

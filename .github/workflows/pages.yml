@@ -46,8 +46,9 @@ jobs:
           # 数学：页面和题目生成器
           cp math/index.html math/engine.js _site/math/
 
-          # 英语：只要页面和语料，不要七册 PDF、tools/、extract/
+          # 英语：页面、主索引与 26 个字母牛津分片（不发七册 PDF、54MB oald.mdx、tools/、extract/）
           cp english/index.html english/data.js _site/english/
+          cp -r english/oald _site/english/
 
           # 公式排版：KaTeX（本体 + mhchem + 字体），约 576 KB
           cp -r vendor/katex _site/vendor/

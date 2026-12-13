@@ -102,49 +102,33 @@ VERB_PATTERNS = [
 ]
 
 
-def load_ecdict_multi():
-    multi = {}
+def load_ecdict_lemmas():
+    """ECDICT 仅在后台用于课文词形归原形（页面不展示任何 ECDICT 词条或释义）。"""
     lemma_map = {}
     with open(ECDICT_PATH, encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            w = r["word"].strip()
-            lw = w.lower()
+            lw = r["word"].strip().lower()
             if " " in lw:
-                tr = (r["translation"] or "").strip()
-                if tr and (lw not in multi or w == lw):
-                    multi[lw] = r
-            else:
-                ex = r["exchange"]
-                if ex:
-                    for part in ex.split("/"):
-                        if part.startswith("0:"):
-                            base = part[2:].lower()
-                            if base and base != lw:
-                                lemma_map.setdefault(lw, base)
-    return multi, lemma_map
+                continue
+            ex = r["exchange"]
+            if ex:
+                for part in ex.split("/"):
+                    if part.startswith("0:"):
+                        base = part[2:].lower()
+                        if base and base != lw:
+                            lemma_map.setdefault(lw, base)
+    return lemma_map
 
 
 PHRASE_OVERRIDES = {
-    "based on": "基于；以……为基础",
-    "end result": "最终结果；结局",
+    "based on": ("基于；以……为基础", "using something as the foundation or starting point"),
+    "end result": ("最终结果；结局", "a result of a series of events or a long process"),
 }
-
-
-def clean_ecdict_tr(tr):
-    tr = (tr or "").replace("\\r", "").replace("\r", "")
-    lines = [l.strip() for l in tr.replace("\\n", "\n").splitlines() if l.strip()]
-    normal = [l for l in lines if not l.startswith("[")]
-    use = normal[:2] if normal else lines[:1]
-    res = "；".join(use)
-    res = re.sub(r"\[(?:计|经|法|医|化|电|建|军|农|体|音|数|物|生|地|史|政|商|网络|人名|地名)\]\s*", "", res)
-    res = re.sub(r"\s+", " ", res).strip("；; ")
-    return res[:120]
 
 
 def pick_anchor(phrase):
     """为词组挑一个核心锚点词，挂到该词的卡片上。"""
     toks = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", phrase.lower())
-    # 去掉占位的 sb / sth / one's / something / somebody / be
     skip = STOP | {"sb", "sth", "somebody", "something", "someone", "one", "one's", "oneself", "do", "doing"}
     content = [t for t in toks if t not in skip]
     if content:
@@ -152,7 +136,7 @@ def pick_anchor(phrase):
     return toks[0] if toks else ""
 
 
-def is_good_ecdict_phrase(g, r):
+def is_good_oald_phrase(g):
     if g in KEEP_HIGH_VALUE:
         return True
     if g in NOISE_PHRASES:
@@ -160,25 +144,27 @@ def is_good_ecdict_phrase(g, r):
     toks = g.split()
     if len(toks) < 2 or len(toks) > 5:
         return False
-    # 排除全部是停用词的 2-gram（如 "in the", "of it"），3-gram 以上允许（如 "in front of", "out of date"）
     if len(toks) == 2 and all(t in STOP for t in toks):
         return False
-    # 排除以冠词+单名词构成的普通名词组（如 "the man", "a day"），除非有特殊习语含义
     if len(toks) == 2 and toks[0] in {"the", "a", "an", "this", "that", "my", "your", "his", "her", "our", "their", "its", "some", "any", "each", "every"}:
         return False
-    # 排除仅含 [人名] / [地名] / [电影] / [网络] 的条目
-    tr = (r["translation"] or "").replace("\\n", "\n")
-    non_tag = [l for l in tr.splitlines() if l.strip() and not l.strip().startswith("[")]
-    if not non_tag:
-        return False
-    # 排除 "be + 介词/冠词" 这种碎片
     if len(toks) == 2 and toks[0] == "be" and toks[1] in STOP:
         return False
     return True
 
 
 def main():
-    multi, lemma_map = load_ecdict_multi()
+    import sys
+    sys.path.insert(0, HERE)
+    from oald import OALDDict
+
+    lemma_map = load_ecdict_lemmas()
+    od = OALDDict()
+    oald_multi = od.all_multiword_keys()
+    # 补充显式高价值短语（含牛津连字符变体）
+    oald_multi |= set(PHRASE_OVERRIDES.keys())
+    print(f"牛津多词词头候选：{len(oald_multi)} 条")
+
     body = json.load(open(os.path.join(PARSED, "body.json"), encoding="utf-8"))
     vocab = json.load(open(os.path.join(PARSED, "vocab.json"), encoding="utf-8"))
     glosses = json.load(open(os.path.join(PARSED, "glosses.json"), encoding="utf-8"))
@@ -203,14 +189,16 @@ def main():
         rec = phrases[k]
         if book and unit:
             rec["units"].add(f"{book}-U{unit}")
-        # 优先级：课本词表 > 课本旁注 > 动词句型 > ECDICT
-        prio = {"课本词表": 4, "课本旁注": 3, "动词句型": 2, "ECDICT": 1}
+        # 优先级：课本词表 > 课本旁注 > 动词句型 > 牛津高阶
+        prio = {"课本词表": 4, "课本旁注": 3, "动词句型": 2, "牛津高阶": 1}
         if prio.get(source, 0) > prio.get(rec["source"], 0):
             rec["source"] = source
             if zh:
                 rec["zh"] = zh
             if en:
                 rec["en"] = en
+        elif not rec["en"] and en:
+            rec["en"] = en
 
     # 来源 1a：课本词表 Phrases + 词表里的多词词条
     for p in vocab["phrases"]:
@@ -224,7 +212,14 @@ def main():
         if " " in g["word"].strip():
             add_phrase(g["word"], g["zh"], "课本旁注", book=g["book"], unit=g["unit"])
 
-    # 来源 2：正文 n-gram 按原形匹配 ECDICT 多词条目
+    # 为课内词组补充牛津英文释义（如课本只给了中文）
+    for k, rec in phrases.items():
+        if not rec["en"]:
+            info = od.lookup_phrase(k)
+            if info and info.get("en"):
+                rec["en"] = info["en"]
+
+    # 来源 2：正文 n-gram 按原形匹配牛津高阶多词条目（习语 / 短语动词 / 固定短语）
     hits = defaultdict(int)
     hit_units = defaultdict(set)
     hit_sents = defaultdict(list)
@@ -248,32 +243,37 @@ def main():
                         g_raw = " ".join(low_toks[i:i + n])
                         g_lem = " ".join(lem_toks[i:i + n])
                         matched = None
-                        if g_raw in multi:
+                        if g_raw in oald_multi:
                             matched = g_raw
-                        elif g_lem in multi:
+                        elif g_lem in oald_multi:
                             matched = g_lem
                         elif n >= 2 and lem_toks[i] != low_toks[i]:
                             g_head = lem_toks[i] + " " + " ".join(low_toks[i + 1:i + n])
-                            if g_head in multi:
+                            if g_head in oald_multi:
                                 matched = g_head
-                        if matched and is_good_ecdict_phrase(matched, multi[matched]):
+                        if matched and is_good_oald_phrase(matched):
                             hits[matched] += 1
                             hit_units[matched].add(u_tag)
                             if len(hit_sents[matched]) < 2 and sent not in [x["en"] for x in hit_sents[matched]]:
                                 hit_sents[matched].append({"en": sent, "loc": f"{u_tag} p.{pg}", "reading": is_rd})
 
-    ec_added = 0
+    oald_added = 0
     for g, cnt in hits.items():
         toks = g.split()
         if cnt >= 2 or len(toks) >= 3 or g in KEEP_HIGH_VALUE or g in phrases:
-            r = multi[g]
-            zh_tr = PHRASE_OVERRIDES.get(g) or clean_ecdict_tr(r["translation"])
-            add_phrase(g, zh_tr, "ECDICT", count=cnt)
+            if g in PHRASE_OVERRIDES:
+                zh_tr, en_tr = PHRASE_OVERRIDES[g]
+            else:
+                info = od.lookup_phrase(g)
+                if not info or not info.get("zh"):
+                    continue
+                zh_tr, en_tr = info["zh"], info.get("en", "")
+            add_phrase(g, zh_tr, "牛津高阶", en=en_tr, count=cnt)
             phrases[g]["count"] = max(phrases[g]["count"], cnt)
             phrases[g]["units"].update(hit_units[g])
             if not phrases[g]["examples"]:
                 phrases[g]["examples"] = hit_sents[g]
-            ec_added += 1
+            oald_added += 1
 
     # 来源 3：常见动词句型
     for pat, anchor, zh in VERB_PATTERNS:
@@ -289,6 +289,8 @@ def main():
             "examples": [],
         }
 
+    od.close()
+
     # 输出排序（按字母序）
     out = []
     src_cnt = defaultdict(int)
@@ -300,7 +302,7 @@ def main():
 
     json.dump(out, open(os.path.join(PARSED, "phrases.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"词组与搭配合计：{len(out)} 条，来源分布：{dict(src_cnt)}")
-    for q in ["be over the moon", "over the moon", "down in the dumps", "look forward to", "take part in", "work in pairs"]:
+    for q in ["be over the moon", "over the moon", "down in the dumps", "look forward to", "take part in", "based on"]:
         hit = next((x for x in out if x["phrase"].lower() == q), None)
         print(f"  抽查 {q:20s} ->", (hit["source"] + " | " + hit["zh"][:40]) if hit else "未命中")
 

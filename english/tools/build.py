@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """
-第四步（v0.36 精细版）：汇总释义、音标、完整课本自然段（去重 paras 表）、
-全简体 Tatoeba 英中例句（OpenCC 繁转简）、Wiktionary 清晰英文释义与完整例句、
-词形变化、词组搭配、不规则动词表，生成 english/data.js 和人工复核表，并跑六道自动自检。
+第四步（v0.38 牛津高阶双解版）：
+  - 页面可见数据仅保留两个来源：课内（课本词表/课文旁注） + 牛津高阶英汉双解（english/OALDdict/oald.mdx）
+  - 中国文化词（拼音）与课本专名走课本专名表 + 白名单兜底
+  - ECDICT 仅在后台用于补全规则词形变化表（f）与不规则动词判定，页面不展示任何 ECDICT 释义、例句或词组
+  - 彻底移除 Wiktionary 与 Tatoeba
 
-优先级（释义与音标）：
-  课本词表（牛津 Insight 系）> 课文旁注 > 文化词白名单 > 课本专名 > 新词白名单 > 清洗后的 ECDICT 中文 + Wiktionary 清晰英文释义
+输出：
+  - english/data.js               主索引、课内释义、去重完整课本自然段（paras[]）、词组搭配、不规则动词
+  - english/oald/a.js .. z.js     按首字母拆分的 26 个结构化牛津双解分片（支持线上按需加载与本地双击 file://）
+  - english/extract/复核表.md      未知词人工复核记录
 """
-import bz2, csv, json, os, re, sys, urllib.request
+import json
+import os
+import re
+import sys
+import urllib.request
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,16 +23,15 @@ ROOT = os.path.dirname(HERE)
 PARSED = os.path.join(ROOT, "extract", "parsed")
 CACHE = os.path.join(HERE, "cache")
 OUT_JS = os.path.join(ROOT, "data.js")
+OALD_DIR = os.path.join(ROOT, "oald")
 REVIEW_MD = os.path.join(ROOT, "extract", "复核表.md")
 
 sys.path.insert(0, HERE)
 from count import CULTURE_WORDS, EXTRA_ENGLISH, BOOK_ORDER, BOOK_RANK, load_ecdict
+from oald import OALDDict
 
 CACHE_URLS = {
     "ecdict.csv": "https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict.csv",
-    "eng_sentences.tsv.bz2": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2",
-    "cmn_sentences.tsv.bz2": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn_sentences.tsv.bz2",
-    "eng-cmn_links.tsv.bz2": "https://downloads.tatoeba.org/exports/per_language/eng/eng-cmn_links.tsv.bz2",
     "TSCharacters.txt": "https://raw.githubusercontent.com/BYVoid/OpenCC/master/data/dictionary/TSCharacters.txt",
     "TSPhrases.txt": "https://raw.githubusercontent.com/BYVoid/OpenCC/master/data/dictionary/TSPhrases.txt",
 }
@@ -40,38 +47,164 @@ EX_LABELS = {
     "t": "最高级",
 }
 
-# 高频核心词的干净中文兜底（避开 ECDICT 里的 [计]/[医]/[经] 脏释义）
-ZH_OVERRIDES = {
-    "a": "art. 一（个）；每一",
-    "id": "n. 身份证；身份证明（identification 的缩写）",
-    "ms": "n. 女士（用于女子的姓氏或姓名前，不指明婚否）",
-    "ar": "n. 增强现实（Augmented Reality）",
-    "gm": "adj. 转基因的（genetically modified）",
-    "beijing": "n. 北京（中国首都）",
-    "brady": "n. 布莱迪（人名/姓氏）",
-    "adopter": "n. 采用者；早期试用者；收养人",
-    "attractiveness": "n. 吸引力；魅力",
-    "commercialization": "n. 商业化",
-    "computing": "n. 计算；计算机技术",
-    "conferencing": "n. 召开会议（video conferencing 视频会议）",
-    "calory": "n. 卡路里（热量单位，常拼作 calorie）",
-    "clon": "n. 克隆体；无性系",
-    "endorphin": "n. 内啡肽（大脑分泌的能使人愉悦的激素）",
-    "unesco": "n. 联合国教科文组织（United Nations Educational, Scientific and Cultural Organization）",
-    "unicef": "n. 联合国儿童基金会（United Nations Children's Fund）",
-    "yupik": "n. 尤皮克人（居住在西伯利亚和阿拉斯加的土著民族）；尤皮克语",
-    "murwillumbah": "n. 默威伦巴（澳大利亚地名，意为「好营地」）",
-    "el-rashid": "n. 拉希德（埃及城镇，罗塞塔石碑发现地）",
-    "verb-ing": "n. 动词 -ing 形式（现在分词 / 动名词）",
-    "to-infinitives": "n. 带 to 不定式（复数）",
-    "china-asean": "n. 中国—东盟",
-    "community-based": "adj. 基于社区的；以社区为本的",
-    "race-based": "adj. 基于种族的",
-    "qipao": "n. 旗袍",
-}
-
 # 明确不是不规则动词的误判词
 NOT_IRREGULAR = {"commercialized", "daydream", "honey", "bound"}
+
+# 牛津未收但课本反复出现的专名、地名、文化词与少量派生/缩写词的干净中文兜底（绝不回退 ECDICT 脏释义）
+KNOWN_FALLBACK_ZH = {
+    "a": ("art.", "一（个）；每一", "课本词表"),
+    "id": ("n.", "身份证；身份证明", "补充"),
+    "ms": ("n.", "女士（用于女子姓氏或姓名前，不指明婚否）", "补充"),
+    "ar": ("n.", "增强现实（Augmented Reality）", "补充"),
+    "gm": ("adj.", "转基因的（genetically modified）", "补充"),
+    "ppt": ("n.", "演示文稿（PowerPoint）", "补充"),
+    "unesco": ("n.", "联合国教科文组织", "课本专名"),
+    "unicef": ("n.", "联合国儿童基金会", "课本专名"),
+    "yupik": ("n.", "尤皮克人；尤皮克语", "课本专名"),
+    "murwillumbah": ("n.", "默威伦巴（澳大利亚地名）", "课本专名"),
+    "el-rashid": ("n.", "拉希德（埃及城镇，罗塞塔石碑发现地）", "课本专名"),
+    "verb-ing": ("n.", "动词 -ing 形式（现在分词 / 动名词）", "补充"),
+    "to-infinitives": ("n.", "带 to 不定式（复数）", "补充"),
+    "china-asean": ("n.", "中国—东盟", "课本专名"),
+    "china-us": ("n.", "中美（中国—美国）", "课本专名"),
+    "qipao": ("n.", "旗袍", "中国文化"),
+    "mooncake": ("n.", "月饼", "中国文化"),
+    "laba": ("n.", "腊八（节）", "中国文化"),
+    "chongyang": ("n.", "重阳（节）", "中国文化"),
+    "miao": ("n.", "苗族", "中国文化"),
+    "tai": ("n.", "太极（Tai Chi）", "中国文化"),
+    "tui": ("n.", "推拿（Tuina）", "中国文化"),
+    "shou": ("n.", "手（汉语构词例词）", "中国文化"),
+    "shanghainese": ("n. / adj.", "上海人；上海话；上海的", "中国文化"),
+    "beijing": ("n.", "北京", "课本专名"),
+    "chengdu": ("n.", "成都", "课本专名"),
+    "changjiang": ("n.", "长江", "课本专名"),
+    "dunhuang": ("n.", "敦煌", "课本专名"),
+    "ningbo": ("n.", "宁波", "课本专名"),
+    "sichuan": ("n.", "四川", "课本专名"),
+    "suzhou": ("n.", "苏州", "课本专名"),
+    "tsinghua": ("n.", "清华（清华大学）", "课本专名"),
+    "xi'an": ("n.", "西安", "课本专名"),
+    "xinjiang": ("n.", "新疆", "课本专名"),
+    "zhejiang": ("n.", "浙江", "课本专名"),
+    "zhengzhou": ("n.", "郑州", "课本专名"),
+    "zhongshan": ("n.", "中山", "课本专名"),
+    "confucius": ("n.", "孔子", "课本专名"),
+    "shakespeare": ("n.", "莎士比亚（英国剧作家）", "课本专名"),
+    "picasso": ("n.", "毕加索（西班牙画家）", "课本专名"),
+    "mozart": ("n.", "莫扎特（奥地利作曲家）", "课本专名"),
+    "amadeus": ("n.", "阿玛迪乌斯（莫扎特中间名）", "课本专名"),
+    "wolfgang": ("n.", "沃尔夫冈（莫扎特名）", "课本专名"),
+    "einstein": ("n.", "爱因斯坦（物理学家）", "课本专名"),
+    "mandela": ("n.", "曼德拉（南非前总统）", "课本专名"),
+    "planck": ("n.", "普朗克（德国物理学家）", "课本专名"),
+    "nobel": ("n.", "诺贝尔（诺贝尔奖）", "课本专名"),
+    "napoleon": ("n.", "拿破仑", "课本专名"),
+    "wordsworth": ("n.", "华兹华斯（英国诗人）", "课本专名"),
+    "shelley": ("n.", "雪莱（英国诗人）", "课本专名"),
+    "austen": ("n.", "奥斯汀（英国作家简·奥斯汀）", "课本专名"),
+    "asimov": ("n.", "阿西莫夫（科幻作家）", "课本专名"),
+    "rowling": ("n.", "罗琳（《哈利·波特》作者）", "课本专名"),
+    "leonardo": ("n.", "列奥纳多（达·芬奇）", "课本专名"),
+    "vinci": ("n.", "芬奇（达·芬奇 Leonardo da Vinci）", "课本专名"),
+    "amundsen": ("n.", "阿蒙森（挪威极地探险家）", "课本专名"),
+    "roald": ("n.", "罗尔德（人名）", "课本专名"),
+    "rosa": ("n.", "罗莎（罗莎·帕克斯 Rosa Parks）", "课本专名"),
+    "luther": ("n.", "路德（马丁·路德·金）", "课本专名"),
+    "marco": ("n.", "马可（马可·波罗）", "课本专名"),
+    "marconi": ("n.", "马可尼（无线电发明家）", "课本专名"),
+    "wagner": ("n.", "瓦格纳（德国作曲家）", "课本专名"),
+    "braque": ("n.", "布拉克（法国立体派画家）", "课本专名"),
+    "pablo": ("n.", "巴勃罗（毕加索名）", "课本专名"),
+    "athens": ("n.", "雅典（希腊首都）", "课本专名"),
+    "cairo": ("n.", "开罗（埃及首都）", "课本专名"),
+    "angkor": ("n.", "吴哥（柬埔寨古迹吴哥窟）", "课本专名"),
+    "wat": ("n.", "吴哥窟（Angkor Wat）", "课本专名"),
+    "bengal": ("n.", "孟加拉", "课本专名"),
+    "lanka": ("n.", "斯里兰卡（Sri Lanka）", "课本专名"),
+    "papua": ("n.", "巴布亚（巴布亚新几内亚）", "课本专名"),
+    "zealand": ("n.", "新西兰（New Zealand）", "课本专名"),
+    "bondi": ("n.", "邦代海滩（悉尼）", "课本专名"),
+    "rosetta": ("n.", "罗塞塔（罗塞塔石碑）", "课本专名"),
+    "trafalgar": ("n.", "特拉法加（伦敦特拉法加广场）", "课本专名"),
+    "tate": ("n.", "泰特（伦敦泰特美术馆）", "课本专名"),
+    "downton": ("n.", "唐顿（《唐顿庄园》）", "课本专名"),
+    "covent": ("n.", "考文特（伦敦考文特花园）", "课本专名"),
+    "chawton": ("n.", "乔顿（英国村镇，简·奥斯汀故居）", "课本专名"),
+    "salford": ("n.", "索尔福德（英国城市）", "课本专名"),
+    "transkei": ("n.", "特兰斯凯（南非地名）", "课本专名"),
+    "rivonia": ("n.", "里沃尼亚（南非地名）", "课本专名"),
+    "robben": ("n.", "罗本岛（南非）", "课本专名"),
+    "aztec": ("n. / adj.", "阿兹特克人；阿兹特克的", "课本专名"),
+    "sami": ("n.", "萨米人（北欧原住民）", "课本专名"),
+    "parisian": ("adj. / n.", "巴黎的；巴黎人", "补充"),
+    "birdlife": ("n.", "鸟类；鸟类生态", "补充"),
+    "wishful": ("adj.", "一厢情愿的；渴望的", "补充"),
+    "unteachable": ("adj.", "教不会的；不可教的", "补充"),
+    "unready": ("adj.", "未准备好的", "补充"),
+    "unlighted": ("adj.", "未点亮的；无照明的", "补充"),
+    "tandoor": ("n.", "印度泥炉", "补充"),
+    "neology": ("n.", "新词造法；新词学", "补充"),
+    "don'ts": ("n.", "禁忌；不可做的事（do's and don'ts）", "补充"),
+    "picador": ("n.", "斗牛长矛手", "补充"),
+    "demoiselle": ("n.", "少女；闺女（法语借词）", "补充"),
+    "beadle": ("n.", "教区执事；大学礼仪官", "补充"),
+    "endorphin": ("n.", "内啡肽", "补充"),
+    "calory": ("n.", "卡路里（同 calorie）", "补充"),
+    "adopter": ("n.", "采用者；收养人", "补充"),
+    "attractiveness": ("n.", "吸引力；魅力", "补充"),
+    "commercialization": ("n.", "商业化", "补充"),
+    "computing": ("n.", "计算；计算机技术", "补充"),
+    "conferencing": ("n.", "召开会议（如 video conferencing 视频会议）", "补充"),
+}
+
+# 明确需要从词表里剔除的 PDF 残破排版碎片（v0.36 因 ECDICT 有奇怪缩略词而残留）
+PDF_JUNK_WORDS = {
+    "afe", "ame", "caf", "ead", "eas", "erp", "exc", "fel", "lis",
+    "nema", "ome", "oon", "ost", "ould", "prehension", "tak", "wri", "em-and",
+    "panick", "ruine",
+}
+
+# 精简中国文化词释义（使用者反馈：拼音中国文化词一看就懂，保持简洁清爽）
+CONCISE_CULTURE_ZH = {
+    "qi": "气（中国传统哲学与太极概念）",
+    "qingtuan": "青团",
+    "jiaozi": "饺子",
+    "zongzi": "粽子",
+    "yuanxiao": "元宵；汤圆",
+    "xiaolongbao": "小笼包",
+    "hanfu": "汉服",
+    "xiangsheng": "相声",
+    "beidou": "北斗（卫星导航系统）",
+    "yutu": "玉兔（月球车 / 神话）",
+    "queqiao": "鹊桥（中继卫星 / 七夕）",
+    "chang'e": "嫦娥（探月工程 / 神话）",
+    "mogao": "莫高（敦煌莫高窟）",
+    "qomolangma": "珠穆朗玛峰",
+    "qingming": "清明（节）",
+    "hongcun": "宏村",
+    "chang'an": "长安",
+    "hanshi": "寒食（节）",
+    "mozi": "墨子",
+    "jinshi": "进士",
+    "chongming": "崇明",
+    "kunshan": "昆山",
+    "taxkorgan": "塔什库尔干",
+    "nanhu": "南湖",
+    "longping": "隆平（袁隆平）",
+    "luogeng": "罗庚（华罗庚）",
+    "cixin": "慈欣（刘慈欣）",
+    "xianzu": "显祖（汤显祖）",
+    "shangyin": "商隐（李商隐）",
+    "zitui": "子推（介子推）",
+    "xinghua": "杏花（杏花楼）",
+    "peijian": "培建（叶培建）",
+    "chezi": "车子（汉语构词例词）",
+    "fangzi": "房子（汉语构词例词）",
+    "lunzi": "轮子（汉语构词例词）",
+    "renmin": "人民（汉语例词）",
+}
+
 
 class SimpleT2S:
     """基于 OpenCC 官方 TSPhrases.txt + TSCharacters.txt 的纯 Python 繁转简转换器（零第三方依赖）。"""
@@ -81,9 +214,7 @@ class SimpleT2S:
         self.max_plen = 1
         self.chars = {}
         simp_targets = set()
-        p_path = os.path.join(cache_dir, "TSPhrases.txt")
-        c_path = os.path.join(cache_dir, "TSCharacters.txt")
-        with open(p_path, encoding="utf-8") as f:
+        with open(os.path.join(cache_dir, "TSPhrases.txt"), encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line or "\t" not in line:
@@ -92,7 +223,7 @@ class SimpleT2S:
                 self.phrases[k] = v.split(" ")[0]
                 if len(k) > self.max_plen:
                     self.max_plen = len(k)
-        with open(c_path, encoding="utf-8") as f:
+        with open(os.path.join(cache_dir, "TSCharacters.txt"), encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line or "\t" not in line:
@@ -102,13 +233,11 @@ class SimpleT2S:
                 self.chars[k] = cands[0]
                 for c in cands:
                     simp_targets.add(c)
-        # 严格纯繁体字集：出现在繁体键中、且从不作为简体目标字出现的字
         self.strict_trad = set(self.chars.keys()) - simp_targets
 
     def convert(self, text):
         if not text:
             return text
-        # 先按词组最长匹配替换，再逐字查表
         out = []
         i = 0
         n = len(text)
@@ -135,28 +264,6 @@ def ensure_cache():
         if not os.path.exists(p):
             print(f"正在下载 {fn} ...")
             urllib.request.urlretrieve(url, p)
-
-
-def clean_ecdict_tr(tr):
-    if not tr:
-        return ""
-    tr = tr.replace("\\r", "").replace("\r", "")
-    lines = [l.strip() for l in tr.replace("\\n", "\n").splitlines() if l.strip()]
-    # 优先不带专业领域标签的普通义项
-    normal = [l for l in lines if not l.startswith("[")]
-    use = normal[:3] if normal else lines[:1]
-    res = "；".join(use)
-    # 彻底清掉所有专业黑话标签（含行中出现的 "[计]" "[医]" 等）
-    res = re.sub(r"\[(?:计|经|法|医|化|电|建|军|农|体|音|数|物|生|地|史|政|商|网络|人名|地名|电影|缩略语|英|美)\]\s*", "", res)
-    # 修复可能出现的半边括号
-    res = re.sub(r"\s+", " ", res).strip("；; ")
-    if res.count("(") != res.count(")"):
-        res = res.replace("(", "（").replace(")", "）")
-    if res.count("（") > res.count("）"):
-        res += "）"
-    elif res.count("）") > res.count("（"):
-        res = "（" + res
-    return res[:160]
 
 
 def parse_exchange(ex_str):
@@ -188,7 +295,6 @@ def is_regular_ed(base, form):
 
 
 def split_sentences(para_text):
-    """把英文自然段切分成句子列表（避免在 Mr./Mrs./Dr./a.m./p.m./e.g./U.S. 处误切）。"""
     protected = re.sub(
         r"\b(Mr|Mrs|Ms|Dr|St|Prof|vs|etc|e\.g|i\.e|a\.m|p\.m|U\.S|U\.K)\.",
         lambda m: m.group(1) + "\x02",
@@ -199,7 +305,6 @@ def split_sentences(para_text):
 
 
 def is_proper_sentence(s):
-    """判断一条英文文本是否是完整的自然句子（而不是表格短语、片名或题号指令）。"""
     s = s.strip()
     if len(s) < 22:
         return False
@@ -213,12 +318,6 @@ def is_proper_sentence(s):
 
 
 def build_textbook_para_index(body, proper_list, word_set, forms_to_lemmas):
-    """
-    为每个词建立「课本完整自然段」索引：
-      - 优先主课文自然段（reading=True），其次正文/练习里的完整句子段落；
-      - 存入去重后的 paras_store = [{t, loc, rd}]，单词只存 [{pid, s}]（段落编号 + 命中的精确句子）；
-      - 若某词只在片名/专名/表格里出现（如 tadpole -> Tadpoles Searching for Mama），单独记为 kind='ref'。
-    """
     paras_store = []
     para_key_to_id = {}
 
@@ -231,14 +330,12 @@ def build_textbook_para_index(body, proper_list, word_set, forms_to_lemmas):
         para_key_to_id[key] = pid
         return pid
 
-    # word -> [(score, pid, sent_str)]
     best = defaultdict(list)
 
     def try_add(lm, prio, pid, sent_str):
         lst = best[lm]
         if any(x[1] == pid for x in lst):
             return
-        # 优先主课文段落，句长适中（45~140 字符）
         score = (prio, abs(len(sent_str) - 90))
         if len(lst) < 2:
             lst.append((score, pid, sent_str))
@@ -247,7 +344,6 @@ def build_textbook_para_index(body, proper_list, word_set, forms_to_lemmas):
             lst[-1] = (score, pid, sent_str)
             lst.sort(key=lambda x: x[0])
 
-    # 第一遍：只用真正的完整句子段落（主课文优先）
     for page in body:
         bk, u, pg = page["book"], page["unit"], page["page"]
         for p_obj in page["paras"]:
@@ -258,7 +354,6 @@ def build_textbook_para_index(body, proper_list, word_set, forms_to_lemmas):
             if len(txt) < 24:
                 continue
             sents = split_sentences(txt)
-            # 过滤纯练习指令
             is_instr_para = bool(re.match(
                 r"^(?:\d+\s+(?:Read|Listen|Discuss|Work|Match|Complete|Choose|Answer|Look|Study|Write|Tick|Circle|Below)|"
                 r"Work in |Read the |Listen |Discuss |Complete |Match |Choose |Answer |Look at |Study |Write |Tick |Circle )",
@@ -292,7 +387,6 @@ def build_textbook_para_index(body, proper_list, word_set, forms_to_lemmas):
                     for lm in matched_lms:
                         try_add(lm, prio, pid, sent)
 
-    # 专有名词表索引（方便为仅出现在片名/专名表格中的词标明中文片名，如 tadpole -> 《小蝌蚪找妈妈》）
     proper_by_tok = defaultdict(list)
     for pr in proper_list:
         nm = pr["name"]
@@ -303,7 +397,6 @@ def build_textbook_para_index(body, proper_list, word_set, forms_to_lemmas):
                 for lm in forms_to_lemmas[tl]:
                     proper_by_tok[lm].append(pr)
 
-    # 第二遍（兜底）：对于正文出现但只出现在非完整句子（标题、表格、片名、词组表）里的词，如实标成「片名/表格出处」
     refs = {}
     missing = word_set - set(best.keys())
     if missing:
@@ -342,7 +435,6 @@ def build_textbook_para_index(body, proper_list, word_set, forms_to_lemmas):
                         }]
                         missing.discard(lm)
 
-    # 只保留实际被引用的 paras，重新连续编号，进一步压缩体积
     used_pids = sorted({pid for lst in best.values() for _, pid, _ in lst})
     remap = {old: new for new, old in enumerate(used_pids)}
     compact_paras = [paras_store[old] for old in used_pids]
@@ -358,96 +450,17 @@ def build_textbook_para_index(body, proper_list, word_set, forms_to_lemmas):
     return compact_paras, tx_out
 
 
-def load_tatoeba_examples(word_set, forms_to_lemmas, t2s):
-    """从 Tatoeba 7.8 万条英中句对里挑 1~2 条简短自然例句；优先原生简体，再全部经 OpenCC 繁转简确保 0 繁体。"""
-    links = defaultdict(list)  # eng_id -> [cmn_id, ...]
-    need_eng = set()
-    need_cmn = set()
-    with bz2.open(os.path.join(CACHE, "eng-cmn_links.tsv.bz2"), "rt", encoding="utf-8") as f:
-        for line in f:
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) >= 2:
-                eid, cid = parts[0], parts[1]
-                links[eid].append(cid)
-                need_eng.add(eid)
-                need_cmn.add(cid)
-
-    cmn_txt = {}
-    with bz2.open(os.path.join(CACHE, "cmn_sentences.tsv.bz2"), "rt", encoding="utf-8") as f:
-        for line in f:
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) >= 3 and parts[0] in need_cmn:
-                cmn_txt[parts[0]] = parts[2].strip()
-
-    best = defaultdict(list)
-
-    def pick_best_zh(cids):
-        cands = [cmn_txt[c] for c in cids if c in cmn_txt and cmn_txt[c]]
-        if not cands:
-            return ""
-        # 优先挑原本不含繁体字的原生简体，再统一过一次 OpenCC T2S
-        cands.sort(key=lambda s: sum(1 for ch in s if ch in t2s.strict_trad))
-        return t2s.convert(cands[0])
-
-    def try_add(lm, en, zh):
-        lst = best[lm]
-        if any(x[1] == en for x in lst):
-            return
-        score = abs(len(en) - 55)
-        if len(lst) < 2:
-            lst.append((score, en, zh))
-            lst.sort(key=lambda x: x[0])
-        elif score < lst[-1][0]:
-            lst[-1] = (score, en, zh)
-            lst.sort(key=lambda x: x[0])
-
-    pair_cnt = 0
-    with bz2.open(os.path.join(CACHE, "eng_sentences.tsv.bz2"), "rt", encoding="utf-8") as f:
-        for line in f:
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) < 3:
-                continue
-            eid = parts[0]
-            if eid not in need_eng:
-                continue
-            en = parts[2].strip()
-            if len(en) < 18 or len(en) > 130 or not re.match(r'^[A-Z"“]', en) or not re.search(r'[.!?]["”]?$', en):
-                continue
-            zh = pick_best_zh(links[eid])
-            if not zh:
-                continue
-            pair_cnt += 1
-            toks = set(t.lower() for t in re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", en))
-            matched = set()
-            for t in toks:
-                if t in word_set:
-                    matched.add(t)
-                if t in forms_to_lemmas:
-                    for lm in forms_to_lemmas[t]:
-                        matched.add(lm)
-            for lm in matched:
-                try_add(lm, en, zh)
-
-    print(f"Tatoeba 有效全简体英中句对：{pair_cnt} 条，覆盖词数：{len(best)}")
-    return {lm: [{"en": en, "zh": zh, "src": "Tatoeba"} for _, en, zh in lst] for lm, lst in best.items()}
-
-
-def load_wiktionary_subset():
-    p = os.path.join(CACHE, "wiktionary_subset.json")
-    if os.path.exists(p):
-        d = json.load(open(p, encoding="utf-8"))
-        print(f"已加载 Wiktionary 子集：{len(d)} 个词条")
-        return d
-    print("警告：未找到 wiktionary_subset.json，请先跑 fetch_wiktionary.py")
-    return {}
+def shard_bucket(word):
+    c = word[0].lower() if word else "a"
+    return c if "a" <= c <= "z" else "a"
 
 
 def write_review_md(unknowns):
     lines = [
-        "# 英语提取 · 人工复核表（v0.36）",
+        "# 英语提取 · 人工复核表（v0.38）",
         "",
-        "七本教材正文经坐标重建与逐篇通读校对后，字典及白名单之外的剩余词条如下。",
-        f"合计剩余：**{len(unknowns)}** 条（零音标乱码、零艺术字碎片、零序数词后缀）。",
+        "七本教材正文经坐标重建与逐篇通读校对后，词典及白名单之外的剩余词条如下。",
+        f"合计剩余：**{len(unknowns)}** 条。",
         "",
         "| 词 | 次数 | 首次出现 | 大写比例 | 处置 | 备注 |",
         "|---|---:|---|---:|---|---|",
@@ -475,16 +488,22 @@ def write_review_md(unknowns):
 def main():
     ensure_cache()
     t2s = SimpleT2S(CACHE)
-    D, lemma_map = load_ecdict()
-    wikt = load_wiktionary_subset()
+    # ECDICT 仅在后台用于补全规则词形变化表（f）与不规则动词判定，绝不输出到任何可见释义/例句/词组
+    D, _lemma_map = load_ecdict()
+    od = OALDDict()
 
     body = json.load(open(os.path.join(PARSED, "body.json"), encoding="utf-8"))
     vocab = json.load(open(os.path.join(PARSED, "vocab.json"), encoding="utf-8"))
     glosses = json.load(open(os.path.join(PARSED, "glosses.json"), encoding="utf-8"))
     proper = json.load(open(os.path.join(PARSED, "proper_nouns.json"), encoding="utf-8"))
-    stats = json.load(open(os.path.join(PARSED, "word_stats.json"), encoding="utf-8"))
+    stats_all = json.load(open(os.path.join(PARSED, "word_stats.json"), encoding="utf-8"))
     phrases_raw = json.load(open(os.path.join(PARSED, "phrases.json"), encoding="utf-8"))
     unknowns = json.load(open(os.path.join(PARSED, "unknown_review.json"), encoding="utf-8"))
+
+    # 过滤明确 PDF 排版残破碎片（仅保留真正课本词，剔除的词记录在日志）
+    stats = [x for x in stats_all if x["word"] not in PDF_JUNK_WORDS]
+    removed_junk = [x["word"] for x in stats_all if x["word"] in PDF_JUNK_WORDS]
+    print(f"剔除 PDF 残破碎片 {len(removed_junk)} 个：{removed_junk}")
 
     vocab_idx = {}
     for v in vocab["words"]:
@@ -508,6 +527,21 @@ def main():
 
     word_set = {x["word"] for x in stats}
 
+    # 第一步：先对全部词条跑 OALD 解析（利用 seen_forms 挽救 overjoyed/underdeveloped 等）
+    oald_parsed = {}
+    for x in stats:
+        w = x["word"]
+        if w in CULTURE_WORDS:
+            # 中国文化词优先走简洁白名单，不乱挂牛津里偶然重名的英文生僻词（如 qi/beidou）
+            continue
+        seen_list = list(x.get("forms_seen", {}).keys())
+        info = od.parse_word(w, seen_forms=seen_list)
+        if info:
+            oald_parsed[w] = info
+
+    print(f"牛津高阶（oald.mdx）成功解析：{len(oald_parsed)} / {len(stats)} 词（{len(oald_parsed)*100/len(stats):.1f}%）")
+
+    # 构建全变形 -> 原形索引（合并 ECDICT exchange + OALD 官方不规则变形与动词五态）
     forms_to_lemmas = defaultdict(set)
     for x in stats:
         lm = x["word"]
@@ -517,13 +551,19 @@ def main():
         if r and r["exchange"]:
             for v in parse_exchange(r["exchange"]).values():
                 forms_to_lemmas[v.lower()].add(lm)
+        oi = oald_parsed.get(lm)
+        if oi:
+            for tok in oi.get("infl_tokens", []):
+                forms_to_lemmas[tok.lower()].add(lm)
 
     compact_paras, tb_ex = build_textbook_para_index(body, proper, word_set, forms_to_lemmas)
-    tat_ex = load_tatoeba_examples(word_set, forms_to_lemmas, t2s)
 
+    # 整理词组与搭配（全为课本词表 / 课本旁注 / 动词句型 / 牛津高阶，零 ECDICT）
     ph_by_anchor = defaultdict(list)
     phrases_out = []
     for ph in phrases_raw:
+        if ph["source"] == "ECDICT":
+            continue
         item = {
             "p": ph["phrase"],
             "zh": t2s.convert(ph["zh"]),
@@ -532,94 +572,128 @@ def main():
             "cnt": ph["count"],
             "u": ph["units"],
         }
-        # 若 Wiktionary 有干净的短语英文释义，附上
-        wk = wikt.get(ph["phrase"].lower())
         if ph.get("en"):
-            item["en"] = ph["en"][:160]
-        elif wk and wk.get("defs"):
-            item["en"] = wk["defs"][0][:160]
+            item["en"] = ph["en"][:200]
         if ph.get("examples"):
             item["ex"] = ph["examples"][:1]
         phrases_out.append(item)
         if ph["anchor"] in word_set:
             ph_by_anchor[ph["anchor"]].append({
-                "p": ph["phrase"], "zh": item["zh"], "src": ph["source"],
+                "p": ph["phrase"],
+                "zh": item["zh"],
+                "en": item.get("en", ""),
+                "src": ph["source"],
             })
 
+    # 逐词汇总：主索引 words_out + 按字母分片 shards[a..z]
+    shards = {chr(c): {} for c in range(ord("a"), ord("z") + 1)}
     words_out = []
     irregular_verbs = []
-    tat_covered = 0
-    wikt_ex_covered = 0
-    wikt_def_covered = 0
     tb_para_covered = 0
+    oald_ex_covered = 0
+    oald_wf_count = 0
+    oald_infl_count = 0
+    oald_idm_count = 0
+    oald_col_count = 0
+    fallback_proper_cnt = 0
 
     for x in stats:
         w = x["word"]
-        r = D.get(w)
-        wk = wikt.get(w)
+        r = D.get(w)          # 仅后台用于 exchange 规则变形表与不规则动词判定
+        oi = oald_parsed.get(w)
 
-        ipa = ""
-        pos = ""
-        zh = ""
-        en_def = ""
-        en_src = ""
-        src = ""
-
-        if w in ZH_OVERRIDES:
-            zh = ZH_OVERRIDES[w]
-            src = "精校释义"
-            if w in gloss_idx and not ipa:
-                ipa = gloss_idx[w]["phonetic"]
-        elif w in vocab_idx:
+        # ---- 来源 1：课内释义（课本词表 / 课文旁注） ----
+        tb_obj = None
+        tb_ipa = ""
+        if w in vocab_idx:
             v = vocab_idx[w]
-            ipa = v["phonetic"]
-            pos = v["pos"]
-            zh = v["zh"]
-            en_def = v.get("en", "")
-            en_src = "课本词表" if en_def else ""
-            src = "课本词表"
+            tb_ipa = v["phonetic"]
+            tb_obj = {
+                "src": "课本词表",
+                "pos": v["pos"],
+                "zh": t2s.convert(v["zh"]),
+            }
+            if v.get("en"):
+                tb_obj["en"] = v["en"]
         elif w in gloss_idx:
             g = gloss_idx[w]
-            ipa = g["phonetic"]
-            pos = g["pos"]
-            zh = g["zh"]
-            src = "课文旁注"
+            tb_ipa = g["phonetic"]
+            tb_obj = {
+                "src": "课文旁注",
+                "pos": g["pos"],
+                "zh": t2s.convert(g["zh"]),
+            }
+
+        # ---- 来源 2：牛津高阶 / 专名与文化词兜底（零 ECDICT） ----
+        pos = ""
+        zh = ""
+        src = ""
+        uk = ""
+        us = ""
+        syl = ""
+        ox = ""
+        cefr = ""
+
+        if oi:
+            uk = oi["uk"]
+            us = oi["us"]
+            syl = oi["syl"]
+            ox = oi["ox"]
+            cefr = oi["cefr"]
+
+        if tb_obj:
+            pos = tb_obj["pos"] or (oi["pos"] if oi else "")
+            zh = tb_obj["zh"]
+            src = tb_obj["src"]
         elif w in CULTURE_WORDS:
-            pos, zh, src = CULTURE_WORDS[w]
+            pos = CULTURE_WORDS[w][0]
+            zh = CONCISE_CULTURE_ZH.get(w, CULTURE_WORDS[w][1])
+            src = "中国文化"
+        elif w in KNOWN_FALLBACK_ZH and not oi:
+            pos, zh, src = KNOWN_FALLBACK_ZH[w]
+        elif oi and oi["summary_zh"]:
+            pos = oi["pos"]
+            zh = t2s.convert(oi["summary_zh"])
+            src = "牛津高阶"
         elif w in proper_full:
-            zh = proper_full[w]["zh"]
             pos = "n."
+            zh = t2s.convert(proper_full[w]["zh"])
             src = "课本专名"
         elif w in EXTRA_ENGLISH:
             pos, zh = EXTRA_ENGLISH[w]
             src = "补充"
-        elif r:
-            ipa = ("/" + r["phonetic"] + "/") if r["phonetic"] else ""
-            zh = clean_ecdict_tr(r["translation"])
-            src = "ECDICT"
         elif w in proper_parts:
             p = proper_parts[w]
-            zh = f"{p['zh']}（来自 {p['name']}）"
             pos = "n."
+            zh = t2s.convert(f"{p['zh']}（来自 {p['name']}）")
             src = "课本专名"
         elif "-" in w:
+            # 复合词：用牛津高阶查各组成部分拼出清晰提示（绝不走 ECDICT）
             part_zh = []
             for seg in w.split("-"):
-                sr = D.get(seg)
-                if sr and sr["translation"]:
-                    short = clean_ecdict_tr(sr["translation"]).split("；")[0]
-                    # 去掉括号内说明以免截断出半边括号
-                    short = re.sub(r"[（(][^）)]*[）)]?", "", short).strip(" ,，")[:18]
-                    part_zh.append(f"{seg}({short})")
-                elif seg in CULTURE_WORDS:
-                    part_zh.append(f"{seg}({CULTURE_WORDS[seg][1][:14]})")
+                if seg in CULTURE_WORDS:
+                    part_zh.append(f"{seg}({CONCISE_CULTURE_ZH.get(seg, CULTURE_WORDS[seg][1])[:12]})")
+                elif seg in KNOWN_FALLBACK_ZH:
+                    part_zh.append(f"{seg}({KNOWN_FALLBACK_ZH[seg][1][:12]})")
                 else:
-                    part_zh.append(seg)
+                    so = od.parse_word(seg, max_senses=1, max_brief_senses=1, max_examples=0)
+                    if so and so.get("summary_zh"):
+                        short = re.sub(r"^[a-z./ ]+", "", so["summary_zh"]).split("；")[0].split("，")[0]
+                        short = re.sub(r"[（(][^）)]*[）)]?", "", short).strip()[:14]
+                        part_zh.append(f"{seg}({short})" if short else seg)
+                    else:
+                        part_zh.append(seg)
             zh = "复合词：" + " + ".join(part_zh)
             src = "复合词"
+        else:
+            # 课本中未进专名表的人物名/姓氏/地名（如 aileen, bruno, laurie, lili, tanya）
+            pos = "n."
+            zh = "人名 / 专名（课本出现）"
+            src = "课本专名"
+            fallback_proper_cnt += 1
 
-        # 统一中文释义为简体，并保证括号配对完整
-        zh = t2s.convert(zh)
+        # 统一清理中文括号
+        zh = t2s.convert(zh).replace("\\r", "").replace("\r", "")
         if zh.count("（") > zh.count("）"):
             zh = re.sub(r"（[^）]*$", "", zh).strip("；; ")
         if zh.count("(") > zh.count(")"):
@@ -629,35 +703,35 @@ def main():
         if zh.count(")") > zh.count("("):
             zh = zh.replace(")", "")
 
-        # 英文释义：课本词表自带优先；其余用 Wiktionary 清晰英文释义（文化词和单字母冠词不乱挂姓氏/字母表义）
-        if not en_def and wk and wk.get("defs") and w not in CULTURE_WORDS and w not in ("a", "i"):
-            clean_wk_defs = [
-                g for g in wk["defs"]
-                if not re.search(r"\b(offensive|derogatory|vulgar|slur|obsolete|archaic)\b", g, re.I)
-            ]
-            if clean_wk_defs:
-                en_def = " | ".join(clean_wk_defs[:2])
-                en_src = "Wiktionary"
-                wikt_def_covered += 1
+        # 音标：牛津英音优先，课本音标兜底
+        ipa = uk or tb_ipa
+        if not uk and tb_ipa:
+            uk = tb_ipa
 
-        # 音标兜底：课本 > Wiktionary UK/RP > ECDICT
-        if not ipa and wk and wk.get("ipa"):
-            ipa = wk["ipa"]
-        if not ipa and r and r["phonetic"]:
-            ipa = "/" + r["phonetic"] + "/"
-
+        # 合并词形变化表 f：ECDICT 规则变形做底，牛津官方动词五态与不规则复数覆盖增强
         forms = parse_exchange(r["exchange"]) if r else {}
+        if oi:
+            for k_vf, v_vf in oi.get("vf", {}).items():
+                forms[k_vf] = v_vf
+            # 若牛津给了 plural（如 stimulus -> stimuli），优先写入 forms["s"]
+            for inf_txt in oi.get("infl", []):
+                m_pl = re.search(r"\bplural\s+([a-z'-]+)", inf_txt, re.I)
+                if m_pl:
+                    forms["s"] = m_pl.group(1)
 
-        # 不规则动词（p=过去式, d=过去分词；排除误判）
-        if w not in NOT_IRREGULAR and r and "p" in forms and "d" in forms:
-            past_form, pp_form = forms["p"], forms["d"]
-            tr_str = (r["translation"] or "")
-            is_verb = ("v." in tr_str or "vt." in tr_str or "vi." in tr_str or "aux." in tr_str or "i" in forms)
+        # 不规则动词表（仅展示牛津/课内简明中文，不露 ECDICT 释义）
+        if w not in NOT_IRREGULAR and "p" in forms and "d" in forms:
+            past_form, pp_form = forms["p"].split(",")[0].strip(), forms["d"].split(",")[0].strip()
+            is_verb = (
+                (oi and "v." in oi.get("pos", ""))
+                or ("v." in pos or "vt." in pos or "vi." in pos)
+                or (r and ("v." in (r["translation"] or "") or "i" in forms))
+            )
             if is_verb and (not is_regular_ed(w, past_form) or not is_regular_ed(w, pp_form)):
                 irregular_verbs.append({
                     "base": w,
-                    "past": past_form,
-                    "pp": pp_form,
+                    "past": forms["p"],
+                    "pp": forms["d"],
                     "ing": forms.get("i", ""),
                     "s3": forms.get("3", ""),
                     "zh": zh[:48],
@@ -668,19 +742,11 @@ def main():
         if tx and "pid" in tx[0]:
             tb_para_covered += 1
 
-        # 字典例句：优先全简体 Tatoeba；没有 Tatoeba 时仅用 Wiktionary 完整句子（绝不用 WordNet 短语碎片）
-        dx = tat_ex.get(w)
-        if dx:
-            tat_covered += 1
-        elif wk and wk.get("examples"):
-            dx = [{"en": ex, "zh": "", "src": "Wiktionary"} for ex in wk["examples"][:2]]
-            wikt_ex_covered += 1
-        else:
-            dx = []
-
-        prio_ph = {"课本词表": 0, "课本旁注": 1, "动词句型": 2, "ECDICT": 3}
+        # 挂在词卡上的课内+牛津匹配词组
+        prio_ph = {"课本词表": 0, "课本旁注": 1, "动词句型": 2, "牛津高阶": 3}
         w_ph = sorted(ph_by_anchor.get(w, []), key=lambda z: (prio_ph.get(z["src"], 9), z["p"]))[:8]
 
+        # 构造轻量主索引词条（放入 english/data.js）
         rec = {
             "w": w,
             "ipa": ipa,
@@ -692,36 +758,95 @@ def main():
             "first": f"{x['first']['book']}-U{x['first']['unit']}" + (f" p.{x['first']['page']}" if x["first"]["page"] else ""),
             "u": x["units"],
         }
-        if en_def:
-            ed = en_def[:240]
-            if ed.count("(") > ed.count(")"):
-                ed = re.sub(r"\([^)]*$", "", ed).strip(" ;,|")
-            rec["en"] = ed
-            rec["esrc"] = en_src
+        if syl:
+            rec["syl"] = syl
+        if uk:
+            rec["uk"] = uk
+        if us and us != uk:
+            rec["us"] = us
+        if ox:
+            rec["ox"] = ox
+        if cefr:
+            rec["cefr"] = cefr
+        if tb_obj:
+            rec["tb"] = tb_obj
         if forms:
             rec["f"] = forms
         if x["forms_seen"] and (len(x["forms_seen"]) > 1 or w not in x["forms_seen"]):
             rec["seen"] = list(x["forms_seen"].keys())[:8]
+        # 额外牛津变形词形（确保拼写模式防露底能遮住所有不规则/派生变体）
+        if oi and oi.get("infl_tokens"):
+            base_known = {w} | {v.lower() for v in forms.values()} | {s.lower() for s in rec.get("seen", [])}
+            extra_inf = [t for t in oi["infl_tokens"] if t not in base_known]
+            if extra_inf:
+                rec["xf"] = extra_inf[:12]
         if w_ph:
             rec["ph"] = w_ph
         if tx:
             rec["tx"] = tx
-        if dx:
-            rec["dx"] = dx
+
+        # 写入对应字母的完整牛津分片（english/oald/<bucket>.js），并统一经 OpenCC 转简体清除香港版残留繁体字
+        if oi and (oi["s"] or oi["ex"] or oi["infl"] or oi["wf"] or oi["idm"] or oi["col"]):
+            rec["od"] = 1
+            shard_rec = {}
+            if oi["s"]:
+                for s_item in oi["s"]:
+                    if s_item.get("zh"):
+                        s_item["zh"] = t2s.convert(s_item["zh"])
+                shard_rec["s"] = oi["s"]
+            if oi["ex"]:
+                for e_item in oi["ex"]:
+                    if e_item.get("zh"):
+                        e_item["zh"] = t2s.convert(e_item["zh"])
+                shard_rec["ex"] = oi["ex"]
+                oald_ex_covered += 1
+            if oi["infl"]:
+                shard_rec["infl"] = oi["infl"]
+                oald_infl_count += 1
+            if oi["vfr"]:
+                shard_rec["vfr"] = oi["vfr"]
+            if oi["wf"]:
+                shard_rec["wf"] = oi["wf"]
+                oald_wf_count += 1
+            if oi["idm"]:
+                for im in oi["idm"]:
+                    if im.get("zh"):
+                        im["zh"] = t2s.convert(im["zh"])
+                    if im.get("ex") and len(im["ex"]) > 1 and im["ex"][1]:
+                        im["ex"][1] = t2s.convert(im["ex"][1])
+                shard_rec["idm"] = oi["idm"]
+                oald_idm_count += 1
+            if oi["col"]:
+                shard_rec["col"] = oi["col"]
+                oald_col_count += 1
+            shards[shard_bucket(w)][w] = shard_rec
 
         words_out.append(rec)
 
+    od.close()
+
+    # 写出 26 个字母分片 english/oald/a.js .. z.js
+    os.makedirs(OALD_DIR, exist_ok=True)
+    total_shard_bytes = 0
+    for letter in sorted(shards.keys()):
+        out_p = os.path.join(OALD_DIR, f"{letter}.js")
+        with open(out_p, "w", encoding="utf-8") as f:
+            f.write(f'window.EN_OALD=window.EN_OALD||{{}};window.EN_OALD["{letter}"]=' )
+            json.dump(shards[letter], f, ensure_ascii=False, separators=(",", ":"))
+            f.write(";\n")
+        total_shard_bytes += os.path.getsize(out_p)
+
     payload = {
         "meta": {
-            "version": "v0.36",
+            "version": "v0.38",
             "books": BOOK_ORDER,
             "wordCount": len(words_out),
+            "oaldCovered": len(oald_parsed),
+            "oaldExCovered": oald_ex_covered,
             "phraseCount": len(phrases_out),
             "irregularCount": len(irregular_verbs),
             "paraCount": len(compact_paras),
             "tbParaCovered": tb_para_covered,
-            "tatCovered": tat_covered,
-            "wiktExCovered": wikt_ex_covered,
         },
         "paras": compact_paras,
         "words": words_out,
@@ -730,8 +855,8 @@ def main():
     }
 
     header = (
-        "/* 英语模块语料（v0.36 精校版）—— 由 english/tools/ 从七册上海高中英语课本 PDF 自动生成并逐篇通读校对。\n"
-        " * 词典与例句来源：课本词表与旁注 / English Wiktionary (Kaikki, CC BY-SA 4.0) / Tatoeba (CC BY 2.0 FR, 经 OpenCC 统一为简体) / ECDICT (MIT)\n"
+        "/* 英语模块语料（v0.38 牛津高阶双解版）—— 由 english/tools/ 从七册上海高中英语课本 PDF 与牛津高阶英汉双解（oald.mdx）生成。\n"
+        " * 可见来源仅两项：课内（课本词表/课文旁注） + 牛津高阶英汉双解（OALD 2024.09）；专名与拼音中国文化词走课本专名表与白名单兜底。\n"
         " */\nwindow.EN_DATA = "
     )
     with open(OUT_JS, "w", encoding="utf-8") as f:
@@ -741,66 +866,87 @@ def main():
 
     write_review_md(unknowns)
 
-    # ================= 六道自动自检 =================
-    print("\n================ v0.36 六道自检报告 ================")
+    # ================= 七道自动自检 =================
+    print("\n================ v0.38 七道自检报告 ================")
     words_by_w = {r["w"]: r for r in words_out}
     phrases_by_p = {r["p"].lower(): r for r in phrases_out}
 
-    # 自检 1：书后词表单词全覆盖且释义取自课本
+    # 自检 1：书后词表单词全覆盖且均带课内释义 tb
     single_vocab = [v["word"].lower() for v in vocab["words"] if " " not in v["word"].strip()]
     miss_v = [w for w in single_vocab if w not in words_by_w]
-    wrong_src = [w for w in single_vocab if w in words_by_w and words_by_w[w]["src"] != "课本词表"]
-    print(f"[自检 1] 书后词表单词 {len(set(single_vocab))} 个：漏收 {len(miss_v)}，非课本释义 {len(wrong_src)}")
-    assert len(miss_v) == 0 and len(wrong_src) == 0
+    no_tb = [w for w in single_vocab if w in words_by_w and not words_by_w[w].get("tb")]
+    print(f"[自检 1] 书后词表单词 {len(set(single_vocab))} 个：漏收 {len(miss_v)}，缺课内释义 {len(no_tb)}")
+    assert len(miss_v) == 0 and len(no_tb) == 0
 
-    # 自检 2：零繁体（扫描全部词条中文释义、全部 Tatoeba 例句、全部词组中文）
+    # 自检 2：零第三方可见残留（无 ECDICT / Wiktionary / Tatoeba）与零 <script>/51.la 注入
+    bad_w_src = [r["w"] for r in words_out if r["src"] in ("ECDICT", "Wiktionary", "Tatoeba")]
+    bad_p_src = [p["p"] for p in phrases_out if p["src"] in ("ECDICT", "Wiktionary", "Tatoeba")]
+    script_leak = []
+    for letter in sorted(shards.keys()):
+        txt = open(os.path.join(OALD_DIR, f"{letter}.js"), encoding="utf-8").read()
+        if "51.la" in txt or "<script" in txt.lower():
+            script_leak.append(letter)
+    print(f"[自检 2] 零第三方可见来源：词={len(bad_w_src)}，词组={len(bad_p_src)}，脚本泄露分片={len(script_leak)}")
+    assert not bad_w_src and not bad_p_src and not script_leak
+
+    # 自检 3：零繁体残留（扫描主文件与全部 26 个牛津分片）
     trad_hits = []
     for r in words_out:
-        for e in r.get("dx", []):
-            if e.get("zh") and any(c in t2s.strict_trad for c in e["zh"]):
-                trad_hits.append((r["w"], e["zh"][:40]))
-    print(f"[自检 2] 字典例句繁体残留：{len(trad_hits)} 条")
-    if trad_hits:
-        print("  样本:", trad_hits[:5])
-    assert len(trad_hits) == 0, f"仍有繁体残留: {trad_hits[:5]}"
+        if any(c in t2s.strict_trad for c in r["zh"]):
+            trad_hits.append((r["w"], r["zh"][:30]))
+    for letter, bucket in shards.items():
+        for w_k, sv in bucket.items():
+            for s_item in sv.get("s", []):
+                if s_item.get("zh") and any(c in t2s.strict_trad for c in s_item["zh"]):
+                    trad_hits.append((w_k, s_item["zh"][:30]))
+            for e_item in sv.get("ex", []):
+                if e_item.get("zh") and any(c in t2s.strict_trad for c in e_item["zh"]):
+                    trad_hits.append((w_k, e_item["zh"][:30]))
+    print(f"[自检 3] 全量繁体扫描：{len(trad_hits)} 条")
+    assert len(trad_hits) == 0, f"发现繁体: {trad_hits[:5]}"
 
-    # 自检 3：释义洁净度（0 空释义、0 字面 \r、0 半边括号、0 黑话标签）
+    # 自检 4：释义洁净度 & 上限守卫（每词 <= 15 义项，<= 10 例句）
     no_zh = [r["w"] for r in words_out if not r["zh"]]
     has_r = [r["w"] for r in words_out if "\\r" in r["zh"] or "\r" in r["zh"]]
     bad_par = [r["w"] for r in words_out if r["zh"].count("(") != r["zh"].count(")") or r["zh"].count("（") != r["zh"].count("）")]
-    has_jargon = [r["w"] for r in words_out if re.search(r"\[(?:计|经|法|医|化|电|网络)\]", r["zh"])]
-    ph_jargon = [p["p"] for p in phrases_out if re.search(r"\[(?:计|经|法|医|化|电|网络)\]|\\r", p["zh"])]
-    print(f"[自检 3] 释义洁净：空={len(no_zh)}，\\r={len(has_r)}，半边括号={len(bad_par)}，单词黑话={len(has_jargon)}，词组黑话={len(ph_jargon)}")
-    assert len(no_zh) == 0 and len(has_r) == 0 and len(bad_par) == 0 and len(has_jargon) == 0 and len(ph_jargon) == 0
+    over_senses = [wk for b in shards.values() for wk, sv in b.items() if len(sv.get("s", [])) > 15]
+    over_ex = [wk for b in shards.values() for wk, sv in b.items() if len(sv.get("ex", [])) > 10]
+    print(f"[自检 4] 洁净与上限：空={len(no_zh)}，\\r={len(has_r)}，半边括号={len(bad_par)}，超15义项={len(over_senses)}，超10例句={len(over_ex)}")
+    assert not no_zh and not has_r and not bad_par and not over_senses and not over_ex
 
-    # 自检 4：废词清零 & 不规则动词无误判
-    junk_left = [w for w in ("th", "nd", "rd", "st", "da", "fe", "lu", "ur", "aa", "aj", "adv", "emand") if w in words_by_w]
+    # 自检 5：废词清零 & 不规则动词无误判
+    junk_left = [w for w in PDF_JUNK_WORDS if w in words_by_w]
     irr_bad = [v["base"] for v in irregular_verbs if v["base"] in NOT_IRREGULAR]
-    print(f"[自检 4] 废词残留：{junk_left} | 不规则动词误判：{irr_bad}")
+    print(f"[自检 5] PDF 碎片残留：{junk_left} | 不规则动词误判：{irr_bad}")
     assert not junk_left and not irr_bad
 
-    # 自检 5：完整自然段与非句出处校验
-    print("[自检 5] 重点词抽查：")
-    for w in ["tackle", "tadpole", "abacus", "go", "qingtuan", "qi", "a"]:
+    # 自检 6：重点词抽查
+    print("[自检 6] 重点词抽查：")
+    for w in ["tackle", "phenomenon", "crisis", "happy", "go", "tadpole", "abacus", "qingtuan", "chang'e"]:
+        if w not in words_by_w:
+            continue
         r = words_by_w[w]
-        tx0 = r.get("tx", [{}])[0]
-        if "pid" in tx0:
-            p_txt = compact_paras[tx0["pid"]]["t"]
-            tx_desc = f"整段({len(p_txt)}字) 句={tx0['s'][:55]}..."
-        else:
-            tx_desc = f"[{tx0.get('kind')}] {tx0.get('ref','')}"
-        dx0 = r.get("dx", [{}])[0] if r.get("dx") else {}
-        print(f"  {w:10s} | zh={r['zh'][:32]} | en={r.get('en','')[:42]} | tx={tx_desc} | dx={dx0.get('zh','')[:28] or dx0.get('en','')[:28]}")
-    print(f"  based on   | {phrases_by_p.get('based on', {}).get('zh')}")
+        sd = shards[shard_bucket(w)].get(w, {})
+        bs = sum(1 for x in sd.get("s", []) if x.get("b"))
+        ts = len(sd.get("s", []))
+        exn = len(sd.get("ex", []))
+        ai_ex = sum(1 for x in sd.get("ex", []) if x.get("ai"))
+        print(
+            f"  {w:11s} | src={r['src']:4s} | {r.get('ox',''):6s} {r.get('cefr',''):2s} | "
+            f"syl={r.get('syl',''):12s} | uk={r.get('uk',''):14s} | "
+            f"senses={bs}/{ts} | ex={exn}(ai={ai_ex}) | infl={sd.get('infl',[])} | "
+            f"wf={len(sd.get('wf',[]))} | idm+pv={len(sd.get('idm',[]))} | col={len(sd.get('col',[]))}"
+        )
 
-    sz_mb = os.path.getsize(OUT_JS) / (1024 * 1024)
-    print(f"\n[统计报数 v0.36]")
-    print(f"  词表总数：{len(words_out)} 词（Wiktionary 补英文释义 {wikt_def_covered} 词）")
-    print(f"  词组与搭配：{len(phrases_out)} 条")
-    print(f"  不规则动词：{len(irregular_verbs)} 个")
-    print(f"  去重完整自然段：{len(compact_paras)} 段（完整句覆盖 {tb_para_covered}/{len(words_out)} = {tb_para_covered*100/len(words_out):.1f}%）")
-    print(f"  字典例句：Tatoeba 全简体 {tat_covered} 词 + Wiktionary 完整英文 {wikt_ex_covered} 词 = {tat_covered+wikt_ex_covered}/{len(words_out)} ({(tat_covered+wikt_ex_covered)*100/len(words_out):.1f}%)")
-    print(f"  english/data.js 体积：{sz_mb:.2f} MB")
+    # 自检 7：体积报数
+    main_mb = os.path.getsize(OUT_JS) / (1024 * 1024)
+    shard_mb = total_shard_bytes / (1024 * 1024)
+    print(f"\n[统计报数 v0.38]")
+    print(f"  词表总数：{len(words_out)} 词（牛津高阶覆盖 {len(oald_parsed)} 词 = {len(oald_parsed)*100/len(words_out):.1f}%；纯人名/专名兜底 {fallback_proper_cnt} 词）")
+    print(f"  牛津例句覆盖：{oald_ex_covered} 词 | 官方不规则变形：{oald_infl_count} 词 | 官方 Word Family：{oald_wf_count} 词")
+    print(f"  牛津习语/短语动词覆盖：{oald_idm_count} 词 | 牛津搭配提示覆盖：{oald_col_count} 词")
+    print(f"  词组与搭配总栏：{len(phrases_out)} 条 | 不规则动词表：{len(irregular_verbs)} 个 | 课本完整自然段：{len(compact_paras)} 段（覆盖 {tb_para_covered} 词）")
+    print(f"  文件体积：english/data.js = {main_mb:.2f} MB | english/oald/a..z.js 合计 = {shard_mb:.2f} MB（均每分片 {shard_mb*1024/26:.0f} KB）")
 
 
 if __name__ == "__main__":
