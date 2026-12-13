@@ -157,14 +157,18 @@ def _parse_dom(html):
 
 
 def _clean_zh(s):
-    s = re.sub(r"\s+", " ", s or "").strip()
+    s = re.sub(r"[\u200b-\u200f\ufeff]", "", s or "")
+    s = re.sub(r"[\u00a0\u2000-\u200a\u202f\u3000]", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
     return s
 
 
 def _norm_en_quotes(s):
-    """把英文文本中的弯撇号/弯引号统一为标准英文半角 ' 与 \"，避免中文字体渲染成全角宽引号（如 snail’  s）。"""
+    """把英文文本中的弯撇号/弯引号统一为标准英文半角 ' 与 \"，并清除零宽字符与异常空白。"""
     if not s:
         return s
+    s = re.sub(r"[\u200b-\u200f\ufeff]", "", s)
+    s = re.sub(r"[\u00a0\u2000-\u200a\u202f\u3000]", " ", s)
     return s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
 
 
@@ -333,15 +337,76 @@ class OALDDict:
         return out
 
     def lookup_phrase(self, phrase):
-        """查询词组/习语/短语动词，返回精简的 {en, zh, ex} 或 None。"""
-        # 同时尝试空格版和连字符版（如 look forward to -> look-forward-to）
-        res = self.lookup_raw(phrase) or self.lookup_raw(phrase.replace(" ", "-"))
+        """查询词组/习语/短语动词，返回精简的 {en, zh, ex} 或 None。
+        优先命中连字符独立多词条（如 mobile-phone/summer-camp/close-down），避免被单字重定向误抓基词第一义
+        （如 mobile phone -> cell 细胞、in case of emergency -> ice 冰、giving up -> give 给）。
+        """
+        pl = phrase.strip().lower()
+        pl_words = [w for w in re.split(r"[^a-z]+", pl) if w]
+
+        # 优先查连字符多词条，再查原短语（防止 mobile phone 先命 plain -> @@@LINK=cell）
+        res = self.lookup_raw(phrase.replace(" ", "-"))
+        if res and " " not in res[0] and "-" not in res[0]:
+            res_plain = self.lookup_raw(phrase)
+            if res_plain and (" " in res_plain[0] or "-" in res_plain[0]):
+                res = res_plain
+        if not res:
+            res = self.lookup_raw(phrase)
         if not res:
             return None
-        _k, html = res
+
+        k, html = res
         dom = _parse_dom(html)
-        # 优先拿第一条义项
-        sense = dom.find("li", "sense")
+        kl = k.lower()
+        is_single_word_target = (" " not in kl and "-" not in kl and kl != pl.replace(" ", ""))
+
+        sense = None
+        if is_single_word_target:
+            # 1) 在目标页的习语/短语动词块里精确查找该词组（如 by chance、now that）
+            def _norm_p(txt):
+                t = re.sub(r"\([^)]*\)", " ", txt.lower())
+                t = re.sub(r"[^a-z]+", " ", t)
+                return re.sub(r"\s+", " ", t).strip()
+
+            for blk in dom.find_all("span", "idm-g") + dom.find_all("span", "pv-g"):
+                hd = blk.find("span", "idm") or blk.find("span", "pv")
+                if not hd:
+                    continue
+                ht_raw = hd.get_text(exclude_tags=("labelx",))
+                # 支持用 | 分隔的多种写法（如 "by chance | by any chance"）
+                variants = [_norm_p(v) for v in ht_raw.split("|")]
+                if any(v == pl or pl in v.split() and len(pl_words) == 1 or (v and (v == pl or v.startswith(pl + " ") or v.endswith(" " + pl))) for v in variants):
+                    s_hit = blk.find("li", "sense")
+                    if s_hit:
+                        sense = s_hit
+                        break
+
+            # 2) 若是全大写缩写条目（如 ICE = in case of emergency），找定义/词头明确对应的 div.entry
+            if not sense:
+                for ent in dom.find_all("div", "entry"):
+                    hw_t, pos_t = self._entry_hw_pos(ent)
+                    s_cand = ent.find("li", "sense")
+                    if not s_cand:
+                        continue
+                    d_cand = s_cand.find("span", "def")
+                    en_cand = d_cand.get_text(exclude_cls=("collapse",), exclude_tags=("labelx", "unboxx", "chn")).lower() if d_cand else ""
+                    if (hw_t.isupper() or pos_t == "abbr.") and (pl in en_cand or pl in s_cand.get_text().lower()):
+                        sense = s_cand
+                        break
+
+            # 3) 若仍未命中子条目：若重定向目标键就是短语中的某个组成词或其词根，或为已知无关基词，直接放弃，绝不拿基词第一义冒充
+            if not sense:
+                # 判定目标单词是否为短语成分或其词根（如 broke->break, giving->give, grew->grow, held->hold, left->leave）
+                is_component = any(
+                    kl == w or (len(kl) >= 3 and (w.startswith(kl[:3]) or kl.startswith(w[:3])))
+                    for w in pl_words
+                )
+                if is_component or kl in ("ice", "cell", "allowance", "go", "get", "be", "have", "make", "do", "take", "give", "come", "put", "set", "run", "hold", "leave", "carry", "grow", "break"):
+                    return None
+                sense = dom.find("li", "sense")
+        else:
+            sense = dom.find("li", "sense")
+
         if not sense:
             return None
         d_el = sense.find("span", "def")
@@ -770,11 +835,18 @@ class OALDDict:
         # 自动把它的短语动词与习语提炼成主义项，绝不让它们变成空释义！
         if not entries_senses and idioms:
             synth = []
+            synth_by_en = {}
             for im in idioms[:4]:
                 ex_list = []
                 if im.get("ex") and im["ex"][0]:
                     ex_list.append({"en": im["ex"][0], "zh": im["ex"][1], "ai": 0, "extra": 0})
-                synth.append({
+                en_k = (im.get("en") or "").strip().lower()
+                if en_k and en_k in synth_by_en:
+                    prev = synth_by_en[en_k]
+                    if im["p"] not in prev["cf"]:
+                        prev["cf"] = prev["cf"] + " / " + im["p"]
+                    continue
+                sd_s = {
                     "pos": pos_list[0] if pos_list else ("phr. v." if im.get("k") == "pv" else "idiom"),
                     "g": "",
                     "cf": im["p"],
@@ -784,7 +856,10 @@ class OALDDict:
                     "zh": im["zh"],
                     "ai": 0,
                     "_exs": ex_list,
-                })
+                }
+                if en_k:
+                    synth_by_en[en_k] = sd_s
+                synth.append(sd_s)
             if synth:
                 entries_senses.append((synth[0]["pos"], synth))
 

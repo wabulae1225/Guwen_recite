@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#9E2B25">
 <link rel="icon" href="../icons/icon-192.png">
 <script src="../pwa.js" defer></script>
-<script src="data.js?v=0.41"></script>
+<script src="data.js?v=0.42"></script>
 
 <style>
 :root{
@@ -489,11 +489,15 @@ table.irr td.v.hl{color:var(--cinnabar)}
     return;
   }
 
-  const ASSET_VER = "0.41";
-  const EXPECT_DATA_VER = "v0.41";
+  const ASSET_VER = "0.42";
+  const EXPECT_DATA_VER = "v0.42";
   window.EN_OALD = window.EN_OALD || {};
   const shardWaiters = {};
   const shardFailed = {};
+
+  function foldAccent(s){
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
 
   // 若旧版 Service Worker 缓存了旧版 data.js，给醒目提示并允许一键刷新
   if(!DATA.meta || DATA.meta.version !== EXPECT_DATA_VER){
@@ -575,6 +579,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
   const wordIndex = new Map();
   WORDS.forEach((w, idx) => {
     w._k = w.w.toLowerCase();
+    w._kFold = foldAccent(w._k);
     wordIndex.set(w._k, idx);
     const formVals = w.f ? Object.values(w.f).flatMap(v => String(v).split(/[/,;]+/).map(s => s.trim()).filter(Boolean)) : [];
     const seenVals = w.seen || [];
@@ -586,10 +591,12 @@ table.irr td.v.hl{color:var(--cinnabar)}
       ...seenVals.map(s=>s.toLowerCase()),
       ...extraVals.map(s=>s.toLowerCase())
     ]);
-    w._search = (
+    w._formsFold = new Set([...w._forms].map(foldAccent));
+    const rawSearch = (
       w._k + " " + [...w._forms].join(" ") + " " + (w.zh||"") + " " +
       (w.tb ? ((w.tb.zh||"") + " " + (w.tb.en||"")) : "") + " " + phVals.join(" ")
     ).toLowerCase();
+    w._search = rawSearch + " " + foldAccent(rawSearch);
     const m = (w.first||"").match(/^([A-Z]+\d)-U(\d)(?:\s+p\.(\d+))?/);
     w._firstKey = m ? (BOOK_RANK[m[1]]*10000 + (+m[2])*1000 + (+(m[3]||999))) : 999999;
   });
@@ -995,13 +1002,14 @@ table.irr td.v.hl{color:var(--cinnabar)}
   /* ================= 词汇手册 ================= */
 
   function applyWordFilter(){
-    const q = document.getElementById("q-word").value.trim().toLowerCase();
+    const qRaw = document.getElementById("q-word").value.trim().toLowerCase();
+    const q = foldAccent(qRaw);
     const bk = document.getElementById("f-book").value;
     const tag = document.getElementById("f-tag").value;
     const sort = document.getElementById("f-sort").value;
 
     let res = WORDS.filter(w => {
-      if(curLetter && !w._k.startsWith(curLetter)) return false;
+      if(curLetter && !w._kFold.startsWith(curLetter)) return false;
       if(bk){
         if(bk.includes("-U")){
           if(!w.u || !w.u.includes(bk)) return false;
@@ -1010,14 +1018,14 @@ table.irr td.v.hl{color:var(--cinnabar)}
         }
       }
       if(!matchTagFilter(w, tag)) return false;
-      if(q && !w._search.includes(q)) return false;
+      if(q && !w._search.includes(qRaw) && !w._search.includes(q)) return false;
       return true;
     });
 
     if(q){
       res = res.slice().sort((a,b) => {
-        const ae = (a._k === q) ? 0 : (a._forms.has(q) ? 1 : (a._k.startsWith(q) ? 2 : 3));
-        const be = (b._k === q) ? 0 : (b._forms.has(q) ? 1 : (b._k.startsWith(q) ? 2 : 3));
+        const ae = (a._k === qRaw || a._kFold === q) ? 0 : ((a._forms.has(qRaw) || a._formsFold.has(q)) ? 1 : ((a._k.startsWith(qRaw) || a._kFold.startsWith(q)) ? 2 : 3));
+        const be = (b._k === qRaw || b._kFold === q) ? 0 : ((b._forms.has(qRaw) || b._formsFold.has(q)) ? 1 : ((b._k.startsWith(qRaw) || b._kFold.startsWith(q)) ? 2 : 3));
         if(ae !== be) return ae - be;
         return a._k.localeCompare(b._k);
       });
@@ -1267,7 +1275,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
   }
 
   function normSpell(s){
-    return String(s || "").trim().toLowerCase().replace(/[‘’]/g, "'").replace(/[–—]/g, "-");
+    return foldAccent(String(s || "").trim().toLowerCase().replace(/[‘’]/g, "'").replace(/[–—]/g, "-"));
   }
 
   function renderSpellDiff(typed, target){

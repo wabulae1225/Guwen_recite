@@ -70,7 +70,8 @@ commit message 从 v0.2 起带版本号，代码改动和日志条目对得上�
 | v0.38.2 | 12-13 | 使用者反馈 + AI 立即改版 | **牛津例句改为内嵌在每条对应释义正下方**：按例句已有 `si` 索引精确挂回对应义项下（默认每义 1 句精简、点暖黄条「例句完整」在各义项内原地展开该义全部例句），移除底部例句堆积区；`sw.js` 升 `v10` | 见该节 |
 | v0.39 | 12-13 | 使用者要求全面自查 + AI 深度排雷精修 | **英语全栈自查与 9 处真 bug 修复**：救回 `depend`/`deprive`/`rid`/`behalf` 等 12 个短语动词/习语型真英语词、清零 39 处 `vfr`/`infl` 中英粘连、词组死锚点由 125 降至 6（99.5% 可跳词卡）、剔除 4 个不规则动词误判并校准 `tear`/`slide` 等动词义、修 131 条课本英释连句、清 `a→As`/`i→Is` 与 2 处 PDF 碎片、增「含牛津词族」筛选与文案精修 | `5dab18a` |
 | v0.40 | 12-13 | 使用者指正人名未大写 + 启动第二轮深度自查精修 | **英语第二轮深度排雷与架构精修（11 项根因级修复）**：732 个人名/地名/国家/国籍/月份/星期/缩写与代词 `I` 规范大写（注：含 88 个 OALD 重定向普通词误大写，v0.41 已修正为 644 词）；修复 ECDICT 归原形误切 20+ 专名与注脚数字切掉首字母；纠偏 38 组牛津双大小写同形词误配；恢复 235 条 Extra Examples 中文译文；剥离词缀/带点缩写捆绑与 54 处复合词性逗号、清除 `div.collapse` 漏中文与 `<br>` 粘连；救回 `must-read`/`pick-up` 与重音词；清 `tb.zh`/`tb.en` 乱码音标；通用专名兜底 62→0、不规则动词 160→145；拼写与检索全面大小写兼容 | `4a63e83` `9cd7570` |
-| v0.41 | 12-13 | 使用者截图指正 + AI 实拍视觉巡检精修 | **英语实拍截图巡检与 10 项根因精修**：全量 3,600+ 处英文弯撇号/弯引号统一半角 ASCII + CSS 拉丁优先字体栈 `--en-sans`（根治 `at a snail’  s pace` 中文字体宽间隙）；牛津解析全局启用 `strict_case=True` 彻底杜绝 150+ 词大小写串台（`pace` 不再混 `PACE`、`China` 不再混 `china`）；修正 v0.40 `is_proper_fb` 误大写 88 个 OALD 重定向普通词（`advisor`/`blogs`/`fewer` 等归小写，规范大写 644 词零误判）；修复 68 处 `tb.zh` 错位词性分号（`来回踱步 n;   速度` → `来回踱步；n. 速度`）；清除 9 条单字母练习选项废词组（`c a`/`d a`/`e g` 等）、`Generation Z Z` 笔误与 `clon` 伪原形；修复 43 段课本数字粘连（`2Feeling` → `2 Feeling`）；纠偏 `Atlantic`/`Pacific`/`Carraway` 与不规则动词 `be`/`bite`/`blow` 释义；去重非牛津卡单元分布并打磨 `<mark>` 边距与移动端占位文案；全量 11 道自检 + 5,700 词零露底 + 实拍前后截图肉眼复核全过 | 见该节 |
+| v0.41 | 12-13 | 使用者截图指正 + AI 实拍视觉巡检精修 | **英语实拍截图巡检与 10 项根因精修**：全量 3,600+ 处英文弯撇号/弯引号统一半角 ASCII + CSS 拉丁优先字体栈 `--en-sans`（根治 `at a snail’  s pace` 中文字体宽间隙）；牛津解析全局启用 `strict_case=True` 彻底杜绝 150+ 词大小写串台（`pace` 不再混 `PACE`、`China` 不再混 `china`）；修正 v0.40 `is_proper_fb` 误大写 88 个 OALD 重定向普通词（`advisor`/`blogs`/`fewer` 等归小写，规范大写 644 词零误判）；修复 68 处 `tb.zh` 错位词性分号；清除 9 条单字母练习选项废词组、`Generation Z Z` 笔误与 `clon` 伪原形；修复 43 段课本数字粘连；纠偏 `Atlantic`/`Pacific`/`Carraway` 与不规则动词 `be`/`bite`/`blow` 释义；去重非牛津卡单元分布并打磨 `<mark>` 边距与移动端占位文案 | `297401d` |
+| v0.42 | 12-13 | 使用者要求再深查一遍真问题 + AI 全库与交互排雷 | **第四轮深度排雷（10 项高危害隐藏 bug 清零）**：根治 `oald.py` `lookup_phrase()` 55+ 条词组单字重定向错义（`mobile phone` 曾显「细胞」、`in case of emergency` 显「冰」、`summer camp` 显「营地」、`giving up`/`broke down`/`grew up` 显基词第一义，改为连字符词条优先 + 习语/缩写子条目精准匹配）；核对原 PDF 补全 `depeople` 截断旁注、清 `premier` 孤立前引号与 `AR` 音标粘连；13 处旁注词性粘连括号移入中文释义；剥离 7 处专名双栏粘连（`Daming`/`QUESS` 等）并清零中文断字空格与 33 处 `\u200b` 零宽字符；救回 `Renaissance` 牛津完整词条、补全 `Cooper` 漏词 `Mini Cooper`、合并 `depend`/`rely` 重复义项、修全 6 条复合词提示；前端检索与拼写支持重音符折叠（`cafe` ↔ `café`、`malaga` ↔ `Málaga`）；升级 `sw.js` `v14` | 见该节 |
 
 
 ---
@@ -3251,3 +3252,35 @@ AI 先精读使用者上传的两张截图，再用 Playwright 对线上/本地�
 2. **区分「不在 OALD」与「OALD `@@@LINK=` 重定向」**：`od.get_headwords(w)` 对重定向词（`advisor → adviser`、`blogs → blog`）会返回空列表，绝不能拿 `not oald_hws` 当作「词典未收、按专名大写」的依据；必须用 `od.has_word(w)` 配合 MDX 原键大小写判定。
 3. **过滤不规则动词别误杀自变形动词**：ECDICT 中 `come`、`cut`、`put`、`read`、`run` 等不规则动词因为过去式或过去分词与原形同形，也会带有 `0:<self>` 字段；判断「重定向屈折词」应比对 OALD 实际命中键 `oi["key"].lower().replace("-", "") != w.replace("-", "")`，而不要笼统检查 `"0:" in exchange`。
 4. **真机/无头浏览器实拍截图不可替代**：本轮的 `at a snail’  s pace` 全角间隙、`come/pace` 课本 `n;` 分号、`a` 的 `c a/d a` 废词组、`Atlantic` 段落 `2Feeling` 粘连、`Shakespeare` 重复单元分布、`be/bite` 不规则动词文案，全是靠「拍照片肉眼看」才能一眼发现的真实体验问题。
+
+---
+---
+
+# v0.42（2026-12-13）　第四轮全库与交互深度排雷：根治词组重定向错义、PDF 旁注/专名残缺与重音词兼容
+
+## 一、缘起
+
+> 使用者：「关键不是给我汇报的形式，而是实际的做法，再自检一遍修补一下问题」
+
+抛开表面检查，直接对 `english/data.js`、26 个牛津分片、1,224 条词组、1,559 段课本原文、`glosses.json` / `proper_nouns.json` / `vocab.json` 以及前端真实交互流程再做了一轮逐字段深挖，实打实挖出 **10 类高危害隐藏 bug** 并全部连根修补。
+
+## 二、10 项深层问题与修复清单
+
+| # | 挖出的真问题 | 根因剖析 | 修复结果 |
+|---|---|---|---|
+| 1 | **55+ 条牛津词组单字重定向严重错义**（`mobile phone` 显「细胞」、`in case of emergency` 显「冰」、`summer camp` 显「营地」、`pocket money` 显「津贴」、`close down` 显「关；关闭」、`giving up` 显「给；交给」、`broke down` 显「破，裂，碎」、`grew up` 显「扩大；增加」、`carried on` 显「拿；提；搬」、`left out` 显「离开」等） | [`oald.py`](english/tools/oald.py) `lookup_phrase()` 先查空格短语再查连字符版，命中的 `@@@LINK=cell`/`ice`/`camp`/`give`/`break` 跳转到单字词条后直接抓了整页第一条 `<li class="sense">`（基词第一义） | 重写 `lookup_phrase()`：① 优先查连字符独立多词条（`mobile-phone`、`summer-camp`、`close-down`、`pocket-money` 立刻恢复正确释义）；② 若命中单字词条，精准查找页面内对应 `span.idm-g`/`pv-g` 或全大写缩写 `div.entry`（`in case of emergency` →「紧急联系人」）；③ 若重定向目标就是短语成分词根或无关基词（`giving up`/`broke down`/`grew up`/`be reported` 等），直接拒绝绝不拿基词第一义冒充（词组净 **1,184 条**，有效跳转锚点 99.7%） |
+| 2 | **`depeople` 课文旁注被截断、`premier` 词表带孤立前引号 `”`、`AR` 音标与词粘连**（`depeople`: `古语，前缀de-, 表示“去掉；除`；`premier`: `” （尤用于报章等）总理`；`AR`: `/ɔːɡˈmentɪd/reality`） | PDF 换行与双栏断词残留 | 核对原 PDF（`SH_EN_NC_3.pdf` p.68）补全 `depeople` 完整原文旁注（「……文中指“（因黑夜和风雨而）空无一人”」）；[`clean_tb_zh`](english/tools/build.py) 剥离孤立前引号并修正 IPA 后空格 |
+| 3 | **13 处课本旁注的括号限定语与 `\u2002` 粘在词性 `pos` 里**（`coltan`: `n.\u2002 ( 矿)`、`pavilion`: `n.\u2002 ( 公园中的)`、`bonnet`: `n.   ( 旧式)`、`verandah`: `n.  ( 房屋底层有顶半敞的)`、`mum`: `n.\u2002 (chrysanthemum 的简称)`、`bully`/`chap`/`chum`/`gay`/`oft` 等） | `parse.py` 切分旁注词性与释义时把紧跟词性的括号标注留在了 `pos` 字段 | [`build.py`](english/tools/build.py) 新增 `clean_tb_pos_zh()`，保持 `pos` 纯净（`n.`/`adj.`/`adv.`），把括号限定语干净移到 `zh` 开头（重复如 `coltan` 已有「矿」时自动去重） |
+| 4 | **7 处 `proper_nouns.json` 双栏专名串行 + 11 处中文词内断字空格**（`Daming` 混进 `the Belt and Road Initiative`、`QUESS` 混进 `Mozi quantum satellite` 且出现 `量 子`、`GLONASS` 出现 `导 航`、`Quirimbas` 出现 `莫桑 比克`） | 课本专名表双栏 PDF 提取同行粘连与中文换行插空格 | `build.py` 新增 `clean_proper_zh()` 与 `clean_cjk_spaces()`，剥离 7 处串行第二专名并清零全库中文词内多余空格（`Daming`、`QUESS`、`GLONASS`、`Quirimbas`、`precious` 等全净） |
+| 5 | **`Renaissance` 在 v0.41 丢失牛津完整词条**（退化为 `od=0` 无音标） | OALD 词头记作小写 `renaissance`（第一义即「文艺复兴」），v0.41 展示大写 `Renaissance` 后被 `strict_case=True` 过滤 | `build.py` 保留 `Renaissance` 规范大写展示，同时向 OALD 传入 `prefer_case="renaissance"`，恢复 `/rɪˈneɪsns/`、`C1`、2 条双解义项与 3 句例句（牛津覆盖 **5,225 / 5,700 = 91.7%**） |
+| 6 | **`Cooper` 中文释义漏词**（`库珀（英国赛车制造商，以 闻名）`） | OALD MDX 社区 `<leon>` 译文原文漏了 `Mini Cooper` | `build.py` 补全为 `库珀（英国赛车制造商，以 Mini Cooper 闻名）` |
+| 7 | **`depend` / `rely` 出现重复牛津义项** | `depend on` 与 `depend upon` 同义，`oald.py` 短语动词提炼兜底未按 `en` 去重 | `oald.py` 合并同义短语动词为 `depend on / depend upon`，全库重复义项 **2 → 0** |
+| 8 | **33 处 `\u200b` 零宽字符 + 2 段课本中英混排残缺括号**（`career/\u200bmaterial/...`、`（我见过的最可靠的人)`） | OALD 换行软断点与 PDF 练习题括号混用 | `oald.py` 与 `build.py` 统一清零 `\u200b-\u200f`/`\ufeff`/`\u2002`/`\u2003`/`\u00a0` 并配齐 `（...）` |
+| 9 | **6 条复合词提示不全**（`zealand-born` 曾被半边括号正则误砍成 `复合词：zealand`；`English-language`/`out-did`/`e-shop`/`round-the-world`/`verb-ed` 缺段释义） | `KNOWN_FALLBACK_ZH[:12]` 在 `（` 中间截断触发半边括号清理；分段查 OALD 走了 `strict_case=True` | 先剥括号再截断、分段查牛津用 `strict_case=False` 并补齐 `e`/`ed`/`the`/`did`/`english`/`zealand` 短注，`zealand-born` → `复合词：zealand(新西兰) + born(出生)` |
+| 10 | **前端搜索与拼写不兼容免输入重音符**（搜 `cafe`/`malaga`/`lumiere`/`musee` 搜不到 `café`/`Málaga`/`Lumière`/`Musée`，手机键盘拼写不打重音符会被判错） | 前端未做 Unicode NFD 重音折叠 | [`english/index.html`](english/index.html) 新增 `foldAccent()`（`normalize("NFD").replace(/[\u0300-\u036f]/g, "")`），同步接入词汇检索、精确匹配排序与拼写判对 `normSpell()`；升级 `ASSET_VER = "0.42"`、`EXPECT_DATA_VER = "v0.42"` 与 [`sw.js`](sw.js) **`v14`** |
+
+## 三、验收结果（全通）
+
+- **`build.py` 十一道自动自检（v0.42 加强版）全过**：英文弯引号 `0`、零宽/异常空白 `0`、大小写串台 `[]`、词性分号 `0`、词性括号 `0`、孤立中文引号 `0`、中文断字空格 `0`、重复义项 `0`、词组错义 `[]`、废词组 `[]`、`Renaissance` 恢复 `od=1`、`depeople`/`premier`/`Cooper` 全数验证通过；
+- **全量 5,700 词 × 26 分片拼写零露底扫描**：**0 露底 / 5,700**；
+- **Playwright 真实浏览器交互与实拍截图验收**：验证 `cafe`/`malaga`/`lumiere`/`musee` 重音折叠检索、`Renaissance`、`depeople`、`premier`、`QUESS`、`depend`、`mobile phone`（移动电话；手机）、`in case of emergency`（紧急联系人），肉眼复核 5 张修复后截图，控制台/页面报错 **0**。

@@ -166,75 +166,6 @@
   ]
  },
  {
-  "phrase": "a little bit",
-  "zh": "小的；比较小的",
-  "en": "not big; small; smaller than others",
-  "source": "牛津高阶",
-  "anchor": "little",
-  "count": 2,
-  "units": [
-   "C3-U3",
-   "NC4-U1"
-  ],
-  "examples": [
-   {
-    "en": "(4) Miao clothing is a little bit dull because it looks the same across different regions.",
-    "loc": "C3-U3 p.59",
-    "reading": false
-   },
-   {
-    "en": "But on the very morning of the day we changed the plan a little bit, because it occurred to Father that a thing it would be better to do even than to take Mother for a motor drive would be to take her fishing.",
-    "loc": "NC4-U1 p.27",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "a lot of",
-  "zh": "大量；许多",
-  "en": "a large number or amount",
-  "source": "牛津高阶",
-  "anchor": "lot",
-  "count": 34,
-  "units": [
-   "C1-U1",
-   "C1-U2",
-   "C1-U3",
-   "C1-U4",
-   "C2-U1",
-   "C2-U2",
-   "C2-U3",
-   "C3-U2",
-   "C3-U3",
-   "NC1-U1",
-   "NC1-U2",
-   "NC1-U3",
-   "NC1-U4",
-   "NC2-U1",
-   "NC2-U2",
-   "NC2-U3",
-   "NC2-U4",
-   "NC3-U1",
-   "NC3-U3",
-   "NC4-U1",
-   "NC4-U2",
-   "NC4-U3",
-   "NC4-U4"
-  ],
-  "examples": [
-   {
-    "en": "Unlike the teachers in junior high, teachers here don’t set a lot of rules, so we have more freedom.",
-    "loc": "C1-U1 p.19",
-    "reading": false
-   },
-   {
-    "en": "While I was staying in Queenstown, I didn’t see any gold, but I did see a lot of adventure sports.",
-    "loc": "C1-U2 p.37",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "a matter of course",
   "zh": "（作为）理所当然的事；（当作）常规",
   "en": "(as) the usual and correct thing to do",
@@ -523,8 +454,8 @@
  },
  {
   "phrase": "agree to",
-  "zh": "同意；赞成",
-  "en": "to have the same opinion as somebody; to say that you have the same opinion",
+  "zh": "同意各自保留不同意见",
+  "en": "if two people agree to differ/disagree, they accept that they have different opinions about something, but they decide not to discuss it any longer",
   "source": "牛津高阶",
   "anchor": "agree",
   "count": 5,
@@ -545,64 +476,6 @@
     "en": "To confirm the results of the survey, I spoke to one teenager, who agreed to let me interview him in his home.",
     "loc": "C3-U1 p.15",
     "reading": false
-   }
-  ]
- },
- {
-  "phrase": "agree with",
-  "zh": "同意；赞成",
-  "en": "to have the same opinion as somebody; to say that you have the same opinion",
-  "source": "牛津高阶",
-  "anchor": "agree",
-  "count": 13,
-  "units": [
-   "C2-U1",
-   "C2-U2",
-   "C2-U3",
-   "C3-U4",
-   "NC1-U1",
-   "NC3-U2",
-   "NC3-U3",
-   "NC3-U4",
-   "NC4-U2"
-  ],
-  "examples": [
-   {
-    "en": "Do you agree with them?",
-    "loc": "C2-U1 p.9",
-    "reading": false
-   },
-   {
-    "en": "One group will agree with the statement and the other group will disagree with it.",
-    "loc": "C2-U2 p.42",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "aim to",
-  "zh": "力求达到；力争做到",
-  "en": "to try or plan to achieve something",
-  "source": "牛津高阶",
-  "anchor": "aim",
-  "count": 8,
-  "units": [
-   "C2-U4",
-   "C3-U1",
-   "NC1-U2",
-   "NC3-U1",
-   "NC3-U3"
-  ],
-  "examples": [
-   {
-    "en": "You can’t win every race, but you can always aim to be better than last time.",
-    "loc": "C2-U4 p.73",
-    "reading": false
-   },
-   {
-    "en": "Overall, the show aims to help audiences understand traditional Chinese culture through stories about food told by ordinary people.",
-    "loc": "C3-U1 p.22",
-    "reading": true
    }
   ]
  },
@@ -702,8 +575,8 @@
  },
  {
   "phrase": "all around",
-  "zh": "在各方面；全面",
-  "en": "in every way; in all respects",
+  "zh": "全面的；多方面的",
+  "en": "including many different subjects, skills, etc.",
   "source": "牛津高阶",
   "anchor": "around",
   "count": 7,
@@ -1287,30 +1160,6 @@
   ]
  },
  {
-  "phrase": "arrived at",
-  "zh": "到达；抵达",
-  "en": "to get to a place, especially at the end of a journey",
-  "source": "牛津高阶",
-  "anchor": "arrive",
-  "count": 3,
-  "units": [
-   "C1-U4",
-   "C2-U4"
-  ],
-  "examples": [
-   {
-    "en": "In March, Lyn, her husband Michael, her daughter and two grandsons arrived at a three-bedroomed house in south London.",
-    "loc": "C1-U4 p.63",
-    "reading": true
-   },
-   {
-    "en": "(2) He arrived at the airport in a hurry, only to find that the flight was cancelled.",
-    "loc": "C2-U4 p.69",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "art form",
   "zh": "艺术形式",
   "en": "a particular type of artistic activity",
@@ -1694,8 +1543,8 @@
  },
  {
   "phrase": "ask for",
-  "zh": "问候；问好",
-  "en": "to say that you would like to know how somebody is, what they are doing, etc.",
+  "zh": "说要找（某人）；问到（某处）的路",
+  "en": "to say that you want to speak to somebody or be directed to a place",
   "source": "牛津高阶",
   "anchor": "ask",
   "count": 3,
@@ -1885,8 +1734,8 @@
  },
  {
   "phrase": "at home",
-  "zh": "在家里",
-  "en": "in a person's own house, flat, etc.",
+  "zh": "在家里进行（或发生）的",
+  "en": "done or taking place at home",
   "source": "牛津高阶",
   "anchor": "home",
   "count": 12,
@@ -2164,29 +2013,6 @@
    {
     "en": "I think that the people living 100 years from now would find it surprising that there is a human teacher standing in the front and talking to so many students at the same time.",
     "loc": "C1-U1 p.13",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "australian aborigines",
-  "zh": "原住民；土著；土人",
-  "en": "a member of the group of people who were the original people living in a country",
-  "source": "牛津高阶",
-  "anchor": "australian",
-  "count": 4,
-  "units": [
-   "NC3-U1"
-  ],
-  "examples": [
-   {
-    "en": "In this section, you will first read a passage about the Australian Aborigines’ songlines.",
-    "loc": "NC3-U1 p.21",
-    "reading": true
-   },
-   {
-    "en": "(4) Generations of Australian Aborigines followed pathways through the landscape with the help of songlines.",
-    "loc": "NC3-U1 p.21",
     "reading": false
    }
   ]
@@ -2560,8 +2386,8 @@
  },
  {
   "phrase": "be going",
-  "zh": "去；走",
-  "en": "to move or travel from one place to another",
+  "zh": "接近（或将近、快到）某一年龄（或时间、数字）",
+  "en": "to be nearly a particular age, time or number",
   "source": "牛津高阶",
   "anchor": "go",
   "count": 11,
@@ -2750,76 +2576,6 @@
   ]
  },
  {
-  "phrase": "be reborn",
-  "zh": "复兴；再次流行",
-  "en": "to become active or popular again",
-  "source": "牛津高阶",
-  "anchor": "reborn",
-  "count": 2,
-  "units": [
-   "C1-U2"
-  ],
-  "examples": [
-   {
-    "en": "Florence’s history is alive with the memory of a time when art, culture and science were being “reborn”.",
-    "loc": "C1-U2 p.28",
-    "reading": true
-   },
-   {
-    "en": "(3) Florence’s history is alive with the memory of a time when art, culture and science were being “reborn”.",
-    "loc": "C1-U2 p.30",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "be recognized",
-  "zh": "认识；认出；辨别出",
-  "en": "to know who somebody is or what something is when you see or hear them or it, because you have seen or heard them or it before",
-  "source": "牛津高阶",
-  "anchor": "recognize",
-  "count": 2,
-  "units": [
-   "C2-U2",
-   "NC4-U1"
-  ],
-  "examples": [
-   {
-    "en": "These problems were recognized by the government, which came to their aid.",
-    "loc": "C2-U2 p.33",
-    "reading": false
-   },
-   {
-    "en": "being recognized in the street Discuss what you think a celebrity’s daily schedule looks like, and whether you would be able to live such a life.",
-    "loc": "NC4-U1 p.18",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "be reported",
-  "zh": "报道",
-  "en": "a written or spoken account of an event, especially one that is published or broadcast",
-  "source": "牛津高阶",
-  "anchor": "report",
-  "count": 2,
-  "units": [
-   "NC4-U1"
-  ],
-  "examples": [
-   {
-    "en": "Over the last few years, the big news stories, such as those from the Japanese earthquake zone in 2011, have been reported mainly by ordinary individuals.",
-    "loc": "NC4-U1 p.9",
-    "reading": true
-   },
-   {
-    "en": "Over the last few years, many breaking news stories have been reported by citizen journalists.",
-    "loc": "NC4-U1 p.11",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "be supposed to be",
   "zh": "（按规定、习惯、安排等）应当，应，该，须",
   "en": "to be expected or required to do/be something according to a rule, a custom, an arrangement, etc.",
@@ -2934,31 +2690,6 @@
   ]
  },
  {
-  "phrase": "be waiting",
-  "zh": "等；等待；等候",
-  "en": "to stay where you are or delay doing something until somebody/something comes or something happens",
-  "source": "牛津高阶",
-  "anchor": "wait",
-  "count": 3,
-  "units": [
-   "C1-U2",
-   "C3-U3",
-   "NC3-U1"
-  ],
-  "examples": [
-   {
-    "en": "Long lines of people were waiting there.",
-    "loc": "C1-U2 p.33",
-    "reading": false
-   },
-   {
-    "en": "2She is waiting for her chance to attack.",
-    "loc": "C3-U3 p.51",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "be with me",
   "zh": "能理解…讲的话",
   "en": "to be able to understand what somebody is talking about",
@@ -3026,8 +2757,8 @@
  },
  {
   "phrase": "been around",
-  "zh": "围绕；环绕",
-  "en": "surrounding somebody/something; on each side of something",
+  "zh": "阅历世事；饱经世故",
+  "en": "to have gained knowledge and experience of the world",
   "source": "牛津高阶",
   "anchor": "around",
   "count": 2,
@@ -3470,30 +3201,6 @@
   ]
  },
  {
-  "phrase": "broke down",
-  "zh": "（使）破，裂，碎",
-  "en": "to be damaged and separated into two or more parts, as a result of force; to damage something in this way",
-  "source": "牛津高阶",
-  "anchor": "break",
-  "count": 2,
-  "units": [
-   "C2-U1",
-   "C3-U3"
-  ],
-  "examples": [
-   {
-    "en": "When Scott’s team set out from the hut on 1 November 1911, there were terrible snowstorms and the sleds broke down.",
-    "loc": "C2-U1 p.22",
-    "reading": true
-   },
-   {
-    "en": "All this changed when Simon’s car broke down early last year.",
-    "loc": "C3-U3 p.50",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "brush past",
   "zh": "擦身而过",
   "en": "",
@@ -3624,33 +3331,9 @@
   ]
  },
  {
-  "phrase": "by chance",
-  "zh": "（尤指希望发生的事的）可能性",
-  "en": "a possibility of something happening, especially something that you want",
-  "source": "牛津高阶",
-  "anchor": "chance",
-  "count": 2,
-  "units": [
-   "NC3-U3",
-   "NC4-U3"
-  ],
-  "examples": [
-   {
-    "en": "A good story is able to give readers a both surprising and reasonable ending, instead of surprising you by “chance”.",
-    "loc": "NC3-U3 p.73",
-    "reading": false
-   },
-   {
-    "en": "There, quite by chance, the first thing she saw was this charming girl in the mirror, in her black hat trimmed with daisies and a long black velvet ribbon.",
-    "loc": "NC4-U3 p.71",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "by half",
-  "zh": "一半；半",
-  "en": "either of two equal parts into which something is or can be divided",
+  "zh": "聪明（等）过头",
+  "en": "clever, etc. in a way that annoys you or makes you not trust somebody/something",
   "source": "牛津高阶",
   "anchor": "half",
   "count": 2,
@@ -3896,30 +3579,6 @@
   ]
  },
  {
-  "phrase": "carried on",
-  "zh": "拿；提；搬；运送",
-  "en": "to support the weight of somebody/something and take them or it from place to place; to take somebody/something from one place to another",
-  "source": "牛津高阶",
-  "anchor": "carry",
-  "count": 2,
-  "units": [
-   "C2-U1",
-   "C2-U4"
-  ],
-  "examples": [
-   {
-    "en": "In the end, only five men carried on to the South Pole: Scott, Oates, Evans, Bowers and Wilson.",
-    "loc": "C2-U1 p.22",
-    "reading": true
-   },
-   {
-    "en": "As the fish is too large to be carried on his little boat, he ties it along the side of it.",
-    "loc": "C2-U4 p.63",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "carry on",
   "zh": "继续移动",
   "en": "to continue moving",
@@ -3988,8 +3647,8 @@
  },
  {
   "phrase": "catch up with",
-  "zh": "了解（已发生的事情）",
-  "en": "to find out about things that have happened",
+  "zh": "赶上，追上（某人）",
+  "en": "to reach somebody who is ahead by going faster",
   "source": "牛津高阶",
   "anchor": "catch",
   "count": 2,
@@ -4385,8 +4044,8 @@
  },
  {
   "phrase": "close down",
-  "zh": "关；关闭；闭上",
-  "en": "to put something into a position so that it covers an opening; to get into this position",
+  "zh": "（电台或电视台在一天的播送后）结束播放，停止播音",
+  "en": "if a radio or television station closes down, it stops broadcasting at the end of the day",
   "source": "牛津高阶",
   "anchor": "close",
   "count": 2,
@@ -4586,8 +4245,8 @@
  },
  {
   "phrase": "come back to",
-  "zh": "回来；返回",
-  "en": "to return",
+  "zh": "回到（主题、想法等）上来",
+  "en": "to return to a subject, an idea, etc.",
   "source": "牛津高阶",
   "anchor": "come",
   "count": 3,
@@ -4718,8 +4377,8 @@
  },
  {
   "phrase": "come out of",
-  "zh": "（太阳、月亮或星星）出现，露出",
-  "en": "when the sun, moon or stars come out, they appear",
+  "zh": "产生于，源于（某事物）",
+  "en": "to develop from something",
   "source": "牛津高阶",
   "anchor": "come",
   "count": 2,
@@ -4816,8 +4475,8 @@
  },
  {
   "phrase": "come up to",
-  "zh": "长出地面；破土而出",
-  "en": "to appear above the soil",
+  "zh": "达到（某点）",
+  "en": "to reach as far as a particular point",
   "source": "牛津高阶",
   "anchor": "come",
   "count": 1,
@@ -4934,31 +4593,6 @@
   ]
  },
  {
-  "phrase": "connect with",
-  "zh": "（使）连接；联结",
-  "en": "to join together two or more things; to be joined together",
-  "source": "牛津高阶",
-  "anchor": "connect",
-  "count": 6,
-  "units": [
-   "C2-U4",
-   "C3-U4",
-   "NC4-U3"
-  ],
-  "examples": [
-   {
-    "en": "(1) Are they closely connected with the topic?",
-    "loc": "C2-U4 p.73",
-    "reading": false
-   },
-   {
-    "en": "Midwest America is connected with the West Coast, and the past is connected with the present.",
-    "loc": "C3-U4 p.75",
-    "reading": true
-   }
-  ]
- },
- {
   "phrase": "consider doing",
   "zh": "考虑做某事",
   "en": "",
@@ -4974,17 +4608,11 @@
   "en": "to deal successfully with something difficult",
   "source": "课本词表",
   "anchor": "cope",
-  "count": 1,
+  "count": 0,
   "units": [
    "NC3-U3"
   ],
-  "examples": [
-   {
-    "en": "A lot of teens are struggling to cope with academic stress.",
-    "loc": "NC3-U3 p.57",
-    "reading": false
-   }
-  ]
+  "examples": []
  },
  {
   "phrase": "could do with",
@@ -5324,30 +4952,6 @@
   ]
  },
  {
-  "phrase": "dear sir",
-  "zh": "（对不认识的男性的客气称呼）先生",
-  "en": "used as a polite way of addressing a man whose name you do not know, for example in a shop or restaurant",
-  "source": "牛津高阶",
-  "anchor": "dear",
-  "count": 2,
-  "units": [
-   "C2-U3",
-   "NC1-U3"
-  ],
-  "examples": [
-   {
-    "en": "Subject: English course Dear Sir or Madam, I am writing to find out more about the English language courses advertised in English Now.",
-    "loc": "C2-U3 p.55",
-    "reading": false
-   },
-   {
-    "en": "Dear Sir / Madam, I am writing to complain about the smartwatch purchased from your online store last Thursday, 18 April.",
-    "loc": "NC1-U3 p.55",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "death of",
   "zh": "让某人担心得要命；使某人深感不安",
   "en": "to worry or upset somebody very much",
@@ -5648,8 +5252,8 @@
  },
  {
   "phrase": "do good",
-  "zh": "做好事",
-  "en": "to do things that are morally good, especially by helping others",
+  "zh": "帮倒忙的人；帮忙不得法的人",
+  "en": "a person who tries to help other people but who does it in a way that is annoying",
   "source": "牛津高阶",
   "anchor": "good",
   "count": 3,
@@ -6394,8 +5998,8 @@
  },
  {
   "phrase": "face to face",
-  "zh": "面对面（全写为 face to face）",
-  "en": "face to face (= involving people who are close together and looking at each other)",
+  "zh": "面对面地",
+  "en": "in a way that involves people who are close together and looking at each other",
   "source": "牛津高阶",
   "anchor": "face",
   "count": 1,
@@ -6725,8 +6329,8 @@
  },
  {
   "phrase": "feel good",
-  "zh": "感到愉快（或有信心等）",
-  "en": "to feel happy, confident, etc.",
+  "zh": "使人愉悦的",
+  "en": "making you feel happy and pleased about life",
   "source": "牛津高阶",
   "anchor": "feel",
   "count": 12,
@@ -6801,30 +6405,6 @@
    {
     "en": "(5) The unique value of Run for Charity, when compared with other charities, is that it inspires the children to face challenges with the fighting spirit of a marathon runner.",
     "loc": "NC1-U2 p.41",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "figure in",
-  "zh": "（代表数量，尤指官方资料中的）数字",
-  "en": "a number representing a particular amount, especially one given in official information",
-  "source": "牛津高阶",
-  "anchor": "figure",
-  "count": 2,
-  "units": [
-   "C2-U3",
-   "NC2-U4"
-  ],
-  "examples": [
-   {
-    "en": "You may ask and respond like this: A: Why does the writer mention those figures in the passage?",
-    "loc": "C2-U3 p.48",
-    "reading": false
-   },
-   {
-    "en": "The first hero is a familiar figure in Chinese history.",
-    "loc": "NC2-U4 p.72",
     "reading": false
    }
   ]
@@ -7285,17 +6865,11 @@
   "en": "having a liking for somebody / something",
   "source": "课本词表",
   "anchor": "fond",
-  "count": 1,
+  "count": 0,
   "units": [
    "NC2-U4"
   ],
-  "examples": [
-   {
-    "en": "Li Yifan is very fond of nature and also good at raising plants and animals.",
-    "loc": "NC2-U4 p.73",
-    "reading": false
-   }
-  ]
+  "examples": []
  },
  {
   "phrase": "for a good cause",
@@ -8053,8 +7627,8 @@
  },
  {
   "phrase": "get on",
-  "zh": "离开；离去",
-  "en": "to leave a place",
+  "zh": "（谈及或问及某人）进展，进步",
+  "en": "used to talk or ask about how well somebody is doing in a particular situation",
   "source": "牛津高阶",
   "anchor": "get",
   "count": 7,
@@ -8081,8 +7655,8 @@
  },
  {
   "phrase": "get on with",
-  "zh": "（谈及或问及某人）进展，进步",
-  "en": "used to talk or ask about how well somebody is doing in a particular situation",
+  "zh": "（与某人）和睦相处，关系良好",
+  "en": "to have a friendly relationship with somebody",
   "source": "牛津高阶",
   "anchor": "get",
   "count": 2,
@@ -8502,8 +8076,8 @@
  },
  {
   "phrase": "give up on",
-  "zh": "投降；认输；放弃",
-  "en": "to stop trying to do something",
+  "zh": "对某人不再抱希望（或不再相信）",
+  "en": "to stop hoping or believing that somebody will change, get better, etc.",
   "source": "牛津高阶",
   "anchor": "give",
   "count": 1,
@@ -8514,30 +8088,6 @@
    {
     "en": "I soon decided that I didn’t need to get better at Greek after all, and I gave up on the whole thing.",
     "loc": "NC3-U4 p.81",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "giving up",
-  "zh": "给；交给",
-  "en": "to hand something to somebody so that they can look at it, use it or keep it for a time",
-  "source": "牛津高阶",
-  "anchor": "give",
-  "count": 2,
-  "units": [
-   "C2-U4",
-   "NC4-U3"
-  ],
-  "examples": [
-   {
-    "en": "c Giving back involves a certain amount of giving up.",
-    "loc": "C2-U4 p.77",
-    "reading": false
-   },
-   {
-    "en": "(2) What would be the advantages and disadvantages of giving up meat?",
-    "loc": "NC4-U3 p.63",
     "reading": false
    }
   ]
@@ -8581,8 +8131,8 @@
  },
  {
   "phrase": "go and",
-  "zh": "去；走",
-  "en": "to move or travel from one place to another",
+  "zh": "（对某人做了蠢事感到愤怒或烦恼）竟然干出某事，居然干出某事",
+  "en": "used to show that you are angry or annoyed that somebody has done something stupid",
   "source": "牛津高阶",
   "anchor": "go",
   "count": 4,
@@ -8625,8 +8175,8 @@
  },
  {
   "phrase": "go around",
-  "zh": "习惯于（某种状态或行动方式）",
-  "en": "to often be in a particular state or behave in a particular way",
+  "zh": "绕圈；转圈",
+  "en": "to turn round in a circle",
   "source": "牛津高阶",
   "anchor": "go",
   "count": 2,
@@ -8700,8 +8250,8 @@
  },
  {
   "phrase": "go back to",
-  "zh": "相识，已认识（一段时间）",
-  "en": "if two people go back a period of time (usually a long time), they have known each other for that time",
+  "zh": "重新开始；重操旧业",
+  "en": "to start doing something again that you had stopped doing",
   "source": "牛津高阶",
   "anchor": "go",
   "count": 4,
@@ -8795,8 +8345,8 @@
  },
  {
   "phrase": "go down with",
-  "zh": "（物价等）下跌；（温度等）下降",
-  "en": "if the price of something, the temperature, etc. goes down, it becomes lower",
+  "zh": "患…病；感染上…病",
+  "en": "to become ill with something",
   "source": "牛津高阶",
   "anchor": "go",
   "count": 1,
@@ -9009,8 +8559,8 @@
  },
  {
   "phrase": "go out of",
-  "zh": "出门参加社交活动；外出交际；外出娱乐",
-  "en": "to leave your house to go to a social event",
+  "zh": "在…中不复存在；从…中消失",
+  "en": "to be no longer present in somebody/something; to disappear from somebody/something",
   "source": "牛津高阶",
   "anchor": "go",
   "count": 1,
@@ -9064,29 +8614,6 @@
     "en": "This simple routine has become the most important part of my day; I’d go so far as to say that it has changed my life.",
     "loc": "NC3-U3 p.51",
     "reading": true
-   }
-  ]
- },
- {
-  "phrase": "go swimming",
-  "zh": "游泳；游水",
-  "en": "to move through water by moving your arms and legs, without touching the bottom",
-  "source": "牛津高阶",
-  "anchor": "go",
-  "count": 3,
-  "units": [
-   "C2-U1"
-  ],
-  "examples": [
-   {
-    "en": "—Who would like to go swimming with me on Sunday?",
-    "loc": "C2-U1 p.15",
-    "reading": false
-   },
-   {
-    "en": "—I would like to (go swimming with you on Sunday).",
-    "loc": "C2-U1 p.15",
-    "reading": false
    }
   ]
  },
@@ -9166,7 +8693,7 @@
  {
   "phrase": "go viral",
   "zh": "快速传播",
-  "en": "like or caused by a virus",
+  "en": "",
   "source": "课本旁注",
   "anchor": "go",
   "count": 0,
@@ -9177,8 +8704,8 @@
  },
  {
   "phrase": "go with",
-  "zh": "与某事同时（或同地）存在；与某事相伴而生",
-  "en": "to exist at the same time or in the same place as something; to be found together",
+  "zh": "与某人有性关系；与某人谈恋爱",
+  "en": "to have a sexual or romantic relationship with somebody",
   "source": "牛津高阶",
   "anchor": "go",
   "count": 2,
@@ -9270,30 +8797,6 @@
     "en": "Xi’an grew to be the largest city in the world during the Tang Dynasty, a golden age of art and poetry.",
     "loc": "C1-U2 p.30",
     "reading": false
-   }
-  ]
- },
- {
-  "phrase": "gone on",
-  "zh": "用完了；用光了",
-  "en": "used up",
-  "source": "牛津高阶",
-  "anchor": "go",
-  "count": 2,
-  "units": [
-   "C3-U4",
-   "NC3-U2"
-  ],
-  "examples": [
-   {
-    "en": "year earlier, Jan had then gone on to study Chinese in China.",
-    "loc": "C3-U4 p.70",
-    "reading": false
-   },
-   {
-    "en": "It’s not surprising that many countries have gone on to ask for their treasures back.",
-    "loc": "NC3-U2 p.46",
-    "reading": true
    }
   ]
  },
@@ -9457,34 +8960,6 @@
   ]
  },
  {
-  "phrase": "got to",
-  "zh": "收到；接到",
-  "en": "to receive something",
-  "source": "牛津高阶",
-  "anchor": "get",
-  "count": 8,
-  "units": [
-   "C1-U2",
-   "C2-U1",
-   "C2-U2",
-   "C3-U1",
-   "C3-U3",
-   "NC1-U1"
-  ],
-  "examples": [
-   {
-    "en": "Peter and Gina got to know each other better and became friends.",
-    "loc": "C1-U2 p.35",
-    "reading": false
-   },
-   {
-    "en": "What has dopamine got to do with you?",
-    "loc": "C2-U1 p.9",
-    "reading": true
-   }
-  ]
- },
- {
   "phrase": "great depression",
   "zh": "大萧条从1929年到二战世界上大多数国家遭遇严重经济萧条的时期。危机从美国开始。1929年10月29日，纽约股票交易所股市崩盘，这一天被称为黑色星期二。许多企业和银行破产，数百万人失业。富兰克林•D•罗斯福总统通过新政改善了局面，但最后还是战争所带动的工业生产才真正终止了大萧条。",
   "en": "the period of severe economic failure in most countries of the world that lasted from 1929 until the Second World War. It began in the US when the New York Stock Exchange fell on 29 October 1929, known as Black Tuesday. ",
@@ -9567,58 +9042,6 @@
    {
     "en": "(4) In the USA, cows create the same amount of greenhouse gases as 20 million cars!",
     "loc": "C1-U3 p.48",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "grew up",
-  "zh": "扩大；增加；增强",
-  "en": "to increase in size, number, strength or quality",
-  "source": "牛津高阶",
-  "anchor": "grow",
-  "count": 8,
-  "units": [
-   "C1-U2",
-   "C1-U4",
-   "C2-U3",
-   "C2-U4",
-   "NC3-U4",
-   "NC4-U4"
-  ],
-  "examples": [
-   {
-    "en": "You may respond like this: I thought I would become a policeman when I grew up, but now I want to become a teacher instead.",
-    "loc": "C1-U2 p.34",
-    "reading": false
-   },
-   {
-    "en": "(2) Ask people who grew up during that period about their favourite pastimes.",
-    "loc": "C1-U4 p.78",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "growing up",
-  "zh": "扩大；增加；增强",
-  "en": "to increase in size, number, strength or quality",
-  "source": "牛津高阶",
-  "anchor": "grow",
-  "count": 2,
-  "units": [
-   "C1-U1",
-   "NC4-U3"
-  ],
-  "examples": [
-   {
-    "en": "One young girl is worried about growing up and a man in Antarctica says, “I’m afraid of losing this place.” But when asked, “What’s in your pocket?”, the answers are surprising.",
-    "loc": "C1-U1 p.10",
-    "reading": true
-   },
-   {
-    "en": "It helps Laura mature as part of the process of growing up.",
-    "loc": "NC4-U3 p.75",
     "reading": false
    }
   ]
@@ -9806,8 +9229,8 @@
  },
  {
   "phrase": "hardware store",
-  "zh": "五金商人",
-  "en": "a person who owns or works in a shop selling tools and equipment for the house and garden",
+  "zh": "五金商店",
+  "en": "a store that sells tools and equipment for the house and garden",
   "source": "牛津高阶",
   "anchor": "hardware",
   "count": 2,
@@ -9823,30 +9246,6 @@
    {
     "en": "In the door of the hardware store the man, who had come a thousand miles to fill an appointment with the friend of his youth, smoked his cigar and waited.",
     "loc": "NC3-U3 p.69",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "has got",
-  "zh": "收到；接到",
-  "en": "to receive something",
-  "source": "牛津高阶",
-  "anchor": "get",
-  "count": 2,
-  "units": [
-   "C2-U2",
-   "C2-U3"
-  ],
-  "examples": [
-   {
-    "en": "Babar Ali has got his own school—he’s the world’s youngest head teacher and he is in charge of several hundreds of children.",
-    "loc": "C2-U2 p.34",
-    "reading": false
-   },
-   {
-    "en": "(6) The country has got 11 official languages.",
-    "loc": "C2-U3 p.60",
     "reading": false
    }
   ]
@@ -10173,30 +9572,6 @@
     "en": "A few years ago, I would never have seriously considered doing tai chi, but then a crisis came which forced me to rethink my lifestyle: I had a heart attack at the age of 49.",
     "loc": "NC3-U3 p.52",
     "reading": true
-   }
-  ]
- },
- {
-  "phrase": "held up",
-  "zh": "拿着；抓住；抱住；夹着",
-  "en": "to have somebody/something in your hand, arms, etc.",
-  "source": "牛津高阶",
-  "anchor": "hold",
-  "count": 2,
-  "units": [
-   "NC3-U3",
-   "NC4-U3"
-  ],
-  "examples": [
-   {
-    "en": "He held up the curtain of the bed; and his eyes were fixed on me.",
-    "loc": "NC3-U3 p.64",
-    "reading": true
-   },
-   {
-    "en": "Look at yourself!” And she held up her hand-mirror.",
-    "loc": "NC4-U3 p.71",
-    "reading": false
    }
   ]
  },
@@ -10593,25 +9968,11 @@
   "en": "a person rather than an animal or machine",
   "source": "课本词表",
   "anchor": "human",
-  "count": 5,
+  "count": 0,
   "units": [
-   "NC1-U4",
-   "NC2-U2",
-   "NC3-U1",
-   "NC4-U1"
+   "NC2-U2"
   ],
-  "examples": [
-   {
-    "en": "Different people perceive the world differently; animals, meanwhile, can see, hear and smell things that human beings are unable to notice.",
-    "loc": "NC1-U4 p.75",
-    "reading": true
-   },
-   {
-    "en": "(2) Why do human beings like sharing experiences with each other?",
-    "loc": "NC2-U2 p.29",
-    "reading": false
-   }
-  ]
+  "examples": []
  },
  {
   "phrase": "human face of",
@@ -10716,31 +10077,6 @@
    {
     "en": "Shall I give you some more information?",
     "loc": "NC2-U4 p.72",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "i guess",
-  "zh": "猜测；估计",
-  "en": "to try and give an answer or make a judgement about something without being sure of all the facts",
-  "source": "牛津高阶",
-  "anchor": "guess",
-  "count": 3,
-  "units": [
-   "C1-U4",
-   "C3-U1",
-   "NC4-U1"
-  ],
-  "examples": [
-   {
-    "en": "My name is Li Hua, and I guess I have a special talent for building things.",
-    "loc": "C1-U4 p.70",
-    "reading": false
-   },
-   {
-    "en": "A: I like your descriptions and I guess you are describing the season of spring.",
-    "loc": "C3-U1 p.16",
     "reading": false
    }
   ]
@@ -10879,7 +10215,7 @@
  {
   "phrase": "ice floe",
   "zh": "大片浮冰",
-  "en": "a large area of ice, floating on the sea",
+  "en": "a large area of ice, floating in the sea",
   "source": "课本旁注",
   "anchor": "ice",
   "count": 0,
@@ -11187,8 +10523,8 @@
  },
  {
   "phrase": "in case of emergency",
-  "zh": "冰",
-  "en": "water that has frozen and become solid",
+  "zh": "（手机通讯录上的）紧急联系人",
+  "en": "(in a mobile phone contact list) in case of emergency (= the name and number of a person to contact if you are ill, you have an accident, etc.)",
   "source": "牛津高阶",
   "anchor": "case",
   "count": 1,
@@ -11825,8 +11161,8 @@
  },
  {
   "phrase": "in person",
-  "zh": "亲自；亲身",
-  "en": "if you do something in person, you go somewhere and do it yourself, instead of doing it by letter, asking somebody else to do it, etc.",
+  "zh": "面对面的；线下的",
+  "en": "taking place with people physically present together in the same place, not on the internet or by phone or video link",
   "source": "牛津高阶",
   "anchor": "person",
   "count": 5,
@@ -12927,24 +12263,6 @@
   ]
  },
  {
-  "phrase": "keen on",
-  "zh": "渴望；热切；热衷于",
-  "en": "wanting to do something or wanting something to happen very much",
-  "source": "牛津高阶",
-  "anchor": "keen",
-  "count": 1,
-  "units": [
-   "C1-U1"
-  ],
-  "examples": [
-   {
-    "en": "Family and friends are the things most people love and many of them are keen on sports, like football.",
-    "loc": "C1-U1 p.10",
-    "reading": true
-   }
-  ]
- },
- {
   "phrase": "keep doing",
   "zh": "一直做某事",
   "en": "",
@@ -13067,8 +12385,8 @@
  },
  {
   "phrase": "keep up with",
-  "zh": "（天气）持续不变",
-  "en": "if particular weather keeps up, it continues without stopping",
+  "zh": "与（某人）保持联系",
+  "en": "to continue to be in contact with somebody",
   "source": "牛津高阶",
   "anchor": "keep",
   "count": 3,
@@ -13273,30 +12591,6 @@
   ]
  },
  {
-  "phrase": "land on",
-  "zh": "陆地；大地",
-  "en": "the surface of the earth that is not sea",
-  "source": "牛津高阶",
-  "anchor": "land",
-  "count": 2,
-  "units": [
-   "C2-U3",
-   "NC4-U4"
-  ],
-  "examples": [
-   {
-    "en": "What’s more, English is an official language in over 50 different countries, which together cover more than 28% of all the land on our planet.",
-    "loc": "C2-U3 p.57",
-    "reading": true
-   },
-   {
-    "en": "The spacecraft landed on the moon and successfully brought back about 1.7 kg of samples to the Earth.",
-    "loc": "NC4-U4 p.90",
-    "reading": true
-   }
-  ]
- },
- {
   "phrase": "last but not least",
   "zh": "（提及最后的人或事物时说）最后但同样重要的",
   "en": "used when mentioning the last person or thing of a group, in order to say that they are not less important than the others",
@@ -13399,30 +12693,6 @@
    {
     "en": "She explained that the staff come across lots of left-behind items.",
     "loc": "NC3-U2 p.39",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "left out",
-  "zh": "离开（某人或某处）",
-  "en": "to go away from a person or a place",
-  "source": "牛津高阶",
-  "anchor": "leave",
-  "count": 2,
-  "units": [
-   "C1-U3",
-   "C2-U1"
-  ],
-  "examples": [
-   {
-    "en": "To save space and time, what is usually left out in sentences?",
-    "loc": "C1-U3 p.56",
-    "reading": false
-   },
-   {
-    "en": "Find out what information the speakers left out in parts 1–6.",
-    "loc": "C2-U1 p.15",
     "reading": false
    }
   ]
@@ -14335,39 +13605,6 @@
   ]
  },
  {
-  "phrase": "lots of",
-  "zh": "大量；许多",
-  "en": "a large number or amount",
-  "source": "牛津高阶",
-  "anchor": "lot",
-  "count": 18,
-  "units": [
-   "C1-U3",
-   "C1-U4",
-   "C2-U1",
-   "C2-U3",
-   "NC1-U2",
-   "NC1-U3",
-   "NC1-U4",
-   "NC2-U1",
-   "NC3-U2",
-   "NC3-U4",
-   "NC4-U4"
-  ],
-  "examples": [
-   {
-    "en": "Labels give us lots of information: how long we can keep our food, how healthy it is and where it comes from.",
-    "loc": "C1-U3 p.46",
-    "reading": true
-   },
-   {
-    "en": "2In her diary, she recorded details of her meals which provided us with lots of information.",
-    "loc": "C1-U3 p.51",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "love to do / love doing",
   "zh": "热爱做某事",
   "en": "",
@@ -14841,30 +14078,6 @@
   ]
  },
  {
-  "phrase": "make to",
-  "zh": "制造；做；组装",
-  "en": "to create or prepare something by combining materials or putting parts together",
-  "source": "牛津高阶",
-  "anchor": "make",
-  "count": 2,
-  "units": [
-   "C1-U2",
-   "NC3-U1"
-  ],
-  "examples": [
-   {
-    "en": "(4) Efforts are being made to explore the virgin forest which is filled with wildlife.",
-    "loc": "C1-U2 p.42",
-    "reading": false
-   },
-   {
-    "en": "If not, what changes would you like to make to the school curriculum?",
-    "loc": "NC3-U1 p.13",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "make up",
   "zh": "化妆；上妆",
   "en": "to put powder, lipstick, etc. on your/somebody's face to make it more attractive or to prepare for an appearance in the theatre, on television, etc.",
@@ -14988,31 +14201,6 @@
   ]
  },
  {
-  "phrase": "make with",
-  "zh": "制造；做；组装",
-  "en": "to create or prepare something by combining materials or putting parts together",
-  "source": "牛津高阶",
-  "anchor": "make",
-  "count": 3,
-  "units": [
-   "C3-U1",
-   "NC4-U3",
-   "NC4-U4"
-  ],
-  "examples": [
-   {
-    "en": "The film was made with ...",
-    "loc": "C3-U1 p.18",
-    "reading": false
-   },
-   {
-    "en": "I like qingtuan made with either red beans, sesame, or preserved vegetables with bacon.",
-    "loc": "NC4-U3 p.66",
-    "reading": true
-   }
-  ]
- },
- {
   "phrase": "making of",
   "zh": "使成为更好（或更有作为）的人",
   "en": "to make somebody become a better or more successful person",
@@ -15045,29 +14233,6 @@
   "count": 0,
   "units": [],
   "examples": []
- },
- {
-  "phrase": "marathon runner",
-  "zh": "马拉松运动员；马拉松赛选手",
-  "en": "a person who runs in a marathon",
-  "source": "牛津高阶",
-  "anchor": "marathon",
-  "count": 3,
-  "units": [
-   "NC1-U2"
-  ],
-  "examples": [
-   {
-    "en": "In this section, you will first read a passage about Chinese marathon runners who do charity work.",
-    "loc": "NC1-U2 p.39",
-    "reading": true
-   },
-   {
-    "en": "Everyone involved in the Run for Charity event hopes that the event will inspire the children to meet the challenges in their lives with the same fighting spirit as marathon runners.",
-    "loc": "NC1-U2 p.40",
-    "reading": true
-   }
-  ]
  },
  {
   "phrase": "mark twain",
@@ -15292,8 +14457,8 @@
  },
  {
   "phrase": "mobile phone",
-  "zh": "细胞",
-  "en": "the smallest unit of living matter that can exist on its own. All plants and animals are made up of cells.",
+  "zh": "移动电话；手机",
+  "en": "a phone that does not have wires and works by radio, that you can carry with you and use anywhere",
   "source": "牛津高阶",
   "anchor": "mobile",
   "count": 21,
@@ -15319,32 +14484,6 @@
    {
     "en": "He was talking on his mobile phone.",
     "loc": "C1-U2 p.33",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "modal verb",
-  "zh": "情态动词的",
-  "en": "connected with the class of verbs such as can, may or will that are used with other verbs (not modals) to express possibility, permission, intention, etc.",
-  "source": "牛津高阶",
-  "anchor": "modal",
-  "count": 11,
-  "units": [
-   "C2-U1",
-   "NC1-U2",
-   "NC3-U4",
-   "NC4-U1"
-  ],
-  "examples": [
-   {
-    "en": "a Ellipsis can be used to avoid repeating information after modal verbs and other auxiliary verbs.",
-    "loc": "C2-U1 p.15",
-    "reading": false
-   },
-   {
-    "en": "What tense and modal verbs does the writer use in his opinion and arguments?",
-    "loc": "NC1-U2 p.38",
     "reading": false
    }
   ]
@@ -16229,29 +15368,6 @@
   ]
  },
  {
-  "phrase": "notebook computer",
-  "zh": "笔记本",
-  "en": "a small book of plain paper for writing notes in",
-  "source": "牛津高阶",
-  "anchor": "notebook",
-  "count": 2,
-  "units": [
-   "C1-U1"
-  ],
-  "examples": [
-   {
-    "en": "One looks well off, the other is poor, but then the shoeshine boy shows us his favourite thing—his notebook computer.",
-    "loc": "C1-U1 p.9",
-    "reading": true
-   },
-   {
-    "en": "He shows his favourite thing—his notebook computer.",
-    "loc": "C1-U1 p.12",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "nothing but",
   "zh": "只；只有；只是；仅仅",
   "en": "only; no more/less than",
@@ -16348,31 +15464,6 @@
     "en": "Now and then you might see the lights of a cigar store or of an all-night food counter; but the majority of the businesses had long since been closed.",
     "loc": "NC3-U3 p.68",
     "reading": false
-   }
-  ]
- },
- {
-  "phrase": "now that",
-  "zh": "现在；目前；此刻",
-  "en": "(at) the present time",
-  "source": "牛津高阶",
-  "anchor": "now",
-  "count": 3,
-  "units": [
-   "NC1-U1",
-   "NC3-U3",
-   "NC4-U1"
-  ],
-  "examples": [
-   {
-    "en": "Now that you know the theory, it’s time to put it all into practice.",
-    "loc": "NC1-U1 p.10",
-    "reading": true
-   },
-   {
-    "en": "For this I had deprived myself of rest and health, but now that I had finished, the beauty of the dream disappeared, and breathless horror and disgust filled my heart.",
-    "loc": "NC3-U3 p.64",
-    "reading": true
    }
   ]
  },
@@ -17894,8 +16985,8 @@
  },
  {
   "phrase": "open up",
-  "zh": "变大；变宽",
-  "en": "to become bigger or wider",
+  "zh": "开火",
+  "en": "to begin shooting",
   "source": "牛津高阶",
   "anchor": "open",
   "count": 5,
@@ -18056,31 +17147,6 @@
    {
     "en": "America was suffering from the Great Depression and across the country, millions of people were out of work.",
     "loc": "C3-U4 p.76",
-    "reading": true
-   }
-  ]
- },
- {
-  "phrase": "outside of",
-  "zh": "在外面；向外面",
-  "en": "not in a room, building or container but on or to the outside of it",
-  "source": "牛津高阶",
-  "anchor": "outside",
-  "count": 3,
-  "units": [
-   "C2-U2",
-   "NC2-U3",
-   "NC2-U4"
-  ],
-  "examples": [
-   {
-    "en": "Outside of the window, I see the falling leaves dancing in the wind.",
-    "loc": "C2-U2 p.34",
-    "reading": false
-   },
-   {
-    "en": "The composer hit on the idea of bringing back The Peony Pavilion while sitting in a garden outside of Shanghai one evening: he realized that it would be a perfect setting for the story.",
-    "loc": "NC2-U3 p.57",
     "reading": true
    }
   ]
@@ -18255,22 +17321,11 @@
   "en": "a straight tree with a mass of long leaves at the top, growing in tropical countries",
   "source": "课本词表",
   "anchor": "palm",
-  "count": 3,
+  "count": 0,
   "units": [
    "NC1-U2"
   ],
-  "examples": [
-   {
-    "en": "John is a fisherman from the Carteret Islands in the South Pacific, a beautiful and peaceful semicircle of white sand, palm trees and crystal clear waters.",
-    "loc": "NC1-U2 p.27",
-    "reading": true
-   },
-   {
-    "en": "sand, palm trees and crystal clear waters.",
-    "loc": "NC1-U2 p.30",
-    "reading": false
-   }
-  ]
+  "examples": []
  },
  {
   "phrase": "paper towel",
@@ -18413,8 +17468,8 @@
  },
  {
   "phrase": "pay for",
-  "zh": "付费；付酬",
-  "en": "to give somebody money for work, goods, services, etc.",
+  "zh": "使损益相当；够本",
+  "en": "to save as much money as it cost",
   "source": "牛津高阶",
   "anchor": "pay",
   "count": 6,
@@ -18707,30 +17762,6 @@
   ]
  },
  {
-  "phrase": "play at",
-  "zh": "玩耍；游戏；玩乐",
-  "en": "to do things for pleasure, as children do; to enjoy yourself, rather than work",
-  "source": "牛津高阶",
-  "anchor": "play",
-  "count": 3,
-  "units": [
-   "NC2-U3",
-   "NC3-U4"
-  ],
-  "examples": [
-   {
-    "en": "He also gave music lessons and played at concerts.",
-    "loc": "NC2-U3 p.47",
-    "reading": true
-   },
-   {
-    "en": "to composing music, playing at concerts and teaching.",
-    "loc": "NC2-U3 p.48",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "play host to",
   "zh": "（动植物等的）生长地，栖息地，所在地",
   "en": "to be a place where a particular plant, animal or feature is found",
@@ -18811,8 +17842,8 @@
  },
  {
   "phrase": "pocket money",
-  "zh": "津贴；补贴；补助",
-  "en": "an amount of money that is given to somebody regularly or for a particular purpose",
+  "zh": "（父母给孩子的）零花钱",
+  "en": "a small amount of money that parents give their children, usually every week or every month",
   "source": "牛津高阶",
   "anchor": "pocket",
   "count": 2,
@@ -18830,20 +17861,14 @@
  {
   "phrase": "poetry slam",
   "zh": "诵诗擂台赛",
-  "en": "to shut, or to make something shut, with a lot of force, making a loud noise",
+  "en": "",
   "source": "课本旁注",
   "anchor": "poetry",
-  "count": 1,
+  "count": 0,
   "units": [
    "NC2-U2"
   ],
-  "examples": [
-   {
-    "en": "Note: A poetry slam is a type of poetry competition where poets perform their works in front of an audience, without props, costumes or music.",
-    "loc": "NC2-U2 p.40",
-    "reading": false
-   }
-  ]
+  "examples": []
  },
  {
   "phrase": "point of view",
@@ -19071,29 +18096,6 @@
   ]
  },
  {
-  "phrase": "present tense",
-  "zh": "现存的；当前的",
-  "en": "existing or happening now",
-  "source": "牛津高阶",
-  "anchor": "present",
-  "count": 2,
-  "units": [
-   "C2-U1"
-  ],
-  "examples": [
-   {
-    "en": "a To choose a good source and use the present tense to indicate that the information is reliable, and that it is a general truth.",
-    "loc": "C2-U1 p.12",
-    "reading": false
-   },
-   {
-    "en": "And the present tense of the verb “cause” suggests that the information is true.",
-    "loc": "C2-U1 p.12",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "pretend to do",
   "zh": "假装做某事",
   "en": "",
@@ -19176,30 +18178,6 @@
     "en": "Soon, there was Melbourne, a town named after a British Prime Minister, and Waterloo, named after a famous battle between England and France.",
     "loc": "C1-U2 p.40",
     "reading": true
-   }
-  ]
- },
- {
-  "phrase": "prior to",
-  "zh": "先前的；较早的；在前的",
-  "en": "happening or existing before something else or before a particular time",
-  "source": "牛津高阶",
-  "anchor": "prior",
-  "count": 2,
-  "units": [
-   "NC2-U2",
-   "NC4-U4"
-  ],
-  "examples": [
-   {
-    "en": "Maggie and Tessa kept writing to each other for 25 years prior to their first meeting.",
-    "loc": "NC2-U2 p.33",
-    "reading": false
-   },
-   {
-    "en": "He said, “The suggestion that we clean up our school prior to the premier’s visit is something that we can all support.”",
-    "loc": "NC4-U4 p.84",
-    "reading": false
    }
   ]
  },
@@ -19380,8 +18358,8 @@
  },
  {
   "phrase": "put into",
-  "zh": "选举（政党）执政",
-  "en": "to elect a political party to govern a country",
+  "zh": "进港；入港",
+  "en": "to enter a port",
   "source": "牛津高阶",
   "anchor": "put",
   "count": 2,
@@ -19836,17 +18814,11 @@
   "en": "a race between teams in which each member of the team runs or swims one section of the race",
   "source": "课本词表",
   "anchor": "relay",
-  "count": 1,
+  "count": 0,
   "units": [
    "NC1-U2"
   ],
-  "examples": [
-   {
-    "en": "Relay races with the children were organized as well.",
-    "loc": "NC1-U2 p.40",
-    "reading": true
-   }
-  ]
+  "examples": []
  },
  {
   "phrase": "rely on",
@@ -19924,35 +18896,6 @@
    {
     "en": "Find out who is the most similar to you and report to the class.",
     "loc": "C1-U3 p.52",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "respond to",
-  "zh": "（口头或书面）回答，回应",
-  "en": "to give a spoken or written answer to somebody/something",
-  "source": "牛津高阶",
-  "anchor": "respond",
-  "count": 9,
-  "units": [
-   "C2-U2",
-   "C2-U3",
-   "C3-U4",
-   "NC1-U2",
-   "NC3-U3",
-   "NC4-U1",
-   "NC4-U4"
-  ],
-  "examples": [
-   {
-    "en": "(4) When both groups have finished their speeches, you can respond to each other’s arguments.",
-    "loc": "C2-U2 p.42",
-    "reading": false
-   },
-   {
-    "en": "You may respond to your group members like this: I would like to ...",
-    "loc": "C2-U3 p.54",
     "reading": false
    }
   ]
@@ -20359,8 +19302,8 @@
  },
  {
   "phrase": "run away from",
-  "zh": "突然离开；逃离",
-  "en": "to leave somebody/a place suddenly; to escape from somebody/a place",
+  "zh": "避开；躲避；回避",
+  "en": "to try to avoid something because you are shy, lack confidence, etc.",
   "source": "牛津高阶",
   "anchor": "run",
   "count": 3,
@@ -21196,8 +20139,8 @@
  },
  {
   "phrase": "sign up",
-  "zh": "办理失业登记（以领取失业救济金）",
-  "en": "to sign a form stating that you are an unemployed person so that you can receive payment from the government",
+  "zh": "（使）签约受雇（或入伍）",
+  "en": "to sign a form or contract which says that you agree to do a job or become a soldier; to persuade somebody to sign a form or contract like this",
   "source": "牛津高阶",
   "anchor": "sign",
   "count": 7,
@@ -21363,17 +20306,11 @@
   "en": "a number of pieces of paper for writing or drawing on, that are fastened together at one edge",
   "source": "课本词表",
   "anchor": "sketch",
-  "count": 1,
+  "count": 0,
   "units": [
    "NC2-U3"
   ],
-  "examples": [
-   {
-    "en": "“I took along a sketch pad and drew ...,” said Picasso later.",
-    "loc": "NC2-U3 p.46",
-    "reading": true
-   }
-  ]
+  "examples": []
  },
  {
   "phrase": "sleep like a baby",
@@ -21718,8 +20655,8 @@
  },
  {
   "phrase": "south africa",
-  "zh": "南非",
-  "en": "South Africa",
+  "zh": "南非（非洲南端的国家）",
+  "en": "the country at the southern tip of Africa. Its capital city is Pretoria but Cape Town and Bloemfontein also function as capitals. In the 17th and 18th centuries different areas of the country were settled by the Dutch an",
   "source": "牛津高阶",
   "anchor": "south",
   "count": 5,
@@ -22717,8 +21654,8 @@
  },
  {
   "phrase": "summer camp",
-  "zh": "营地",
-  "en": "a place where people live temporarily in tents or temporary buildings",
+  "zh": "夏令营",
+  "en": "a place where children go in the summer and take part in sports and other activities",
   "source": "牛津高阶",
   "anchor": "summer",
   "count": 3,
@@ -24258,8 +23195,8 @@
  },
  {
   "phrase": "the oxford english dictionary",
-  "zh": "《牛津英语大词典》（全写为 the Oxford English Dictionary，最大的英语词典，初版于 1928 年在英国发行）",
-  "en": "the Oxford English Dictionary (the largest dictionary of the English language, which was first published in Britain in 1928)",
+  "zh": "《牛津英语词典》（牛津大学出版社出版的非常庞大的英语历史词典）",
+  "en": "a very large historical dictionary of the English language, published by Oxford University Press. It is one of the most famous dictionaries in the world, well known for including many different meanings of words, and for",
   "source": "牛津高阶",
   "anchor": "oxford",
   "count": 1,
@@ -25975,22 +24912,11 @@
   "en": "a short film or recording of an event, made using digital technology and viewed on a screen",
   "source": "课本词表",
   "anchor": "video",
-  "count": 3,
+  "count": 0,
   "units": [
    "C1-U1"
   ],
-  "examples": [
-   {
-    "en": "Director Kevin Macdonald asked people around the world to answer the questions and send in a video clip from a typical day.",
-    "loc": "C1-U1 p.9",
-    "reading": true
-   },
-   {
-    "en": "In all there were 81,000 video clips.",
-    "loc": "C1-U1 p.9",
-    "reading": true
-   }
-  ]
+  "examples": []
  },
  {
   "phrase": "video games",
@@ -27262,8 +26188,8 @@
  },
  {
   "phrase": "you know who",
-  "zh": "（不说出名称）你知道是谁（或什么）",
-  "en": "used to refer to somebody/something without mentioning a name",
+  "zh": "（用于指称某人而不提及其名时，但听者知道所指的是谁）那个人，就你知道的那谁",
+  "en": "used when you want to avoid mentioning somebody's name, although the person you are speaking to knows who it is",
   "source": "牛津高阶",
   "anchor": "know",
   "count": 3,

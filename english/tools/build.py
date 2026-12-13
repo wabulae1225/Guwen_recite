@@ -299,7 +299,7 @@ KNOWN_FALLBACK_ZH = {
     "ariel": ("n.", "阿里尔 / 爱丽儿（人名）", "课本专名"),
     "bai": ("n.", "白（中文姓氏，见 Bai Bo）", "课本专名"),
     "bowers": ("n.", "鲍尔斯（姓氏）", "课本专名"),
-    "brady": ("n.", "布雷迪（姓氏，见欧·亨利小说 ‘Big Joe’ Brady’s）", "课本专名"),
+    "brady": ("n.", "布雷迪（姓氏，见欧·亨利小说 'Big Joe' Brady's）", "课本专名"),
     "bruno": ("n.", "布鲁诺（男子名，见机器人创始人 Bruno Maisonnier）", "课本专名"),
     "carlos": ("n.", "卡洛斯（男子名）", "课本专名"),
     "carterets": ("n.", "卡特雷特群岛（巴布亚新几内亚岛屿）", "课本专名"),
@@ -550,15 +550,19 @@ def is_proper_sentence(s):
 
 
 def norm_en_quotes(s):
-    """统一英文弯引号/弯撇号为半角 ASCII ' 与 \"，防止中文字体把它渲染成全角宽空格。"""
+    """统一英文弯引号/弯撇号为半角 ASCII ' 与 \"，并清除零宽字符与异常空白。"""
     if not s:
         return s
+    s = re.sub(r"[\u200b-\u200f\ufeff]", "", s)
+    s = re.sub(r"[\u00a0\u2000-\u200a\u202f\u3000]", " ", s)
     return s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
 
 
 def clean_para_text(s):
-    """清理课文自然段里的弯引号及段落/空号数字与单词粘连（如 2Feeling -> 2 Feeling，保留 1st/2nd/3rd/4th/10km 等）。"""
+    """清理课文自然段里的弯引号、零宽字符、中英混排残缺括号及段落/空号数字与单词粘连（保留 1st/2nd/3rd/4th/10km 等）。"""
     s = norm_en_quotes((s or "").strip())
+    s = re.sub(r"（([^）)]+)\)", r"（\1）", s)
+    s = re.sub(r"\(([^）(]+)）", r"（\1）", s)
     s = re.sub(
         r"(?<![A-Za-zÀ-ÿ0-9])(\d+)(?!(?:st|nd|rd|th|am|pm|km|kg|cm|mm|ml|gb|mb|hz|db|px)\b)([A-Za-zÀ-ÿ]{3,})",
         r"\1 \2",
@@ -708,7 +712,7 @@ def shard_bucket(word):
 
 def write_review_md(unknowns):
     lines = [
-        "# 英语提取 · 人工复核表（v0.41）",
+        "# 英语提取 · 人工复核表（v0.42）",
         "",
         "七本教材正文经坐标重建与逐篇通读校对后，词典及白名单之外的剩余词条如下。",
         f"合计剩余：**{len(unknowns)}** 条。",
@@ -749,16 +753,58 @@ def clean_tb_en(en_raw):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def clean_tb_zh(zh_raw):
-    """清理课本词表中文释义里的乱码音标与错位词性分号（如 `来回踱步 n;   速度` -> `来回踱步；n. 速度`）。"""
-    s = (zh_raw or "").strip()
+def clean_cjk_spaces(s):
+    """清除 PDF 断行遗留的中文词内多余空格与异常空白（如 量 子 -> 量子、导 航 -> 导航）。"""
+    if not s:
+        return s
+    s = re.sub(r"[\u200b-\u200f\ufeff]", "", s)
+    s = re.sub(r"[\u00a0\u2000-\u200a\u202f\u3000]", " ", s)
+    prev = None
+    while prev != s:
+        prev = s
+        s = re.sub(r"([\u4e00-\u9fff])\s+([\u4e00-\u9fff])", r"\1\2", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def clean_tb_zh(zh_raw, w=""):
+    """清理课本词表/旁注中文释义里的乱码音标、错位词性分号、孤立前引号及已知 PDF 截断条目。"""
+    if w == "depeople":
+        return "古语，前缀 de-，表示“去掉；除掉”，例如：deforestation（砍伐森林）。depeople 的意思是“减少（某地）人口”，文中指“（因黑夜和风雨而）空无一人”。"
+    s = clean_cjk_spaces(zh_raw or "")
     if not s:
         return ""
+    # 清除 premier 词表里从前一条英释尾端串入的孤立右引号 ”
+    if s.startswith(("”", "’")) and s.count("“") < s.count("”"):
+        s = s.lstrip("”’ ").strip()
+    # 修正 AR 旁注中音标与单词粘连 /ɔːɡˈmentɪd/reality -> /ɔːɡˈmentɪd/ reality
+    s = re.sub(r"(/[a-zɪʊʌəæɑɔɒɛɜːˈˌɡŋʃʒθðː]+/)([A-Za-z])", r"\1 \2", s)
     s = re.sub(r"\s*/[A-Za-z0-9:;ˈˌəæɑɔɪʊʌʃʒθðŋ]+/\s*(n|v|vt|vi|adj|adv|prep|conj|pron|det|num|excl|aux|phr)[；;.]?\s*", r"；\1. ", s)
     s = re.sub(r"([^\s；;])\s+(n|v|vt|vi|adj|adv|prep|conj|pron|det|num|excl|aux|phr)\s*[;；]\s*", r"\1；\2. ", s)
     s = re.sub(r"^(n|v|vt|vi|adj|adv|prep|conj|pron|det|num|excl|aux|phr)\s*[;；]\s*", r"\1. ", s)
     s = re.sub(r"[；;]{2,}", "；", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def clean_tb_pos_zh(pos_raw, zh_raw, w=""):
+    """把课本旁注里粘在词性后的括号限定说明（如 `n. ( 公园中的)`、`n. ( 旧式)`、`adj. (spoken)`）干净移入中文释义开头。"""
+    p = clean_cjk_spaces(pos_raw or "")
+    z = clean_tb_zh(zh_raw, w)
+    m = re.match(r"^([a-z./ ]+?)\s*[(（]\s*([^)）]+?)\s*[)）]\s*$", p)
+    if m:
+        p = m.group(1).strip()
+        note = clean_cjk_spaces(m.group(2))
+        if note and note not in z:
+            z = f"（{note}）{z}"
+    return p, z
+
+
+def clean_proper_zh(zh_raw):
+    """清理课本专名表里双栏粘连出的第二条专名（如 Daming 粘进 Belt and Road、QUESS 粘进 Mozi）、异常空白与中文断字空格。"""
+    s = re.sub(r"[\u200b-\u200f\ufeff]", "", zh_raw or "")
+    # 先剥离 PDF 双栏同行拼进来的第二条专名（常以 \u2002 或中文后紧跟英文专名/大写标题起始）
+    s = re.sub(r"\s+(?:the [A-Z]|FAST\b|Mozi\b|Marshall\b|Outstanding\b|“The\b).*$", "", s).strip()
+    s = clean_cjk_spaces(s)
+    return s
 
 
 def resolve_display_word(w, x, oald_hws, proper_case_map, is_proper_fallback):
@@ -825,14 +871,15 @@ def main():
     proper_parts = {}
     proper_case_map = {}
     for p in proper:
-        nm = p["name"]
-        proper_full[nm.lower()] = p
-        for tok in re.findall(r"[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*", nm.replace("’", "'")):
+        nm = norm_en_quotes(p["name"])
+        p_clean = dict(p, name=nm, zh=clean_proper_zh(p["zh"]))
+        proper_full[nm.lower()] = p_clean
+        for tok in re.findall(r"[A-Za-zÀ-ÿ]+(?:['-][A-Za-zÀ-ÿ]+)*", nm):
             tl = tok.lower()
             if any(c.isupper() for c in tok):
                 proper_case_map.setdefault(tl, tok)
             if len(tl) >= 3 and tl not in {"the", "of", "and", "in", "on", "at", "for", "to", "new", "north", "south", "east", "west", "old", "great", "mrs", "day"}:
-                proper_parts.setdefault(tl, p)
+                proper_parts.setdefault(tl, p_clean)
 
     word_set = {x["word"] for x in stats}
 
@@ -862,8 +909,17 @@ def main():
         if skip_od:
             continue
         seen_list = list(x.get("forms_seen", {}).keys())
-        info = od.parse_word(w, seen_forms=seen_list, prefer_case=disp, strict_case=True)
+        # Renaissance 在 OALD 词头记作小写 renaissance（第一义即「文艺复兴」），展示保留大写同时正常吸收牛津全量双解
+        oald_pref = "renaissance" if w == "renaissance" else disp
+        info = od.parse_word(w, seen_forms=seen_list, prefer_case=oald_pref, strict_case=True)
         if info:
+            # 补修 OALD 社区中文译文里 Cooper 漏词（以 闻名 -> 以 Mini Cooper 闻名）
+            if w == "cooper":
+                if info.get("summary_zh"):
+                    info["summary_zh"] = info["summary_zh"].replace("以 闻名", "以 Mini Cooper 闻名")
+                for s_it in info.get("s", []):
+                    if s_it.get("zh"):
+                        s_it["zh"] = s_it["zh"].replace("以 闻名", "以 Mini Cooper 闻名")
             oald_parsed[w] = info
 
     cap_cnt = sum(1 for k, v in display_map.items() if v != k)
@@ -896,7 +952,7 @@ def main():
         p_clean = norm_en_quotes(ph["phrase"])
         item = {
             "p": p_clean,
-            "zh": t2s.convert(ph["zh"]),
+            "zh": clean_cjk_spaces(t2s.convert(ph["zh"])),
             "src": ph["source"],
             "a": ph["anchor"],
             "cnt": ph["count"],
@@ -909,7 +965,7 @@ def main():
             if ex0.get("en"):
                 ex0["en"] = norm_en_quotes(ex0["en"])
             if ex0.get("zh"):
-                ex0["zh"] = t2s.convert(ex0["zh"])
+                ex0["zh"] = clean_cjk_spaces(t2s.convert(ex0["zh"]))
             item["ex"] = [ex0]
         phrases_out.append(item)
         if ph["anchor"] in word_set:
@@ -944,20 +1000,22 @@ def main():
         if w in vocab_idx:
             v = vocab_idx[w]
             tb_ipa = v["phonetic"]
+            p_clean, z_clean = clean_tb_pos_zh(v["pos"], v["zh"], w)
             tb_obj = {
                 "src": "课本词表",
-                "pos": v["pos"],
-                "zh": t2s.convert(clean_tb_zh(v["zh"])),
+                "pos": p_clean,
+                "zh": t2s.convert(z_clean),
             }
             if v.get("en"):
                 tb_obj["en"] = clean_tb_en(v["en"])
         elif w in gloss_idx:
             g = gloss_idx[w]
             tb_ipa = g["phonetic"]
+            p_clean, z_clean = clean_tb_pos_zh(g["pos"], g["zh"], w)
             tb_obj = {
                 "src": "课文旁注",
-                "pos": g["pos"],
-                "zh": t2s.convert(g["zh"]),
+                "pos": p_clean,
+                "zh": t2s.convert(z_clean),
             }
 
         # ---- 来源 2：牛津高阶 / 专名与文化词兜底（零 ECDICT） ----
@@ -1004,15 +1062,23 @@ def main():
             zh = t2s.convert(f"{p['zh']}（来自 {p['name']}）")
             src = "课本专名"
         elif "-" in w:
-            # 复合词：用牛津高阶查各组成部分拼出清晰提示（绝不走 ECDICT）
+            # 复合词：用牛津高阶查各组成部分拼出清晰提示（先剥括号再截断，避免产生半边括号吃掉后续词段）
+            seg_gloss_extra = {
+                "e": "电子", "ed": "过去分词", "the": "定冠词", "did": "做(do过去式)",
+                "english": "英语", "zealand": "新西兰",
+            }
             part_zh = []
             for seg in w.split("-"):
-                if seg in CULTURE_WORDS:
-                    part_zh.append(f"{seg}({CONCISE_CULTURE_ZH.get(seg, CULTURE_WORDS[seg][1])[:12]})")
+                if seg in seg_gloss_extra:
+                    part_zh.append(f"{seg}({seg_gloss_extra[seg]})")
+                elif seg in CULTURE_WORDS:
+                    s_c = re.sub(r"[（(][^）)]*[）)]?", "", CONCISE_CULTURE_ZH.get(seg, CULTURE_WORDS[seg][1])).strip()[:12]
+                    part_zh.append(f"{seg}({s_c})" if s_c else seg)
                 elif seg in KNOWN_FALLBACK_ZH:
-                    part_zh.append(f"{seg}({KNOWN_FALLBACK_ZH[seg][1][:12]})")
+                    s_k = re.sub(r"[（(][^）)]*[）)]?", "", KNOWN_FALLBACK_ZH[seg][1]).strip()[:12]
+                    part_zh.append(f"{seg}({s_k})" if s_k else seg)
                 else:
-                    so = od.parse_word(seg, max_senses=1, max_brief_senses=1, max_examples=0)
+                    so = od.parse_word(seg, strict_case=False, max_senses=1, max_brief_senses=1, max_examples=0)
                     if so and so.get("summary_zh"):
                         short = re.sub(r"^[a-z./ ]+", "", so["summary_zh"]).split("；")[0].split("，")[0]
                         short = re.sub(r"[（(][^）)]*[）)]?", "", short).strip()[:14]
@@ -1027,8 +1093,8 @@ def main():
             src = "课本专名"
             fallback_proper_cnt += 1
 
-        # 统一清理中文括号
-        zh = t2s.convert(zh).replace("\\r", "").replace("\r", "")
+        # 统一清理中文空白与括号
+        zh = clean_cjk_spaces(t2s.convert(zh).replace("\\r", "").replace("\r", ""))
         if zh.count("（") > zh.count("）"):
             zh = re.sub(r"（[^）]*$", "", zh).strip("；; ")
         if zh.count("(") > zh.count(")"):
@@ -1174,12 +1240,12 @@ def main():
             if oi["s"]:
                 for s_item in oi["s"]:
                     if s_item.get("zh"):
-                        s_item["zh"] = t2s.convert(s_item["zh"])
+                        s_item["zh"] = clean_cjk_spaces(t2s.convert(s_item["zh"]))
                 shard_rec["s"] = oi["s"]
             if oi["ex"]:
                 for e_item in oi["ex"]:
                     if e_item.get("zh"):
-                        e_item["zh"] = t2s.convert(e_item["zh"])
+                        e_item["zh"] = clean_cjk_spaces(t2s.convert(e_item["zh"]))
                 shard_rec["ex"] = oi["ex"]
                 oald_ex_covered += 1
             if oi["infl"]:
@@ -1194,9 +1260,9 @@ def main():
             if oi["idm"]:
                 for im in oi["idm"]:
                     if im.get("zh"):
-                        im["zh"] = t2s.convert(im["zh"])
+                        im["zh"] = clean_cjk_spaces(t2s.convert(im["zh"]))
                     if im.get("ex") and len(im["ex"]) > 1 and im["ex"][1]:
-                        im["ex"][1] = t2s.convert(im["ex"][1])
+                        im["ex"][1] = clean_cjk_spaces(t2s.convert(im["ex"][1]))
                 shard_rec["idm"] = oi["idm"]
                 oald_idm_count += 1
             if oi["col"]:
@@ -1221,7 +1287,7 @@ def main():
 
     payload = {
         "meta": {
-            "version": "v0.41",
+            "version": "v0.42",
             "books": BOOK_ORDER,
             "wordCount": len(words_out),
             "oaldCovered": len(oald_parsed),
@@ -1238,7 +1304,7 @@ def main():
     }
 
     header = (
-        "/* 英语模块语料（v0.41 实拍视觉巡检与大小写/标点精修版）—— 由 english/tools/ 从七册上海高中英语课本 PDF 与牛津高阶英汉双解（oald.mdx）生成。\n"
+        "/* 英语模块语料（v0.42 深度全库与交互排雷版）—— 由 english/tools/ 从七册上海高中英语课本 PDF 与牛津高阶英汉双解（oald.mdx）生成。\n"
         " * 可见来源仅两项：课内（课本词表/课文旁注） + 牛津高阶英汉双解（OALD 2024.09）；专名与拼音中国文化词走课本专名表与白名单兜底。\n"
         " */\nwindow.EN_DATA = "
     )
@@ -1250,7 +1316,7 @@ def main():
     write_review_md(unknowns)
 
     # ================= 十一道自动自检 =================
-    print("\n================ v0.41 十一道自检报告 ================")
+    print("\n================ v0.42 十一道自检报告 ================")
     words_by_lk = {r["w"].lower(): r for r in words_out}
 
     # 自检 1：书后词表单词全覆盖且均带课内释义 tb
@@ -1338,7 +1404,7 @@ def main():
     must_case = {
         "shakespeare": "Shakespeare", "einstein": "Einstein", "confucius": "Confucius",
         "china": "China", "shanghai": "Shanghai", "beijing": "Beijing", "nanning": "Nanning",
-        "atlantic": "Atlantic", "pacific": "Pacific", "carraway": "Carraway",
+        "atlantic": "Atlantic", "pacific": "Pacific", "carraway": "Carraway", "renaissance": "Renaissance",
         "john": "John", "tom": "Tom", "jimmy": "Jimmy", "charles": "Charles", "james": "James",
         "thomas": "Thomas", "archimedes": "Archimedes", "dumas": "Dumas", "ernest": "Ernest",
         "mars": "Mars", "wales": "Wales", "xmas": "Xmas", "august": "August", "brazil": "Brazil",
@@ -1365,7 +1431,7 @@ def main():
 
     # 自检 9：重点词抽查
     print("[自检 9] 重点词抽查：")
-    for k in ["pace", "china", "atlantic", "pacific", "carraway", "shakespeare", "john", "advisor", "blogs", "fewer", "must-read", "pick-up", "actual", "liberty", "qingtuan"]:
+    for k in ["pace", "china", "renaissance", "cooper", "depeople", "premier", "daming", "quess", "coltan", "zealand-born", "depend", "rely", "atlantic", "shakespeare", "advisor"]:
         if k not in words_by_lk:
             continue
         r = words_by_lk[k]
@@ -1374,35 +1440,53 @@ def main():
         ts = len(sd.get("s", []))
         exn = len(sd.get("ex", []))
         print(
-            f"  {r['w']:12s} | pos={r['pos']:11s} | src={r['src']:4s} | zh={r['zh'][:22]:22s} | s={bs}/{ts} ex={exn} | tags={r['tags']}"
+            f"  {r['w']:13s} | pos={r['pos']:10s} | src={r['src']:4s} | zh={r['zh'][:26]:26s} | s={bs}/{ts} ex={exn}"
         )
 
-    # 自检 10（v0.41 新增）：全量英文字段零弯引号/弯撇号、严格大小写隔离、tb.zh 词性分号洁净、无单字母废词组
+    # 自检 10（v0.41-v0.42 深度洁净守卫）：弯引号、大小写串台、词性分号、词性括号、零宽字符、孤立引号、中文断字空格、重复义项与词组误重定向
     curly_re = re.compile(r"[‘’“”]")
+    zw_re = re.compile(r"[\u200b-\u200f\ufeff\u2002\u2003\u00a0]")
     curly_hits = []
+    zw_hits = []
     for i, p in enumerate(compact_paras):
         if curly_re.search(p["t"]):
             curly_hits.append(("para", i, p["t"][:40]))
+        if zw_re.search(p["t"]):
+            zw_hits.append(("para", i))
     for r in words_out:
         if r.get("tb") and r["tb"].get("en") and curly_re.search(r["tb"]["en"]):
             curly_hits.append(("tb.en", r["w"], r["tb"]["en"][:40]))
+        if zw_re.search(r["zh"]) or zw_re.search(r["pos"]):
+            zw_hits.append(("word", r["w"]))
         for ph in r.get("ph", []):
             if curly_re.search(ph["p"]) or curly_re.search(ph.get("en", "")):
                 curly_hits.append(("w.ph", r["w"], ph["p"]))
     for ph in phrases_out:
         if curly_re.search(ph["p"]) or curly_re.search(ph.get("en", "")):
             curly_hits.append(("ph", ph["p"], ph.get("en", "")[:30]))
+        if zw_re.search(ph["p"] + ph["zh"] + ph.get("en", "")):
+            zw_hits.append(("ph", ph["p"]))
         for e in ph.get("ex", []):
             if curly_re.search(e.get("en", "")):
                 curly_hits.append(("ph.ex", ph["p"], e["en"][:30]))
+    dup_s_hits = []
     for b in shards.values():
         for wk, sv in b.items():
+            seen_s = set()
             for s in sv.get("s", []):
+                sk = (s.get("pos", ""), s.get("en", ""))
+                if sk in seen_s:
+                    dup_s_hits.append((wk, sk[1][:30]))
+                seen_s.add(sk)
                 if curly_re.search(s.get("en", "")) or curly_re.search(s.get("cf", "")) or curly_re.search(s.get("g", "")) or curly_re.search(s.get("lb", "")):
                     curly_hits.append(("od.s", wk, s.get("en", "")[:30]))
+                if zw_re.search(s.get("en", "") + s.get("zh", "") + s.get("cf", "")):
+                    zw_hits.append(("od.s", wk))
             for e in sv.get("ex", []):
                 if curly_re.search(e.get("en", "")):
                     curly_hits.append(("od.ex", wk, e["en"][:30]))
+                if zw_re.search(e.get("en", "") + e.get("zh", "")):
+                    zw_hits.append(("od.ex", wk))
             for im in sv.get("idm", []):
                 if curly_re.search(im.get("p", "")) or curly_re.search(im.get("en", "")) or (im.get("ex") and curly_re.search(im["ex"][0])):
                     curly_hits.append(("od.idm", wk, im.get("p", "")))
@@ -1429,17 +1513,39 @@ def main():
         for r in words_out
         if r.get("tb") and re.search(r"(?:^|\s)(?:n|v|vt|vi|adj|adv|prep|conj|pron|det|num|excl|aux|phr)\s*[;；]", r["tb"]["zh"])
     ]
+    bad_pos_parens = [(r["w"], r["pos"]) for r in words_out if re.search(r"[()（）\u4e00-\u9fff]", r["pos"])]
+    unclosed_q = [(r["w"], r["zh"][:35]) for r in words_out if r["zh"].count("“") != r["zh"].count("”") or r["zh"].count("‘") != r["zh"].count("’")]
+    cjk_sp = [(r["w"], r["zh"][:40]) for r in words_out if re.search(r"[\u4e00-\u9fff] [\u4e00-\u9fff]", r["zh"])]
+    ph_by_p = {p["p"].lower(): p for p in phrases_out}
+    bad_ph_sense = []
+    for p_chk, bad_zh in [
+        ("mobile phone", "细胞"), ("in case of emergency", "冰"),
+        ("giving up", "给；交给"), ("grew up", "扩大"), ("broke down", "破，裂，碎"),
+        ("carried on", "拿；提；搬"), ("left out", "离开"),
+    ]:
+        if p_chk in ph_by_p and bad_zh in ph_by_p[p_chk]["zh"]:
+            bad_ph_sense.append((p_chk, ph_by_p[p_chk]["zh"]))
     bad_phrases = [p["p"] for p in phrases_out if p["p"].lower() in ("c a", "d a", "e g", "p m", "t shirt", "e learning", "generation z z")]
-    print(f"[自检 10] v0.41 实拍专项守卫：英文弯引号={len(curly_hits)}，大小写串台={strict_case_leaks}，tb词性错位分号={len(bad_tb_pos)}，废词组={bad_phrases}")
+    print(f"[自检 10] v0.42 深度洁净守卫：英文弯引号={len(curly_hits)}，零宽/异常空白={len(zw_hits)}，大小写串台={strict_case_leaks}，词性分号={len(bad_tb_pos)}，词性括号={len(bad_pos_parens)}，孤立引号={len(unclosed_q)}，中文断字空格={len(cjk_sp)}，重复义项={len(dup_s_hits)}，词组错义={bad_ph_sense}，废词组={bad_phrases}")
     assert not curly_hits, f"英文弯引号残留: {curly_hits[:5]}"
+    assert not zw_hits, f"零宽/异常空白残留: {zw_hits[:5]}"
     assert not strict_case_leaks, f"大小写串台: {strict_case_leaks}"
     assert not bad_tb_pos, f"tb.zh 词性错位分号: {bad_tb_pos[:5]}"
+    assert not bad_pos_parens, f"pos 残留括号/中文: {bad_pos_parens[:5]}"
+    assert not unclosed_q, f"孤立中文引号: {unclosed_q[:5]}"
+    assert not cjk_sp, f"中文断字空格: {cjk_sp[:5]}"
+    assert not dup_s_hits, f"重复义项: {dup_s_hits[:5]}"
+    assert not bad_ph_sense, f"词组误重定向: {bad_ph_sense}"
     assert not bad_phrases, f"废词组残留: {bad_phrases}"
+    assert words_by_lk["renaissance"].get("od") == 1, "Renaissance 丢失牛津条目"
+    assert "空无一人" in words_by_lk["depeople"]["zh"], "depeople 释义仍截断"
+    assert not words_by_lk["premier"]["zh"].startswith("”"), "premier 仍有孤立引号"
+    assert "Mini Cooper" in words_by_lk["cooper"]["zh"], "Cooper 仍漏 Mini Cooper"
 
     # 自检 11：体积报数
     main_mb = os.path.getsize(OUT_JS) / (1024 * 1024)
     shard_mb = total_shard_bytes / (1024 * 1024)
-    print(f"\n[统计报数 v0.41]")
+    print(f"\n[统计报数 v0.42]")
     print(f"  词表总数：{len(words_out)} 词（规范大写 {cap_cnt} 词；牛津高阶覆盖 {len(oald_parsed)} 词 = {len(oald_parsed)*100/len(words_out):.1f}%；通用兜底 {fallback_proper_cnt} 词）")
     print(f"  牛津例句覆盖：{oald_ex_covered} 词 | 官方不规则变形：{oald_infl_count} 词 | 官方 Word Family：{oald_wf_count} 词")
     print(f"  牛津习语/短语动词覆盖：{oald_idm_count} 词 | 牛津搭配提示覆盖：{oald_col_count} 词")
