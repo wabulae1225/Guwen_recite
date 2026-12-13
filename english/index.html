@@ -118,18 +118,20 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .tb-def .en-sub{font-size:13px;color:var(--ink-soft);margin-top:4px}
 
 /* 醒目暖黄模式切换条（简要 ⇄ 完整） */
-.mode-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+.mode-bar{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;
   background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:2px;
   padding:7px 11px;margin-bottom:9px;font-size:12.5px;color:var(--amber-ink)}
 .mode-bar.clickable{cursor:pointer}
 .mode-bar.clickable:hover{background:#FBECC6;border-color:var(--gold)}
 .mode-bar .mb-label{font-weight:600}
-.mode-bar .mb-btn{margin-left:auto;background:#fff;border:1px solid var(--amber-bd);border-radius:2px;
-  padding:2.5px 9px;font-size:12px;color:var(--amber-ink);font-weight:600;cursor:pointer}
+.mode-bar .mb-actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.mode-bar .mb-btn{background:#fff;border:1px solid var(--amber-bd);border-radius:2px;
+  padding:2.5px 9px;font-size:12px;color:var(--amber-ink);font-weight:600;cursor:pointer;font-family:inherit}
+.mode-bar .mb-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
 .mode-bar.clickable:hover .mb-btn{background:var(--gold);color:#fff;border-color:var(--gold)}
 
-/* 来源 2：牛津高阶分义项 */
-.oald-senses{display:flex;flex-direction:column;gap:8px}
+/* 来源 2：牛津高阶分义项（每条义项自带内嵌例句） */
+.oald-senses{display:flex;flex-direction:column;gap:9px}
 .sense-item{background:#fff;border:1px solid rgba(198,202,191,.75);border-radius:2px;padding:10px 13px}
 .sense-top{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:baseline;margin-bottom:3px}
 .sense-num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-faint);min-width:16px}
@@ -141,6 +143,11 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
   background:#EEF3F8;padding:0 4px;border-radius:2px}
 .sense-en{font-size:14px;line-height:1.58;color:var(--ink)}
 .sense-zh{font-size:14.5px;line-height:1.58;color:var(--ink-soft);margin-top:3px}
+.sense-exs{margin-top:8px;padding-left:10px;border-left:2px solid rgba(138,106,31,.45);
+  display:flex;flex-direction:column;gap:6px}
+.sense-ex{background:#FAF9F4;border-radius:0 2px 2px 0;padding:6px 9px}
+.sense-ex .ex-en{font-size:13.5px;line-height:1.55;color:var(--ink)}
+.sense-ex .ex-zh{font-size:13px;line-height:1.5;color:var(--ink-soft);margin-top:2px}
 .ai-pill{display:inline-block;font-size:10px;padding:0 4px;border-radius:2px;margin-left:5px;
   border:1px solid var(--rule);color:var(--ink-faint);background:var(--paper-card);vertical-align:middle}
 
@@ -740,8 +747,9 @@ table.irr td.v.hl{color:var(--cinnabar)}
     </div>`;
   }
 
-  function renderOaldSenses(w, odRec, fullMode, masked, toggleId){
+  function renderOaldSenses(w, odRec, fullMode, fullExMode, masked, defToggleId, exToggleId){
     const f = masked ? (t => maskTargetHtml(t, w)) : esc;
+    const fEn = masked ? (t => maskTargetHtml(t, w)) : (t => highlightTargetHtml(t, w));
     if(!w.od){
       // 中国文化 / 专名 / 复合词等非牛津词条
       if(w.tb) return ""; // 已有课内释义时不重复
@@ -762,59 +770,71 @@ table.irr td.v.hl{color:var(--cinnabar)}
     if(!allS.length){
       return w.tb ? "" : `<div class="def-block"><div class="zh">${f(w.zh)}</div></div>`;
     }
-    const briefS = allS.filter(x => x.b);
-    const briefList = briefS.length ? briefS : allS.slice(0, 3);
+
+    // 保留每条义项在 odRec.s 中的原始下标 oi，以便把例句（e.si）精确挂回对应义项下方
+    const indexedS = allS.map((s, oi) => ({ s, oi }));
+    const briefS = indexedS.filter(x => x.s.b);
+    const briefList = briefS.length ? briefS : indexedS.slice(0, 3);
     const hasMore = allS.length > briefList.length;
-    const shown = (fullMode || !hasMore) ? allS : briefList;
+    const shown = (fullMode || !hasMore) ? indexedS : briefList;
 
-    const barHtml = hasMore
-      ? `<div class="mode-bar clickable" id="${toggleId}" role="button" tabindex="0">
-           <span class="mb-label">牛津高阶双解 · 当前：${fullMode ? `完整释义（共 ${allS.length} 条）` : `简要释义（核心 ${briefList.length} / ${allS.length} 条）`}</span>
-           <span class="mb-btn">${fullMode ? `切回简要（${briefList.length} 条）` : `切换完整释义（${allS.length} 条）`}</span>
-         </div>`
-      : `<div class="mode-bar">
-           <span class="mb-label">牛津高阶双解（共 ${allS.length} 条）</span>
-         </div>`;
+    const exBySi = new Map();
+    for(const e of (odRec.ex || [])){
+      const k = (typeof e.si === "number") ? e.si : 0;
+      if(!exBySi.has(k)) exBySi.set(k, []);
+      exBySi.get(k).push(e);
+    }
 
-    const itemsHtml = shown.map((s, idx) => `<div class="sense-item">
-      <div class="sense-top">
-        <span class="sense-num">${idx + 1}.</span>
-        ${s.pos ? `<span class="sense-pos">${esc(s.pos)}</span>` : ""}
-        ${s.g ? `<span class="sense-gr">${esc(s.g)}</span>` : ""}
-        ${s.cf ? `<span class="sense-cf">${f(s.cf)}</span>` : ""}
-        ${s.lb ? `<span class="sense-lb">${esc(s.lb)}</span>` : ""}
-        ${s.cefr ? `<span class="sense-cefr">${esc(s.cefr)}</span>` : ""}
-      </div>
-      <div class="sense-en">${f(s.en)}</div>
-      ${s.zh ? `<div class="sense-zh">${f(s.zh)}${s.ai ? '<span class="ai-pill" title="词典中标注为机翻参考">机翻</span>' : ""}</div>` : ""}
-    </div>`).join("");
+    let totalExInShown = 0;
+    let briefExInShown = 0;
+    for(const { oi } of shown){
+      const list = exBySi.get(oi) || [];
+      totalExInShown += list.length;
+      briefExInShown += Math.min(1, list.length);
+    }
+    const hasMoreEx = totalExInShown > briefExInShown;
+
+    const statusTxt = hasMore
+      ? `牛津高阶双解 · ${fullMode ? `完整释义（共 ${allS.length} 条）` : `简要释义（核心 ${briefList.length} / ${allS.length} 条）`}`
+      : `牛津高阶双解（共 ${allS.length} 条）`;
+
+    const actions = [];
+    if(hasMore){
+      actions.push(`<button type="button" class="mb-btn" id="${defToggleId}">${fullMode ? `切回简要释义（${briefList.length} 条）` : `切换完整释义（${allS.length} 条）`}</button>`);
+    }
+    if(hasMoreEx){
+      actions.push(`<button type="button" class="mb-btn" id="${exToggleId}">${fullExMode ? `例句精简（每义 1 句）` : `例句完整（共 ${totalExInShown} 句）`}</button>`);
+    }
+    const barHtml = `<div class="mode-bar">
+      <span class="mb-label">${statusTxt}</span>
+      ${actions.length ? `<span class="mb-actions">${actions.join("")}</span>` : ""}
+    </div>`;
+
+    const itemsHtml = shown.map(({ s, oi }, idx) => {
+      const sExAll = exBySi.get(oi) || [];
+      const sExShown = (fullExMode || sExAll.length <= 1) ? sExAll : sExAll.slice(0, 1);
+      const exHtml = sExShown.length
+        ? `<div class="sense-exs">` + sExShown.map(e => `<div class="sense-ex">
+            <div class="ex-en">${fEn(e.en)}</div>
+            ${e.zh ? `<div class="ex-zh">${f(e.zh)}${e.ai ? '<span class="ai-pill" title="词典中标注为机翻参考">机翻</span>' : ""}</div>` : ""}
+          </div>`).join("") + `</div>`
+        : "";
+      return `<div class="sense-item">
+        <div class="sense-top">
+          <span class="sense-num">${idx + 1}.</span>
+          ${s.pos ? `<span class="sense-pos">${esc(s.pos)}</span>` : ""}
+          ${s.g ? `<span class="sense-gr">${esc(s.g)}</span>` : ""}
+          ${s.cf ? `<span class="sense-cf">${f(s.cf)}</span>` : ""}
+          ${s.lb ? `<span class="sense-lb">${esc(s.lb)}</span>` : ""}
+          ${s.cefr ? `<span class="sense-cefr">${esc(s.cefr)}</span>` : ""}
+        </div>
+        <div class="sense-en">${f(s.en)}</div>
+        ${s.zh ? `<div class="sense-zh">${f(s.zh)}${s.ai ? '<span class="ai-pill" title="词典中标注为机翻参考">机翻</span>' : ""}</div>` : ""}
+        ${exHtml}
+      </div>`;
+    }).join("");
 
     return `<div class="oald-def-wrap">${barHtml}<div class="oald-senses">${itemsHtml}</div></div>`;
-  }
-
-  function renderOaldExamples(w, odRec, fullExMode, masked, toggleId){
-    if(!w.od || !odRec) return "";
-    const allEx = odRec.ex || [];
-    if(!allEx.length) return "";
-    const briefN = Math.min(3, allEx.length);
-    const hasMore = allEx.length > briefN;
-    const shown = (fullExMode || !hasMore) ? allEx : allEx.slice(0, briefN);
-    const fEn = masked ? (t => maskTargetHtml(t, w)) : (t => highlightTargetHtml(t, w));
-    const fZh = masked ? (t => maskTargetHtml(t, w)) : esc;
-
-    const barHtml = hasMore
-      ? `<div class="mode-bar clickable" id="${toggleId}" role="button" tabindex="0">
-           <span class="mb-label">牛津双语例句${masked ? "（已挖空）" : ""} · 当前：${fullExMode ? `例句完整（共 ${allEx.length} 句）` : `例句精简（${briefN} / ${allEx.length} 句）`}</span>
-           <span class="mb-btn">${fullExMode ? `切回精简（${briefN} 句）` : `切换完整例句（${allEx.length} 句）`}</span>
-         </div>`
-      : `<div class="sec-title">牛津双语例句${masked ? "（已挖空）" : ""}<span class="badge">共 ${allEx.length} 句</span></div>`;
-
-    const listHtml = shown.map(e => `<div class="ex-item">
-      <div class="ex-en">${fEn(e.en)}</div>
-      ${e.zh ? `<div class="ex-zh">${fZh(e.zh)}${e.ai ? '<span class="ai-pill" title="词典中标注为机翻参考">机翻</span>' : ""}</div>` : ""}
-    </div>`).join("");
-
-    return `<div class="sec">${barHtml}<div class="ex-list">${listHtml}</div></div>`;
   }
 
   function renderFormsAndFamily(w, odRec){
@@ -1051,11 +1071,10 @@ table.irr td.v.hl{color:var(--cinnabar)}
           ${renderPhoneticsRow(w, "wp")}
           ${renderTagsRow(w, true)}
           ${renderTextbookDef(w, false)}
-          ${renderOaldSenses(w, odRec, wordDefFull, false, "w-def-toggle")}
+          ${renderOaldSenses(w, odRec, wordDefFull, wordExFull, false, "w-def-toggle", "w-ex-toggle")}
           ${renderFormsAndFamily(w, odRec)}
           ${renderPhrasesIdiomsCol(w, odRec, false)}
           ${renderTextbookParas(w, false, "wp")}
-          ${renderOaldExamples(w, odRec, wordExFull, false, "w-ex-toggle")}
           ${unitsTxt ? `<div class="src-note" style="margin-top:14px">课本单元分布：${esc(unitsTxt)}</div>` : ""}
         </div>
         <div class="nav-row">
@@ -1457,10 +1476,9 @@ table.irr td.v.hl{color:var(--cinnabar)}
         </div>
 
         ${renderTextbookDef(w, true)}
-        ${renderOaldSenses(w, odRec, spellDefFull, true, "s-def-toggle")}
+        ${renderOaldSenses(w, odRec, spellDefFull, spellExFull, true, "s-def-toggle", "s-ex-toggle")}
         ${renderPhrasesIdiomsCol(w, odRec, true)}
         ${renderTextbookParas(w, true, "sp")}
-        ${renderOaldExamples(w, odRec, spellExFull, true, "s-ex-toggle")}
       </div>`;
 
       bindCardExtras(stage, w, "sp");
@@ -1504,11 +1522,10 @@ table.irr td.v.hl{color:var(--cinnabar)}
       ${renderPhoneticsRow(w, "sr")}
       ${renderTagsRow(w, true)}
       ${renderTextbookDef(w, false)}
-      ${renderOaldSenses(w, odRec, spellDefFull, false, "sr-def-toggle")}
+      ${renderOaldSenses(w, odRec, spellDefFull, spellExFull, false, "sr-def-toggle", "sr-ex-toggle")}
       ${renderFormsAndFamily(w, odRec)}
       ${renderPhrasesIdiomsCol(w, odRec, false)}
       ${renderTextbookParas(w, false, "sr")}
-      ${renderOaldExamples(w, odRec, spellExFull, false, "sr-ex-toggle")}
       ${unitsTxt ? `<div class="src-note" style="margin-top:14px">课本单元分布：${esc(unitsTxt)}</div>` : ""}
       <div class="next-bar">
         <span style="font-size:12.5px;color:var(--ink-faint)">第 ${spellPos + 1} / ${spellQueue.length} 词 · 按回车也可切换</span>
