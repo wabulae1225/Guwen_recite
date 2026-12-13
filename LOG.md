@@ -69,7 +69,7 @@ commit message 从 v0.2 起带版本号，代码改动和日志条目对得上�
 | v0.38.1 | 12-13 | 使用者反馈 + AI 定位修复 | **修 PWA 缓存错配导致老用户看不到牛津释义**：旧 `sw.js` 导航走网络、静态资源走缓存，导致新版 `index.html` 配上了旧 `v0.36` 的 `data.js`（无 `w.od` 字段）；给 `data.js` 与 `oald/*.js` 加 `?v=0.38.1` 穿透旧缓存、收紧 `sw.js` 仅读当前版本缓存并升至 `v9`、补版本错配自检条与分片失败重试 | 见该节 |
 | v0.38.2 | 12-13 | 使用者反馈 + AI 立即改版 | **牛津例句改为内嵌在每条对应释义正下方**：按例句已有 `si` 索引精确挂回对应义项下（默认每义 1 句精简、点暖黄条「例句完整」在各义项内原地展开该义全部例句），移除底部例句堆积区；`sw.js` 升 `v10` | 见该节 |
 | v0.39 | 12-13 | 使用者要求全面自查 + AI 深度排雷精修 | **英语全栈自查与 9 处真 bug 修复**：救回 `depend`/`deprive`/`rid`/`behalf` 等 12 个短语动词/习语型真英语词、清零 39 处 `vfr`/`infl` 中英粘连、词组死锚点由 125 降至 6（99.5% 可跳词卡）、剔除 4 个不规则动词误判并校准 `tear`/`slide` 等动词义、修 131 条课本英释连句、清 `a→As`/`i→Is` 与 2 处 PDF 碎片、增「含牛津词族」筛选与文案精修 | `5dab18a` |
-| v0.40 | 12-13 | 使用者指正人名未大写 + 启动第二轮深度自查精修 | **英语第二轮深度排雷与架构精修（11 项根因级修复）**：732 个人名/地名/国家/国籍/月份/星期/缩写与代词 `I` 规范大写；修复 ECDICT 归原形误切 20+ 专名（`Archimedes`/`Charles`/`Dumas`/`Ernest`/`James`/`Mars`/`Nanning`/`Wales`/`Xmas` 等）与注脚数字切掉首字母（`5Maggie→aggie`/`4Kelvin→elvin`/`8dying→ying`）；纠偏 38 组牛津双大小写同形词误配（`John` 不再显示厕所、`Tom` 不再显示公猫、`China` 先显中国、`Shanghai` 不再显示诓骗、`do`/`an`/`am`/`Ms`/`ID` 归正）；恢复 235 条 Extra Examples 中文译文；剥离词缀/带点缩写捆绑与 54 处复合词性逗号、清除 `div.collapse` 漏中文与 `<br>` 粘连；救回 `must-read`/`pick-up` 与重音词 `café`/`Málaga`/`Lumière`/`Musée`；修正 v0.39 `tb.en` 误插分号并清 `tb.zh`/`tb.en` 乱码音标；通用专名兜底 62→0、不规则动词误判 160→145 净清零；拼写与检索全面大小写兼容并增专名大小写温馨提醒 | 见该节 |
+| v0.40 | 12-13 | 使用者指正人名未大写 + 启动第二轮深度自查精修 | **英语第二轮深度排雷与架构精修（11 项根因级修复）**：732 个人名/地名/国家/国籍/月份/星期/缩写与代词 `I` 规范大写；修复 ECDICT 归原形误切 20+ 专名（`Archimedes`/`Charles`/`Dumas`/`Ernest`/`James`/`Mars`/`Nanning`/`Wales`/`Xmas` 等）与注脚数字切掉首字母（`5Maggie→aggie`/`4Kelvin→elvin`/`8dying→ying`）；纠偏 38 组牛津双大小写同形词误配（`John` 不再显示厕所、`Tom` 不再显示公猫、`China` 先显中国、`Shanghai` 不再显示诓骗、`do`/`an`/`am`/`Ms`/`ID` 归正）；恢复 235 条 Extra Examples 中文译文；剥离词缀/带点缩写捆绑与 54 处复合词性逗号、清除 `div.collapse` 漏中文与 `<br>` 粘连；救回 `must-read`/`pick-up` 与重音词 `café`/`Málaga`/`Lumière`/`Musée`；修正 v0.39 `tb.en` 误插分号并清 `tb.zh`/`tb.en` 乱码音标；通用专名兜底 62→0、不规则动词误判 160→145 净清零；拼写与检索全面大小写兼容并增专名大小写温馨提醒 | `4a63e83` |
 
 
 ---
@@ -3183,10 +3183,19 @@ AI 编写专项全库审计脚本，逐条扫描 5,710 词、26 个牛津分片�
 
 - **`build.py` 十道自动自检全过**：书后词表 1,440 词 0 漏收、零第三方可见源、0 繁体、0 粘连（`vfr=0, infl=0`）、0 精简无例句、**缺译例句 0**、**英释含中文 0**、**词性残逗号 0**、**tb 乱码音标 0**、**通用专名兜底 0**、**732 词规范大小写与同形词纠偏全过**；
 - **全量 5,701 词 × 26 分片拼写双模式零露底扫描**：**0 露底 / 5,701**；
-- **Playwright 桌面 + 移动 390px + 本地 `file://` 全测**：验证 22 个核心修复词条（`Shakespeare`/`John`/`Tom`/`China`/`Shanghai`/`Charles`/`Archimedes`/`Dumas`/`Mars`/`Nanning`/`Ms`/`ID`/`do`/`an`/`am`/`actual` 展开 Extra Examples/`must-read`/`pick-up`/`alone`/`abandon`/`graduate`/`café`）、`S` + `人名` 筛选、拼写专名大写提示/小写判对+大小写提醒/错题本大写显示/Word Family 筛选、145 不规则动词、移动端 390px 零溢出与本地 `file://` 直开，**控制台/页面报错 0**。
+- **Playwright 桌面 + 移动 390px + 本地 `file://` 全测**：验证 22 个核心修复词条（`Shakespeare`/`John`/`Tom`/`China`/`Shanghai`/`Charles`/`Archimedes`/`Dumas`/`Mars`/`Nanning`/`Ms`/`ID`/`do`/`an`/`am`/`actual` 展开 Extra Examples/`must-read`/`pick-up`/`alone`/`abandon`/`graduate`/`café`）、`S` + `人名` 筛选、拼写专名大写提示/小写判对+大小写提醒/错题本大写显示/Word Family 筛选、145 不规则动词、移动端 390px 零溢出与本地 `file://` 直开，**控制台/页面报错 0**；
+- **GitHub Pages 线上实测**（commit `4a63e83`，Actions `Deploy to GitHub Pages` run `49094913162` 耗时 38s 成功）：
+  - `english/index.html` 确认加载 `data.js?v=0.40`（`ASSET_VER = "0.40"`、`EXPECT_DATA_VER = "v0.40"`）；
+  - `english/data.js?v=0.40`（4.24 MB）与 `english/oald/s.js?v=0.40`（26 分片合计 10.05 MB）均返回 `HTTP/2 200`；
+  - `sw.js` 确认升级至 `v12` 并预缓存 `./english/data.js?v=0.40`。
 
+## 四、踩坑与架构经验（留给后续接手者）
 
-
-
-
-
+1. **重建语料务必走全链路**：`body.json` 更新后必须按顺序重跑 `count.py → phrases.py → build.py`。此前 `word_stats.json` 比 `body.json` 旧了 7 分钟，导致已删掉的 PDF 艺术字碎片与 15 个假不规则动词一直残留到 v0.39。
+2. **正则防粘连数字必须带字母负向后行断言**：`(?<![0-9])[A-Za-z]+` 遇 `5Maggie`/`4Kelvin`/`8dying` 时，不会跳过整词，而是直接跳过紧贴数字的首字母并匹配出 `aggie`/`elvin`/`ying`。正确做法是先对 `(?<![A-Za-zÀ-ÿ0-9])(\d+)(?!(?:st|nd|rd|th)\b)([A-Za-zÀ-ÿ]{3,})` 插空格拆开，再用 `(?<![0-9A-Za-zÀ-ÿ])[A-Za-zÀ-ÿ]+` 抽词。
+3. **OALD MDX 单条 HTML 的四个陷阱**：
+   - `h1.headword` 带音节中点（`Af·ri·ca`、`Chi·na`），做大小写对比前必须先去 `·` 和尾编号；
+   - 一条 MDX 记录常捆绑多个 `<div class="entry">`，且生僻小写同形词（`john`=厕所、`tom`=公猫、`mali`=园丁）、词缀（`-an`/`i-`）、带点缩写（`do.`/`in.`/`no.`）可能排在常用词或专名前面，必须按 `prefer_case`/`strict_case` 过滤重排；
+   - 主例句 `<span class="x">` 把 `<xt><chn>` 放在内部，而 Extra Examples `<span class="unx">` 把 `<undt><chn>` 放在父 `<li>` 同级；
+   - `<span class="def">` 内部可能嵌 `<div class="collapse">` 文化小框（含 `<unboxx><chn>`）与 `<br>`，抽取英文定义时必须排除 `collapse`/`unboxx`/`chn` 并把 `<br>` 转为空格。
+4. **规范展示大小写与内部小写键分离**：`data.js` 的 `w.w` 存规范展示写法（`Shakespeare`、`China`、`I`、`UNESCO`、`T-shirt`），`oald/*.js` 的键、前端 `wordIndex`/`w._k`/`wrongMap` 统一用 `.toLowerCase()`，既让所有 UI/提示/对照/朗读（如 `USA`/`ID`/`TV` 按字母拼读）自然正确，又 100% 兼容老用户浏览器里已存的小写错题本。
