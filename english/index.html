@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#9E2B25">
 <link rel="icon" href="../icons/icon-192.png">
 <script src="../pwa.js" defer></script>
-<script src="data.js"></script>
+<script src="data.js?v=0.38.1"></script>
 
 <style>
 :root{
@@ -483,9 +483,28 @@ table.irr td.v.hl{color:var(--cinnabar)}
     return;
   }
 
+  const ASSET_VER = "0.38.1";
   window.EN_OALD = window.EN_OALD || {};
   const shardWaiters = {};
   const shardFailed = {};
+
+  // 若旧版 Service Worker 缓存了旧版 data.js（不含牛津分片标记），给醒目提示并允许一键强刷
+  if(!DATA.meta || DATA.meta.version !== "v0.38"){
+    const warn = document.createElement("div");
+    warn.className = "mode-bar clickable";
+    warn.style.marginBottom = "12px";
+    warn.innerHTML = `<span class="mb-label">检测到浏览器缓存了旧版词库（${esc((DATA.meta && DATA.meta.version) || "旧版")}），因此暂时未显示牛津双解。</span><span class="mb-btn">点此刷新加载牛津版</span>`;
+    warn.onclick = () => {
+      if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+        navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.update()))).finally(() => location.reload());
+      } else {
+        location.reload();
+      }
+    };
+    const wrap = document.querySelector(".wrap");
+    const tabs = document.getElementById("tabs");
+    if(wrap && tabs) wrap.insertBefore(warn, tabs);
+  }
 
   function getBucket(word){
     const c = (word || "a")[0].toLowerCase();
@@ -494,25 +513,24 @@ table.irr td.v.hl{color:var(--cinnabar)}
 
   /**
    * 按首字母按需加载牛津分片（english/oald/a.js .. z.js）。
-   * 采用 <script> 标签加载，同时支持 GitHub Pages 线上 PWA 与本地双击 file:// 打开。
+   * 采用 <script> 标签加载并带版本参数，同时支持 GitHub Pages 线上 PWA 与本地双击 file:// 打开。
    */
-  function ensureOaldShard(word, onReady){
+  function ensureOaldShard(word, onReady, forceRetry){
     const b = getBucket(word);
     if(window.EN_OALD[b]){
-      if(onReady) onReady();
       return true;
     }
-    if(shardFailed[b]){
-      if(onReady) onReady();
-      return true;
+    if(shardFailed[b] && !forceRetry){
+      return false;
     }
+    if(forceRetry) delete shardFailed[b];
     if(!shardWaiters[b]){
       shardWaiters[b] = [];
       const sc = document.createElement("script");
-      sc.src = "oald/" + b + ".js";
+      sc.src = "oald/" + b + ".js?v=" + ASSET_VER + (forceRetry ? "&t=" + Date.now() : "");
       sc.async = true;
       const done = (ok) => {
-        if(!ok) shardFailed[b] = true;
+        if(!ok || !window.EN_OALD[b]) shardFailed[b] = true;
         const cbs = shardWaiters[b] || [];
         delete shardWaiters[b];
         cbs.forEach(fn => { try{ fn(); }catch(e){} });
@@ -734,6 +752,10 @@ table.irr td.v.hl{color:var(--cinnabar)}
       </div>`;
     }
     if(!odRec){
+      const b = getBucket(w.w);
+      if(shardFailed[b]){
+        return `<div class="loading-note">牛津高阶双解分片（<code>oald/${esc(b)}.js</code>）暂未加载成功（可能是离线或网络波动）。<button class="linkbtn" data-retry-shard="${esc(w.w)}">点击重试</button></div>`;
+      }
       return `<div class="loading-note">正在加载牛津高阶双解分片…</div>`;
     }
     const allS = odRec.s || [];
@@ -925,6 +947,16 @@ table.irr td.v.hl{color:var(--cinnabar)}
     if(bUs) bUs.onclick = () => speakWord(w.w, "en-US");
     stage.querySelectorAll("[data-jump]").forEach(el => {
       el.onclick = () => jumpToWord(el.dataset.jump);
+    });
+    stage.querySelectorAll("[data-retry-shard]").forEach(btn => {
+      btn.onclick = () => {
+        ensureOaldShard(btn.dataset.retryShard, () => {
+          if(activeTab === "words") renderWords();
+          else if(activeTab === "spell") renderSpell();
+        }, true);
+        if(activeTab === "words") renderWords();
+        else if(activeTab === "spell") renderSpell();
+      };
     });
     stage.querySelectorAll(`button[data-ptoggle="${prefix}"]`).forEach(btn => {
       btn.onclick = () => {

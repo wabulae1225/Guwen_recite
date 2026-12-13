@@ -9,7 +9,7 @@
    **改完代码要把 VERSION 加一**，否则浏览器可能还在用旧缓存。
    ============================================================ */
 
-const VERSION = "v8";   /* v0.38：英语全面接入牛津高阶英汉双解（26 字母分片按需缓存） */
+const VERSION = "v9";   /* v0.38.1：修复旧缓存 data.js 与新版 index.html 错配导致不显示牛津释义的问题 */
 const CACHE = "xkfx-" + VERSION;
 
 /* 装机时就抓下来的东西。路径全用相对的——
@@ -29,7 +29,7 @@ const PRECACHE = [
   "./math/index.html",
   "./math/engine.js",
   "./english/index.html",
-  "./english/data.js",
+  "./english/data.js?v=0.38.1",
 
   /* 公式排版：KaTeX 本体 + mhchem（化学式）+ 全部字体。
      字体一起预缓存是为了断网时也能排版——20 个 woff2 合计约 254 KB。 */
@@ -109,12 +109,13 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  /* 其余静态资源：缓存优先（秒开），同时后台拉一份新的存起来，下次就是新的 */
+  /* 其余静态资源：仅从当前版本缓存读取（避免跨版本混用旧 data.js），未命中走网络并写入缓存 */
   e.respondWith((async () => {
-    const hit = await caches.match(req);
+    const c = await caches.open(CACHE);
+    const hit = await c.match(req);
     const net = fetch(req).then(res => {
       if(res && res.ok){
-        caches.open(CACHE).then(c => c.put(req, res.clone()));
+        c.put(req, res.clone());
       }
       return res;
     }).catch(() => null);
