@@ -448,51 +448,61 @@ class OALDDict:
                             if pn:
                                 us_ipa = pn.get_text()
 
-                # 官方 Inflections（如 stimulus -> plural stimuli /ˈstɪmjəlaɪ/）
+                # 官方 Inflections（如 stimulus -> plural stimuli /ˈstɪmjəlaɪ/，排除中文 labelx 防止中英粘连）
                 for inf_div in webtop.find_all("div", "inflections"):
-                    # 格式化紧凑可读文本：去掉重复的美音（若英美相同）
-                    parts = []
                     for inf_f in inf_div.find_all("span", "inflected_form"):
-                        tok = inf_f.get_text().lower()
+                        tok = inf_f.get_text(exclude_tags=("labelx",)).lower()
                         if tok:
                             infl_tokens.add(tok)
-                    # 提取简洁描述（保留标签、词形与单个英音）
-                    raw_inf = inf_div.get_text(exclude_cls=("phons_n_am",)).strip("() ")
+                    raw_inf = inf_div.get_text(exclude_cls=("phons_n_am",), exclude_tags=("labelx",)).strip("() ")
                     if raw_inf and raw_inf not in infl_texts:
                         infl_texts.append(raw_inf)
 
-                # 官方 Verb Forms（仅取第一个动词条目的完整五态）
+                # 官方 Verb Forms（仅取第一个动词条目的完整五态；剔除地区标签防止混入词形，并合并同态变体如 dived / dove）
                 if not verb_forms_rich:
                     vf_box = webtop.find("span", attr=("unbox", "verbforms"))
                     if vf_box:
+                        vfr_by_lab = {}
+                        lab_order = []
+                        lab_map = {
+                            "root": ("原形", None),
+                            "thirdps": ("三单", "3"),
+                            "past": ("过去式", "p"),
+                            "pastpart": ("过去分词", "d"),
+                            "prespart": ("现在分词", "i"),
+                        }
                         for tr in vf_box.find_all("tr", "verb_form"):
                             f_attr = tr.attrs.get("form", "")
+                            if f_attr not in lab_map:
+                                continue
                             td_f = tr.find("td", "verb_form")
                             td_p = tr.find("td", "verb_phons")
                             if not td_f:
                                 continue
-                            form_word = td_f.get_text(exclude_cls=("vf_prefix",)).strip()
+                            form_word = td_f.get_text(exclude_cls=("vf_prefix", "labels", "geo"), exclude_tags=("labelx",)).strip()
+                            form_word = re.sub(r"\([^)]*\)", "", form_word).strip(" ,;/")
                             br_p = td_p.find("div", "phons_br") if td_p else None
                             f_ipa = br_p.find("span", "phon").get_text() if (br_p and br_p.find("span", "phon")) else ""
-                            if not form_word:
+                            if not form_word or not re.search(r"[A-Za-z]", form_word):
                                 continue
-                            # 拆分可能的多变体如 "got, gotten" 或 "learnt / learned"
                             for tok in re.split(r"[/,;]+", form_word):
-                                tl = tok.strip().lower()
+                                tl = tok.strip().lower().replace("’", "'")
                                 if tl and re.match(r"^[a-z'-]+$", tl):
                                     infl_tokens.add(tl)
-                            lab_map = {
-                                "root": ("原形", None),
-                                "thirdps": ("三单", "3"),
-                                "past": ("过去式", "p"),
-                                "pastpart": ("过去分词", "d"),
-                                "prespart": ("现在分词", "i"),
-                            }
-                            if f_attr in lab_map:
-                                lab_zh, ex_k = lab_map[f_attr]
-                                if ex_k and ex_k not in verb_forms:
+                            lab_zh, ex_k = lab_map[f_attr]
+                            if ex_k:
+                                if ex_k not in verb_forms:
                                     verb_forms[ex_k] = form_word
-                                verb_forms_rich.append({"lab": lab_zh, "w": form_word, "ipa": f_ipa})
+                                elif form_word.lower() not in [x.strip().lower() for x in verb_forms[ex_k].split("/")]:
+                                    verb_forms[ex_k] = verb_forms[ex_k] + " / " + form_word
+                            if lab_zh not in vfr_by_lab:
+                                vfr_by_lab[lab_zh] = {"lab": lab_zh, "w": form_word, "ipa": f_ipa}
+                                lab_order.append(lab_zh)
+                            else:
+                                cur_ws = [x.strip().lower() for x in vfr_by_lab[lab_zh]["w"].split("/")]
+                                if form_word.lower() not in cur_ws:
+                                    vfr_by_lab[lab_zh]["w"] += " / " + form_word
+                        verb_forms_rich = [vfr_by_lab[k] for k in lab_order]
 
             # 官方 Word Family（不猜测，只取牛津原生词族）
             for wf_box in ent.find_all("span", attr=("unbox", "wordfamily")):
@@ -514,11 +524,10 @@ class OALDDict:
             for ch in ent.children:
                 if ch.tag == "ol" and (ch.has_class("senses_multiple") or ch.has_class("sense_single")):
                     for li in ch.find_all("li", "sense"):
-                        # 跳过纯交叉引用无释义的空 sense
                         d_el = li.find("span", "def")
                         if not d_el:
                             continue
-                        en_def = d_el.get_text()
+                        en_def = d_el.get_text(exclude_tags=("labelx",))
                         if not en_def:
                             continue
                         deft = li.find("deft")
@@ -536,7 +545,6 @@ class OALDDict:
                         # 收集该义项下的主例句 + Extra Examples
                         s_examples = []
                         for ul in li.find_all("ul", "examples"):
-                            # 避免收集嵌套 unbox 里的非例句，只认 span.x / span.unx
                             for sp in ul.find_all("span"):
                                 is_x = sp.has_class("x")
                                 is_unx = sp.has_class("unx")
@@ -546,7 +554,7 @@ class OALDDict:
                                 chn = xt.find("chn") if xt else None
                                 xzh = _clean_zh(chn.get_text()) if chn else ""
                                 is_ai = bool(chn and chn.find("ai"))
-                                xen = sp.get_text(exclude_tags=("xt", "unxt", "a"))
+                                xen = sp.get_text(exclude_tags=("xt", "unxt", "a", "labelx"))
                                 if xen and len(xen) >= 12:
                                     s_examples.append({
                                         "en": xen,
@@ -563,12 +571,12 @@ class OALDDict:
                             cur_cat = ""
                             for cch in body_sp.children:
                                 if cch.tag == "span" and cch.has_class("unbox"):
-                                    cur_cat = cch.get_text()
+                                    cur_cat = cch.get_text(exclude_tags=("labelx",))
                                 elif cch.tag == "ul" and cch.has_class("collocs_list"):
                                     items = [
-                                        cli.get_text()
+                                        cli.get_text(exclude_tags=("labelx",))
                                         for cli in cch.find_all("li")
-                                        if cli.get_text() and cli.get_text() not in ("…", "...")
+                                        if cli.get_text(exclude_tags=("labelx",)) and cli.get_text(exclude_tags=("labelx",)) not in ("…", "...")
                                     ]
                                     if items and cur_cat and cur_cat not in col_seen and len(collocations) < 4:
                                         col_seen.add(cur_cat)
@@ -576,8 +584,8 @@ class OALDDict:
 
                         sd = {
                             "pos": pos_raw,
-                            "g": gr_el.get_text() if gr_el else "",
-                            "cf": cf_el.get_text() if cf_el else "",
+                            "g": gr_el.get_text(exclude_tags=("labelx",)) if gr_el else "",
+                            "cf": cf_el.get_text(exclude_tags=("labelx",)) if cf_el else "",
                             "lb": lb_el.get_text(exclude_tags=("labelx",)) if lb_el else "",
                             "cefr": s_cefr,
                             "en": en_def,
@@ -598,7 +606,7 @@ class OALDDict:
                     idm_el = ig.find("span", "idm")
                     if not idm_el:
                         continue
-                    idm_txt = idm_el.get_text()
+                    idm_txt = idm_el.get_text(exclude_tags=("labelx",))
                     if not idm_txt or idm_txt.lower() in idm_seen:
                         continue
                     s0 = ig.find("li", "sense")
@@ -607,18 +615,17 @@ class OALDDict:
                     d0 = s0.find("span", "def")
                     deft0 = s0.find("deft")
                     z0 = deft0.find("chn") if deft0 else None
-                    en0 = d0.get_text() if d0 else ""
+                    en0 = d0.get_text(exclude_tags=("labelx",)) if d0 else ""
                     zh0 = _clean_zh(z0.get_text()) if z0 else ""
                     if not en0 and not zh0:
                         continue
                     idm_seen.add(idm_txt.lower())
                     rec_idm = {"p": idm_txt, "en": en0[:180], "zh": zh0[:120], "k": "idiom"}
-                    # 取 1 条习语例句
                     x0 = s0.find("span", "x")
                     if x0:
                         xt0 = x0.find("xt")
                         xzh0 = _clean_zh(xt0.find("chn").get_text()) if (xt0 and xt0.find("chn")) else ""
-                        xen0 = x0.get_text(exclude_tags=("xt", "a"))
+                        xen0 = x0.get_text(exclude_tags=("xt", "a", "labelx"))
                         if xen0:
                             rec_idm["ex"] = [xen0, xzh0]
                     idioms.append(rec_idm)
@@ -627,7 +634,7 @@ class OALDDict:
             pv_aside = ent.find("aside", "phrasal_verb_links")
             if pv_aside and len(pv_names) < 4:
                 for xh in pv_aside.find_all("span", "xh"):
-                    pv_t = xh.get_text().strip()
+                    pv_t = xh.get_text(exclude_tags=("labelx",)).strip()
                     if pv_t and pv_t.lower() not in idm_seen and pv_t not in pv_names:
                         pv_names.append(pv_t)
                         if len(pv_names) >= 4:
@@ -642,6 +649,29 @@ class OALDDict:
                     rec_pv["ex"] = [pv_info["ex"]["en"], pv_info["ex"]["zh"]]
                 idioms.append(rec_pv)
 
+        # 特殊兜底：对于 depend / deprive / rid / behalf / afar / fend / nutshell 这类在牛津里
+        # 只靠短语动词（depend on, deprive of）或习语（on behalf of, from afar, in a nutshell）释义的词，
+        # 自动把它的短语动词与习语提炼成主义项，绝不让它们变成空释义！
+        if not entries_senses and idioms:
+            synth = []
+            for im in idioms[:4]:
+                ex_list = []
+                if im.get("ex") and im["ex"][0]:
+                    ex_list.append({"en": im["ex"][0], "zh": im["ex"][1], "ai": 0, "extra": 0})
+                synth.append({
+                    "pos": pos_list[0] if pos_list else ("phr. v." if im.get("k") == "pv" else "idiom"),
+                    "g": "",
+                    "cf": im["p"],
+                    "lb": "",
+                    "cefr": "",
+                    "en": im["en"],
+                    "zh": im["zh"],
+                    "ai": 0,
+                    "_exs": ex_list,
+                })
+            if synth:
+                entries_senses.append((synth[0]["pos"], synth))
+
         # 均衡裁剪义项：总上限 max_senses (15)，精简核心 <= max_brief_senses (6)
         kept_senses = []
         if entries_senses:
@@ -650,8 +680,6 @@ class OALDDict:
                 for _, s_list in entries_senses:
                     kept_senses.extend(s_list)
             else:
-                # 多词性时先为每个词性保底分配（至少 2 条），余量按比例给靠前词性
-                n_pos = len(entries_senses)
                 quotas = [min(len(s), 2) for _, s in entries_senses]
                 rem = max_senses - sum(quotas)
                 for idx_p, (_, s_list) in enumerate(entries_senses):
@@ -664,7 +692,6 @@ class OALDDict:
                     kept_senses.extend(s_list[:q])
 
         # 标记精简模式展示哪些义项：每个词性取 2~3 条，总计不超过 max_brief_senses (6)
-        # 若单词性且有 4+ 条，取前 3 条（让精简/完整切换有清晰层次）
         pos_seen_cnt = {}
         n_pos_kept = len({s["pos"] for s in kept_senses})
         per_pos_cap = 3 if n_pos_kept == 1 else (3 if n_pos_kept == 2 else 2)
@@ -676,6 +703,13 @@ class OALDDict:
                 s["b"] = 1
                 pos_seen_cnt[pk] = c + 1
                 brief_cnt += 1
+
+        # 若整词有例句，但精简义项恰好都无例句（如 anyhow/arcade/ms），把第一条带例句的义项也标为精简核心
+        if kept_senses and not any(s.get("b") and s["_exs"] for s in kept_senses):
+            for s in kept_senses:
+                if s["_exs"]:
+                    s["b"] = 1
+                    break
 
         # 例句精选：总上限 max_examples (10)，先保证每个义项至少 1 句，再补足到 10 句；人工译文优先
         def ex_rank(e):

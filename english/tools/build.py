@@ -48,16 +48,23 @@ EX_LABELS = {
 }
 
 # 明确不是不规则动词的误判词
-NOT_IRREGULAR = {"commercialized", "daydream", "honey", "bound"}
+NOT_IRREGULAR = {"commercialized", "daydream", "honey", "bound", "carter", "details", "ok", "grave"}
 
-# 牛津未收但课本反复出现的专名、地名、文化词与少量派生/缩写词的干净中文兜底（绝不回退 ECDICT 脏释义）
+# 牛津未收（或纯交叉引用）的课本专名、地名、省区、文化词与少量派生/缩写词的干净中文兜底（绝不回退 ECDICT 脏释义）
 KNOWN_FALLBACK_ZH = {
     "a": ("art.", "一（个）；每一", "课本词表"),
+    "these": ("det. / pron.", "这些（this 的复数）", "牛津高阶"),
+    "those": ("det. / pron.", "那些（that 的复数）", "牛津高阶"),
+    "was": ("v.", "是（be 的第一、三人称单数过去式）", "牛津高阶"),
+    "bitten": ("v.", "咬（bite 的过去分词）", "牛津高阶"),
     "id": ("n.", "身份证；身份证明", "补充"),
     "ms": ("n.", "女士（用于女子姓氏或姓名前，不指明婚否）", "补充"),
     "ar": ("n.", "增强现实（Augmented Reality）", "补充"),
     "gm": ("adj.", "转基因的（genetically modified）", "补充"),
     "ppt": ("n.", "演示文稿（PowerPoint）", "补充"),
+    "floordrobe": ("n.", "「地板衣柜」（把脱下来的衣服堆在地板上，floor + wardrobe 造词）", "补充"),
+    "quo": ("n.", "现状（多用于拉丁语词组 status quo 维持现状）", "补充"),
+    "kung": ("n.", "功夫（kung fu）", "中国文化"),
     "unesco": ("n.", "联合国教科文组织", "课本专名"),
     "unicef": ("n.", "联合国儿童基金会", "课本专名"),
     "yupik": ("n.", "尤皮克人；尤皮克语", "课本专名"),
@@ -80,6 +87,12 @@ KNOWN_FALLBACK_ZH = {
     "chengdu": ("n.", "成都", "课本专名"),
     "changjiang": ("n.", "长江", "课本专名"),
     "dunhuang": ("n.", "敦煌", "课本专名"),
+    "gansu": ("n.", "甘肃", "课本专名"),
+    "guangxi": ("n.", "广西", "课本专名"),
+    "guizhou": ("n.", "贵州", "课本专名"),
+    "hainan": ("n.", "海南", "课本专名"),
+    "hubei": ("n.", "湖北", "课本专名"),
+    "hunan": ("n.", "湖南", "课本专名"),
     "ningbo": ("n.", "宁波", "课本专名"),
     "sichuan": ("n.", "四川", "课本专名"),
     "suzhou": ("n.", "苏州", "课本专名"),
@@ -100,6 +113,9 @@ KNOWN_FALLBACK_ZH = {
     "planck": ("n.", "普朗克（德国物理学家）", "课本专名"),
     "nobel": ("n.", "诺贝尔（诺贝尔奖）", "课本专名"),
     "napoleon": ("n.", "拿破仑", "课本专名"),
+    "archimede": ("n.", "阿基米德（古希腊数学家）", "课本专名"),
+    "fleming": ("n.", "弗莱明（发现青霉素的科学家）", "课本专名"),
+    "hawthorne": ("n.", "霍桑（美国作家）", "课本专名"),
     "wordsworth": ("n.", "华兹华斯（英国诗人）", "课本专名"),
     "shelley": ("n.", "雪莱（英国诗人）", "课本专名"),
     "austen": ("n.", "奥斯汀（英国作家简·奥斯汀）", "课本专名"),
@@ -116,6 +132,8 @@ KNOWN_FALLBACK_ZH = {
     "wagner": ("n.", "瓦格纳（德国作曲家）", "课本专名"),
     "braque": ("n.", "布拉克（法国立体派画家）", "课本专名"),
     "pablo": ("n.", "巴勃罗（毕加索名）", "课本专名"),
+    "rome": ("n.", "罗马（意大利首都）", "课本专名"),
+    "angeles": ("n.", "洛杉矶（Los Angeles）", "课本专名"),
     "athens": ("n.", "雅典（希腊首都）", "课本专名"),
     "cairo": ("n.", "开罗（埃及首都）", "课本专名"),
     "angkor": ("n.", "吴哥（柬埔寨古迹吴哥窟）", "课本专名"),
@@ -135,6 +153,7 @@ KNOWN_FALLBACK_ZH = {
     "transkei": ("n.", "特兰斯凯（南非地名）", "课本专名"),
     "rivonia": ("n.", "里沃尼亚（南非地名）", "课本专名"),
     "robben": ("n.", "罗本岛（南非）", "课本专名"),
+    "duma": ("n.", "杜马（俄罗斯议会）", "课本专名"),
     "aztec": ("n. / adj.", "阿兹特克人；阿兹特克的", "课本专名"),
     "sami": ("n.", "萨米人（北欧原住民）", "课本专名"),
     "parisian": ("adj. / n.", "巴黎的；巴黎人", "补充"),
@@ -160,9 +179,9 @@ KNOWN_FALLBACK_ZH = {
 
 # 明确需要从词表里剔除的 PDF 残破排版碎片（v0.36 因 ECDICT 有奇怪缩略词而残留）
 PDF_JUNK_WORDS = {
-    "afe", "ame", "caf", "ead", "eas", "erp", "exc", "fel", "lis",
-    "nema", "ome", "oon", "ost", "ould", "prehension", "tak", "wri", "em-and",
-    "panick", "ruine",
+    "afe", "ame", "caf", "ead", "eas", "eff", "em-and", "erp", "exc", "fel",
+    "ight", "lis", "nema", "ome", "oon", "ost", "ould", "panick", "prehension",
+    "ruine", "tak", "wri",
 }
 
 # 精简中国文化词释义（使用者反馈：拼音中国文化词一看就懂，保持简洁清爽）
@@ -614,7 +633,13 @@ def main():
                 "zh": t2s.convert(v["zh"]),
             }
             if v.get("en"):
-                tb_obj["en"] = v["en"]
+                tb_en = v["en"].strip()
+                # 修复课本词表多条英文释义换行合并时缺分号的问题（如 "...to stay to leave..." -> "...to stay; to leave..."）
+                if tb_en.startswith("to "):
+                    tb_en = re.sub(r"(?<=[a-z\)])\s+(to\s+(?:be|make|have|take|give|get|put|leave|change|start|become|cause|use|do|say|show|keep|find|move|feel|think|know|work|go|come|bring|hold|set|run|turn|play|live|allow|stop|try|help|ask|tell|see|look|hear|speak|write|read|eat|drink|buy|sell|pay|send|build|create|develop|produce|reduce|increase|improve|protect|prevent|provide|include|involve|continue|begin|end|open|close|break|cut|hit|pull|push|carry|wear|win|lose|choose|decide|agree|refuse|offer|accept|receive|reach|enter|join|follow|lead|support|control|manage|handle|deal|treat|consider|describe|explain|express|believe|understand|remember|forget|imagine|expect|hope|wish|want|need|like|love|hate|fear|enjoy|prefer|admire|respect|trust|blame|praise|warn|advise|encourage|persuade|force|order|require|demand|suggest|propose|recommend|claim|state|report|announce|declare|confirm|deny|admit|prove|check|test|measure|calculate|compare|connect|combine|separate|divide|share|exchange|replace|remove|destroy|damage|harm|hurt|kill|save|cure|heal|fix|repair|clean|wash|cook|grow|raise|feed|teach|learn|study|train|practise|practice|perform|present|display|publish|record|print|copy|draw|paint|design|plan|prepare|organize|arrange|collect|gather|store|supply|deliver|transport|travel|visit|stay|return|arrive|depart|escape|hide|search|seek|discover|invent|explore|observe|examine|investigate|analyze|analyse|solve|overcome|avoid|ignore|miss|fail|succeed|achieve|gain|earn|spend|waste|borrow|lend|owe|afford|cost|charge|tax|vote|elect|govern|rule|serve|obey|fight|attack|defend|compete|challenge|oppose|resist|protest|celebrate|honour|honor|welcome|greet|invite|meet|marry|divorce|adopt|adapt|adjust|apply|relate|refer|belong|depend|rely|consist|exist|appear|seem|look|sound|smell|taste|remain|last|happen|occur|take place|arise|emerge|spread|rise|fall|drop|sink|float|fly|swim|walk|climb|jump|fall|sit|stand|lie|sleep|wake|die|born)\b)", r"; \1", tb_en)
+                elif tb_en.startswith("the fact of "):
+                    tb_en = re.sub(r"(?<=[a-z\)])\s+(the fact of\b)", r"; \1", tb_en)
+                tb_obj["en"] = tb_en
         elif w in gloss_idx:
             g = gloss_idx[w]
             tb_ipa = g["phonetic"]
@@ -649,12 +674,12 @@ def main():
             pos = CULTURE_WORDS[w][0]
             zh = CONCISE_CULTURE_ZH.get(w, CULTURE_WORDS[w][1])
             src = "中国文化"
-        elif w in KNOWN_FALLBACK_ZH and not oi:
-            pos, zh, src = KNOWN_FALLBACK_ZH[w]
         elif oi and oi["summary_zh"]:
             pos = oi["pos"]
             zh = t2s.convert(oi["summary_zh"])
             src = "牛津高阶"
+        elif w in KNOWN_FALLBACK_ZH:
+            pos, zh, src = KNOWN_FALLBACK_ZH[w]
         elif w in proper_full:
             pos = "n."
             zh = t2s.convert(proper_full[w]["zh"])
@@ -713,28 +738,37 @@ def main():
         if oi:
             for k_vf, v_vf in oi.get("vf", {}).items():
                 forms[k_vf] = v_vf
-            # 若牛津给了 plural（如 stimulus -> stimuli），优先写入 forms["s"]
             for inf_txt in oi.get("infl", []):
                 m_pl = re.search(r"\bplural\s+([a-z'-]+)", inf_txt, re.I)
                 if m_pl:
                     forms["s"] = m_pl.group(1)
+        # 清理单字母冠词/代词的误判复数（a->As, i->Is）和缩写词的弯撇号动词形态（id->ID’d）
+        if len(w) == 1:
+            forms.pop("s", None)
+        forms = {k: v for k, v in forms.items() if not re.search(r"[‘’]", v)}
 
-        # 不规则动词表（仅展示牛津/课内简明中文，不露 ECDICT 释义）
+        # 不规则动词表（优先展示牛津动词义项的中文，避免 tear 显示「眼泪」、slide 显示「幻灯片」）
         if w not in NOT_IRREGULAR and "p" in forms and "d" in forms:
-            past_form, pp_form = forms["p"].split(",")[0].strip(), forms["d"].split(",")[0].strip()
+            past_form = re.split(r"[/,]", forms["p"])[0].strip()
+            pp_form = re.split(r"[/,]", forms["d"])[0].strip()
             is_verb = (
                 (oi and "v." in oi.get("pos", ""))
                 or ("v." in pos or "vt." in pos or "vi." in pos)
                 or (r and ("v." in (r["translation"] or "") or "i" in forms))
             )
             if is_verb and (not is_regular_ed(w, past_form) or not is_regular_ed(w, pp_form)):
+                irr_zh = zh
+                if oi and oi.get("s"):
+                    v_zhs = [s_it["zh"] for s_it in oi["s"] if s_it.get("pos") == "v." and s_it.get("zh")]
+                    if v_zhs:
+                        irr_zh = t2s.convert("；".join(v_zhs[:2]))
                 irregular_verbs.append({
                     "base": w,
                     "past": forms["p"],
                     "pp": forms["d"],
                     "ing": forms.get("i", ""),
                     "s3": forms.get("3", ""),
-                    "zh": zh[:48],
+                    "zh": irr_zh[:48],
                     "tags": x["tags"],
                 })
 
@@ -777,7 +811,7 @@ def main():
         # 额外牛津变形词形（确保拼写模式防露底能遮住所有不规则/派生变体）
         if oi and oi.get("infl_tokens"):
             base_known = {w} | {v.lower() for v in forms.values()} | {s.lower() for s in rec.get("seen", [])}
-            extra_inf = [t for t in oi["infl_tokens"] if t not in base_known]
+            extra_inf = [t for t in oi["infl_tokens"] if t not in base_known and not (len(w) == 1 and t in ("as", "is"))]
             if extra_inf:
                 rec["xf"] = extra_inf[:12]
         if w_ph:
@@ -807,6 +841,7 @@ def main():
                 shard_rec["vfr"] = oi["vfr"]
             if oi["wf"]:
                 shard_rec["wf"] = oi["wf"]
+                rec["wf"] = 1
                 oald_wf_count += 1
             if oi["idm"]:
                 for im in oi["idm"]:
@@ -838,7 +873,7 @@ def main():
 
     payload = {
         "meta": {
-            "version": "v0.38",
+            "version": "v0.39",
             "books": BOOK_ORDER,
             "wordCount": len(words_out),
             "oaldCovered": len(oald_parsed),
@@ -855,7 +890,7 @@ def main():
     }
 
     header = (
-        "/* 英语模块语料（v0.38 牛津高阶双解版）—— 由 english/tools/ 从七册上海高中英语课本 PDF 与牛津高阶英汉双解（oald.mdx）生成。\n"
+        "/* 英语模块语料（v0.39 全面精修版）—— 由 english/tools/ 从七册上海高中英语课本 PDF 与牛津高阶英汉双解（oald.mdx）生成。\n"
         " * 可见来源仅两项：课内（课本词表/课文旁注） + 牛津高阶英汉双解（OALD 2024.09）；专名与拼音中国文化词走课本专名表与白名单兜底。\n"
         " */\nwindow.EN_DATA = "
     )
@@ -866,8 +901,8 @@ def main():
 
     write_review_md(unknowns)
 
-    # ================= 七道自动自检 =================
-    print("\n================ v0.38 七道自检报告 ================")
+    # ================= 八道自动自检 =================
+    print("\n================ v0.39 八道自检报告 ================")
     words_by_w = {r["w"]: r for r in words_out}
     phrases_by_p = {r["p"].lower(): r for r in phrases_out}
 
@@ -920,9 +955,26 @@ def main():
     print(f"[自检 5] PDF 碎片残留：{junk_left} | 不规则动词误判：{irr_bad}")
     assert not junk_left and not irr_bad
 
-    # 自检 6：重点词抽查
-    print("[自检 6] 重点词抽查：")
-    for w in ["tackle", "phenomenon", "crisis", "happy", "go", "tadpole", "abacus", "qingtuan", "chang'e"]:
+    # 自检 6：牛津变形/标签洁净度、精简例句覆盖率与词组锚点完好率
+    glued_vfr = [
+        (wk, vf["w"]) for b in shards.values() for wk, sv in b.items()
+        for vf in sv.get("vfr", []) if re.search(r"[\u4e00-\u9fff]|English", vf["w"])
+    ]
+    glued_inf = [
+        (wk, inf) for b in shards.values() for wk, sv in b.items()
+        for inf in sv.get("infl", []) if re.search(r"[A-Za-z][\u4e00-\u9fff]|[\u4e00-\u9fff][A-Za-z]", inf)
+    ]
+    zero_brief_ex = [
+        wk for b in shards.values() for wk, sv in b.items()
+        if sv.get("ex") and not any(e.get("si") in {i for i, s in enumerate(sv.get("s", [])) if s.get("b")} for e in sv["ex"])
+    ]
+    dead_anchors = [p["p"] for p in phrases_out if p["a"] not in words_by_w]
+    print(f"[自检 6] 变形洁净与锚点：vfr中英粘连={len(glued_vfr)}，infl粘连={len(glued_inf)}，精简无例句={len(zero_brief_ex)}，词组死锚点={len(dead_anchors)}/{len(phrases_out)}")
+    assert not glued_vfr and not glued_inf and not zero_brief_ex
+
+    # 自检 7：重点词与此前修复项抽查
+    print("[自检 7] 重点词抽查：")
+    for w in ["tackle", "phenomenon", "depend", "deprive", "rid", "behalf", "dive", "fulfil", "happy", "go", "qingtuan"]:
         if w not in words_by_w:
             continue
         r = words_by_w[w]
@@ -930,22 +982,18 @@ def main():
         bs = sum(1 for x in sd.get("s", []) if x.get("b"))
         ts = len(sd.get("s", []))
         exn = len(sd.get("ex", []))
-        ai_ex = sum(1 for x in sd.get("ex", []) if x.get("ai"))
         print(
-            f"  {w:11s} | src={r['src']:4s} | {r.get('ox',''):6s} {r.get('cefr',''):2s} | "
-            f"syl={r.get('syl',''):12s} | uk={r.get('uk',''):14s} | "
-            f"senses={bs}/{ts} | ex={exn}(ai={ai_ex}) | infl={sd.get('infl',[])} | "
-            f"wf={len(sd.get('wf',[]))} | idm+pv={len(sd.get('idm',[]))} | col={len(sd.get('col',[]))}"
+            f"  {w:11s} | src={r['src']:4s} | zh={r['zh'][:22]:22s} | senses={bs}/{ts} | ex={exn} | vfr={len(sd.get('vfr',[]))}"
         )
 
-    # 自检 7：体积报数
+    # 自检 8：体积报数
     main_mb = os.path.getsize(OUT_JS) / (1024 * 1024)
     shard_mb = total_shard_bytes / (1024 * 1024)
-    print(f"\n[统计报数 v0.38]")
+    print(f"\n[统计报数 v0.39]")
     print(f"  词表总数：{len(words_out)} 词（牛津高阶覆盖 {len(oald_parsed)} 词 = {len(oald_parsed)*100/len(words_out):.1f}%；纯人名/专名兜底 {fallback_proper_cnt} 词）")
     print(f"  牛津例句覆盖：{oald_ex_covered} 词 | 官方不规则变形：{oald_infl_count} 词 | 官方 Word Family：{oald_wf_count} 词")
     print(f"  牛津习语/短语动词覆盖：{oald_idm_count} 词 | 牛津搭配提示覆盖：{oald_col_count} 词")
-    print(f"  词组与搭配总栏：{len(phrases_out)} 条 | 不规则动词表：{len(irregular_verbs)} 个 | 课本完整自然段：{len(compact_paras)} 段（覆盖 {tb_para_covered} 词）")
+    print(f"  词组与搭配总栏：{len(phrases_out)} 条（有效跳转锚点 {len(phrases_out)-len(dead_anchors)} 条） | 不规则动词表：{len(irregular_verbs)} 个 | 课本完整自然段：{len(compact_paras)} 段（覆盖 {tb_para_covered} 词）")
     print(f"  文件体积：english/data.js = {main_mb:.2f} MB | english/oald/a..z.js 合计 = {shard_mb:.2f} MB（均每分片 {shard_mb*1024/26:.0f} KB）")
 
 

@@ -3,19 +3,19 @@
 v0.38 起英语模块采用**「轻主索引 `english/data.js` + 26 字母牛津分片 `english/oald/a.js`..`z.js`」**双层结构，由 `english/tools/build.py` 从七册课本 PDF 解析稿与 `english/OALDdict/oald.mdx` 自动生成。
 
 ```js
-// 1. english/data.js（首屏加载，4.24 MB）
+// 1. english/data.js（首屏加载，4.25 MB）
 window.EN_DATA = {
-  meta: { ... },      // 版本、七册代号、覆盖统计
+  meta: { ... },      // 版本（v0.39）、七册代号、覆盖统计
   paras: [ ... ],     // 去重后的课本完整自然段表（1559 段），每项 {t, loc, rd}
-  words: [ ... ],     // 按字母顺序排列的全部原形词（5710 条）
+  words: [ ... ],     // 按字母顺序排列的全部原形词（5708 条）
   phrases: [ ... ],   // 按字母顺序排列的词组与固定搭配（1233 条）
-  irregular: [ ... ]  // 按字母顺序排列的不规则动词表（165 条）
+  irregular: [ ... ]  // 按字母顺序排列的不规则动词表（160 条）
 };
 
 // 2. english/oald/a.js .. z.js（按首字母按需动态加载，均 397 KB）
 window.EN_OALD["t"]["tackle"] = {
   s: [ ... ],         // 牛津英汉双解义项（上限 15 条，精简核心标 b:1）
-  ex: [ ... ],        // 牛津双语例句（上限 10 句，人工优先，机翻标 ai:1）
+  ex: [ ... ],        // 牛津双语例句（上限 10 句，按 si 内嵌至对应义项下，机翻标 ai:1）
   infl: [ ... ],      // 牛津官方不规则变形（如 "plural phenomena /fəˈnɒmɪnə/"）
   vfr: [ ... ],       // 牛津官方动词五态（含音标）
   wf: [ ... ],        // 牛津原生 Word Family（仅收官方词族栏）
@@ -41,6 +41,7 @@ window.EN_OALD["t"]["tackle"] = {
 | `src` | string | 是 | 主来源：`课本词表` / `课文旁注` / `牛津高阶` / `中国文化` / `课本专名` / `复合词` / `补充`（零 ECDICT） |
 | `tb` | object | 否 | 课内释义块 `{src, pos, zh, en?}`（仅书后词表与课文旁注词存在） |
 | `od` | number | 否 | `1` 表示该词在 `english/oald/<首字母>.js` 中有完整牛津条目 |
+| `wf` | number | 否 | `1` 表示该词在牛津分片中带官方 Word Family（用于「含牛津词族」筛选） |
 | `tags` | string[] | 是 | 分类标签：`必修` / `选必` / `高频` / `旁注` / `高考` / `基础` / `人名` / `中国文化` / `专有名词` / `正文词` |
 | `cnt` | number | 是 | 七册正文出现总次数（含变形） |
 | `first` | string | 是 | 首次出现位置，如 `C1-U1 p.9` |
@@ -58,8 +59,8 @@ window.EN_OALD["t"]["tackle"] = {
 | 字段 | 类型 | 含义 |
 |---|---|---|
 | `s` | object[] | 义项列表（≤15 条）：`{pos, g?, cf?, lb?, cefr?, en, zh, ai?, b?}`；`b:1` 为默认简要释义（≤6 条） |
-| `ex` | object[] | 双语例句（≤10 句）：`{en, zh, si, ai?}`；精简模式取前 3 句，完整模式全展开，`ai:1` 显示「机翻」角标 |
-| `infl` | string[] | 牛津官方不规则变形说明（如 `plural stimuli /ˈstɪmjəlaɪ/`） |
+| `ex` | object[] | 双语例句（≤10 句）：`{en, zh, si, ai?}`；按 `si` 内嵌在对应义项下方（精简每义 1 句，完整全展开，`ai:1` 标「机翻」） |
+| `infl` | string[] | 牛津官方不规则变形说明（如 `plural phenomena /fəˈnɒmɪnə/`） |
 | `vfr` | object[] | 牛津官方动词五态 `[{lab, w, ipa}]` |
 | `wf` | object[] | 牛津原生 Word Family `[{w, pos, opp?}]` |
 | `idm` | object[] | 牛津习语与短语动词（≤10 条）：`[{p, en, zh, k: "idiom"|"pv", ex?: [en, zh]}]` |
@@ -69,5 +70,5 @@ window.EN_OALD["t"]["tackle"] = {
 
 ## 三、`phrases[]` 与 `irregular[]`
 
-- **`phrases[]`（1233 条）**：来源仅限 `课本词表`（127）/ `课本旁注`（42）/ `动词句型`（40）/ `牛津高阶`（1024），零 ECDICT。
-- **`irregular[]`（165 条）**：`{base, past, pp, ing, s3, zh, tags}`，融合牛津官方动词五态与简明中文。
+- **`phrases[]`（1233 条）**：来源仅限 `课本词表`（127）/ `课本旁注`（42）/ `动词句型`（40）/ `牛津高阶`（1024），有效跳转锚点 1227 条，零 ECDICT。
+- **`irregular[]`（160 条）**：`{base, past, pp, ing, s3, zh, tags}`，融合牛津官方动词五态并校准双词性词的动词中文释义。

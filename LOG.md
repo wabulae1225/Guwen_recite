@@ -68,6 +68,7 @@ commit message 从 v0.2 起带版本号，代码改动和日志条目对得上�
 | v0.38 | 12-13 | 使用者供 OALD + 拍板取舍 + AI 重构全测 | **英语全面接入牛津高阶英汉双解（`oald.mdx`）**：轻主索引 `data.js`（4.24 MB）+ 26 字母分片 `oald/a..z.js`（10.08 MB）按需加载；可见来源仅「课内 + 牛津高阶」（删 Wiktionary/Tatoeba，ECDICT 退后台仅做归原形/规则变形）；暖黄条一键切简要/完整义项（≤6/≤15）与例句（3/≤10，机翻标「机翻」）；收牛津官方变形/Word Family/习语短语动词与搭配；拼写反推双模式 5,710 词零露底 | 见该节 |
 | v0.38.1 | 12-13 | 使用者反馈 + AI 定位修复 | **修 PWA 缓存错配导致老用户看不到牛津释义**：旧 `sw.js` 导航走网络、静态资源走缓存，导致新版 `index.html` 配上了旧 `v0.36` 的 `data.js`（无 `w.od` 字段）；给 `data.js` 与 `oald/*.js` 加 `?v=0.38.1` 穿透旧缓存、收紧 `sw.js` 仅读当前版本缓存并升至 `v9`、补版本错配自检条与分片失败重试 | 见该节 |
 | v0.38.2 | 12-13 | 使用者反馈 + AI 立即改版 | **牛津例句改为内嵌在每条对应释义正下方**：按例句已有 `si` 索引精确挂回对应义项下（默认每义 1 句精简、点暖黄条「例句完整」在各义项内原地展开该义全部例句），移除底部例句堆积区；`sw.js` 升 `v10` | 见该节 |
+| v0.39 | 12-13 | 使用者要求全面自查 + AI 深度排雷精修 | **英语全栈自查与 9 处真 bug 修复**：救回 `depend`/`deprive`/`rid`/`behalf` 等 12 个短语动词/习语型真英语词、清零 39 处 `vfr`/`infl` 中英粘连、词组死锚点由 125 降至 6（99.5% 可跳词卡）、剔除 4 个不规则动词误判并校准 `tear`/`slide` 等动词义、修 131 条课本英释连句、清 `a→As`/`i→Is` 与 2 处 PDF 碎片、增「含牛津词族」筛选与文案精修 | 见该节 |
 
 
 ---
@@ -3118,6 +3119,38 @@ AI 用全新无缓存浏览器核查线上页面（`https://wabulae1225.github.i
 ## 三、验收
 
 - Playwright 实测 `tackle`（精简 6 义项内嵌 5 句 → 完整 9 义项内嵌 10 句，底部堆积块 = 0）、`phenomenon`（2 义项内嵌 2 句 → 展开 10 句）、拼写模式内嵌例句零露底、移动端 390px 零溢出，**报错 0**。
+
+---
+---
+
+# v0.39（2026-12-13）　英语全栈全面自查：修 9 处真 bug、补强与文案精修
+
+## 一、缘起
+
+> 使用者：「你做一次全面自查，修改bug，补强，理顺，精修文字」
+
+AI 编写专项全库审计脚本，逐条扫描 5,710 词、26 个牛津分片、1,233 条词组、165 个不规则动词与 `english/index.html` 前后端逻辑，实打实揪出并修清 **9 处真 bug 与瑕疵**：
+
+## 二、逐项问题与修复清单
+
+| # | 揪出的真问题 | 根因 | 修复结果 |
+|---|---|---|---|
+| 1 | **`depend`、`deprive`、`rid`、`behalf`、`afar`、`fend`、`nutshell`、`these`、`those`、`was`、`bitten`、`rome` 沦为「人名 / 专名」** | 牛津对纯短语动词词（`depend on` / `deprive of`）与纯习语词（`on behalf of` / `in a nutshell`）不设顶层 `ol.senses_multiple`，`oald.py` 抽到空 `summary_zh` 后落进了专名兜底 | [`oald.py`](english/tools/oald.py) 当主义项为空时自动从该词短语动词与习语提炼双解与例句；[`build.py`](english/tools/build.py) 调整兜底顺序并补齐 `these`/`those`/`was`/`bitten`/`rome` 及中国省区/名胜/作家/新词 `floordrobe`（纯人名兜底由 90 降至 **62**） |
+| 2 | **34 处动词五态 `vfr` 与 5 处 `infl` 出现中英粘连**（如 `dive` 变成 `(North American English also美式英语也作) dove`、`bus` 变成 `US English also美国英语也作 busses`） | OALD `<span class="labels">` 内嵌 `<labelx><chn>` 中文标注，抽纯文本时未排除 | `oald.py` 全量英文文本抽取统一排除 `labelx` 与 `labels`/`geo`，同态多变体合并为 `dived / dove`、`fulfils / fulfills`；中英粘连由 39 → **0** |
+| 3 | **125 / 1,233 条词组点击无反应（死锚点）**（如 `based on` 锚点为 `based`、`according to` 为 `according`、`be going on` 为 `going`） | [`phrases.py`](english/tools/phrases.py) `pick_anchor()` 未对锚点归原形也未核对 `word_set` | `pick_anchor()` 改为归原形 + 规则词尾回退匹配 `word_set`，死锚点由 125 → **6**（**99.5% 可直跳词卡**），极少数无锚点词组在前端标 `.no-jump` 不误导点击 |
+| 4 | **不规则动词表混入 4 个假动词 + 双词性词显示名词释义**（`carter`/`details`/`ok`/`grave` 误判；`tear` 标「眼泪」、`slide` 标「幻灯片」） | `build.py` 判定条件过宽且直接复用 `w.zh` | 剔除 4 个误判（净留 **160 个**），对双词性不规则动词优先抽取牛津 `pos == "v."` 的动词义中文（`tear` → 撕裂/扯破） |
+| 5 | **单字母词 `a`/`i` 带误判复数 `As`/`Is`，`id` 带 `ID’d`/`ID’ing`** | ECDICT/OALD 词形表带入字母复数与缩写弯撇号形态，还会在 `a`/`i` 拼写题里误遮 `as`/`is` | `build.py` 剥离单字母词误判复数与弯撇号缩写形态 |
+| 6 | **131 条课本英文释义多义连写缺分号**（如 `abandon`: `...to stay to leave somebody...`） | 课本词表 PDF 换行合并时只插了空格 | `build.py` 自动在多条 `to ...` / `the fact of ...` 释义间补 `; ` 分隔 |
+| 7 | **3 词（`anyhow`/`arcade`/`ms`）精简模式无例句但完整模式有例句** | 首条精简义项恰好在牛津里无例句 | `oald.py` 当整词有例句而精简义项均无例句时，自动把首条带例句的义项纳入精简核心（3 → **0**） |
+| 8 | **残留 2 个 PDF 排版碎片（`eff`、`ight`）** | v0.36 因 ECDICT 奇怪条目逃逸 | 纳入 `PDF_JUNK_WORDS` 剔除，词表净为 **5,708 词** |
+| 9 | **前端补强与文案精修（[`english/index.html`](english/index.html)）** | 死 CSS、搜索提示用了课本里不存在的 `stimuli`、缺 Word Family 筛选、标题不统一 | 标题改为「英语 · 学科复习」、搜索提示改为真实课本不规则复数 `went / phenomena`、新增「含牛津词族 (Word Family)」筛选（精准 100 词）、清理 `.ex-list`/`.ex-item` 死样式、按钮文案精修为「展开完整例句 / 收起例句」、版本升级 `ASSET_VER = "0.39"` + `sw.js` `v11` |
+
+## 三、验收结果（全通）
+
+- **`build.py` 八道自动自检全过**：书后词表 1,440 词 0 漏收、零第三方可见源、0 繁体、0 粘连（`vfr=0, infl=0`）、0 精简无例句、词组有效跳转锚点 **1,227 / 1,233**、不规则动词 **160 个**；
+- **全量 5,708 词 × 26 分片拼写双模式零露底扫描**：**0 露底 / 5,708**；
+- **Playwright 桌面 + 移动 390px + 本地 `file://` 全测**：验证 `depend`/`deprive`/`rid`/`behalf`/`dive`/`fulfil`/`abandon`/`a`、Word Family 100 词筛选、`based on` 跳转 `base`、`tear` 动词义、`tackle` 内嵌例句、拼写完整态零露底、移动端零溢出与本地直开，**控制台/页面报错 0**。
+
 
 
 

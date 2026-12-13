@@ -329,7 +329,7 @@
   "zh": "据（…所说）；按（…所报道）",
   "en": "as stated or reported by somebody/something",
   "source": "牛津高阶",
-  "anchor": "according",
+  "anchor": "accord",
   "count": 43,
   "units": [
    "C1-U1",
@@ -924,7 +924,7 @@
   "zh": "从各方面看来；考虑到所有情况；总而言之",
   "en": "thinking carefully about all the facts, especially the problems or difficulties, of a situation",
   "source": "牛津高阶",
-  "anchor": "things",
+  "anchor": "thing",
   "count": 2,
   "units": [
    "NC4-U2",
@@ -1145,7 +1145,7 @@
   "zh": "等等；之类",
   "en": "used when you do not want to complete a list",
   "source": "牛津高阶",
-  "anchor": "things",
+  "anchor": "thing",
   "count": 2,
   "units": [
    "NC1-U3",
@@ -1291,7 +1291,7 @@
   "zh": "到达；抵达",
   "en": "to get to a place, especially at the end of a journey",
   "source": "牛津高阶",
-  "anchor": "arrived",
+  "anchor": "arrive",
   "count": 3,
   "units": [
    "C1-U4",
@@ -1362,7 +1362,7 @@
   "zh": "手工艺品",
   "en": "some handmade pieces with decorative and practical purposes",
   "source": "课本词表",
-  "anchor": "arts",
+  "anchor": "art",
   "count": 1,
   "units": [
    "NC2-U1"
@@ -1793,7 +1793,7 @@
   "zh": "总是；随时；永远",
   "en": "always",
   "source": "牛津高阶",
-  "anchor": "times",
+  "anchor": "time",
   "count": 2,
   "units": [
    "C3-U1",
@@ -2243,7 +2243,7 @@
   "zh": "令人敬佩的；令人惊叹的；令人惊羡的",
   "en": "extremely impressive; making you admire it very much",
   "source": "牛津高阶",
-  "anchor": "awe",
+  "anchor": "inspire",
   "count": 2,
   "units": [
    "NC4-U3"
@@ -2332,7 +2332,7 @@
   "zh": "（带皮）烤土豆",
   "en": "a potato cooked in its skin in an oven",
   "source": "课本词表",
-  "anchor": "baked",
+  "anchor": "bake",
   "count": 0,
   "units": [
    "C1-U3"
@@ -2344,7 +2344,7 @@
   "zh": "基于；以……为基础",
   "en": "using something as the foundation or starting point",
   "source": "牛津高阶",
-  "anchor": "based",
+  "anchor": "base",
   "count": 58,
   "units": [
    "C1-U1",
@@ -2467,7 +2467,7 @@
   "zh": "赋有（能力等）；享有（幸福等）",
   "en": "to have something good such as ability, great happiness, etc.",
   "source": "牛津高阶",
-  "anchor": "blessed",
+  "anchor": "bless",
   "count": 1,
   "units": [
    "NC1-U2"
@@ -2497,7 +2497,7 @@
   "zh": "处境艰难；注定完蛋；肯定不行",
   "en": "to be in a very bad situation; to be certain to fail",
   "source": "牛津高阶",
-  "anchor": "done",
+  "anchor": "do",
   "count": 1,
   "units": [
    "C2-U1"
@@ -2515,7 +2515,7 @@
   "zh": "累得够呛；精疲力竭",
   "en": "to be extremely tired",
   "source": "牛津高阶",
-  "anchor": "done",
+  "anchor": "do",
   "count": 4,
   "units": [
    "C1-U1",
@@ -2563,7 +2563,7 @@
   "zh": "去；走",
   "en": "to move or travel from one place to another",
   "source": "牛津高阶",
-  "anchor": "going",
+  "anchor": "go",
   "count": 11,
   "units": [
    "C2-U2",
@@ -2593,7 +2593,7 @@
   "zh": "（演员）上场，出场",
   "en": "when a performer goes on, they begin their performance",
   "source": "牛津高阶",
-  "anchor": "going",
+  "anchor": "go",
   "count": 2,
   "units": [
    "C3-U3",
@@ -2777,7 +2777,7 @@
   "zh": "认识；认出；辨别出",
   "en": "to know who somebody is or what something is when you see or hear them or it, because you have seen or heard them or it before",
   "source": "牛津高阶",
-  "anchor": "recognized",
+  "anchor": "recognize",
   "count": 2,
   "units": [
    "C2-U2",
@@ -2801,7 +2801,7 @@
   "zh": "报道",
   "en": "a written or spoken account of an event, especially one that is published or broadcast",
   "source": "牛津高阶",
-  "anchor": "reported",
+  "anchor": "report",
   "count": 2,
   "units": [
    "NC4-U1"
@@ -2824,7 +2824,7 @@
   "zh": "（按规定、习惯、安排等）应当，应，该，须",
   "en": "to be expected or required to do/be something according to a rule, a custom, an arrangement, etc.",
   "source": "牛津高阶",
-  "anchor": "supposed",
+  "anchor": "suppose",
   "count": 1,
   "units": [
    "NC4-U3"
@@ -2938,7 +2938,7 @@
   "zh": "等；等待；等候",
   "en": "to stay where you are or delay doing something until somebody/something comes or something happens",
   "source": "牛津高阶",
-  "anchor": "waiting",
+  "anchor": "wait",
   "count": 3,
   "units": [
    "C1-U2",
@@ -3106,7 +3106,7 @@
   "zh": "最好的朋友，一辈子的好朋友（全写为 best friend (forever)，尤用于短信、电邮等）",
   "en": "(especially in text messages, on social media, etc.) best friend (forever)",
   "source": "牛津高阶",
-  "anchor": "best",
+  "anchor": "good",
   "count": 6,
   "units": [
    "C1-U4",
@@ -3181,7 +3181,7 @@
   "zh": "零七碎八；零星物品",
   "en": "small objects or items of various kinds",
   "source": "牛津高阶",
-  "anchor": "bits",
+  "anchor": "bit",
   "count": 1,
   "units": [
    "NC2-U3"
@@ -3223,7 +3223,7 @@
   "zh": "寄宿学校",
   "en": "a school where children can live during the school year",
   "source": "牛津高阶",
-  "anchor": "boarding",
+  "anchor": "board",
   "count": 3,
   "units": [
    "C1-U1",
@@ -3313,7 +3313,7 @@
   "zh": "大事件，突发新闻",
   "en": "new information that is being received about events that have just happened",
   "source": "牛津高阶",
-  "anchor": "breaking",
+  "anchor": "break",
   "count": 2,
   "units": [
    "NC4-U1"
@@ -3474,7 +3474,7 @@
   "zh": "（使）破，裂，碎",
   "en": "to be damaged and separated into two or more parts, as a result of force; to damage something in this way",
   "source": "牛津高阶",
-  "anchor": "broke",
+  "anchor": "break",
   "count": 2,
   "units": [
    "C2-U1",
@@ -3528,7 +3528,7 @@
   "zh": "是…的组成部分的；嵌入式的；内置的",
   "en": "included as part of something and not separate from it",
   "source": "牛津高阶",
-  "anchor": "built",
+  "anchor": "build",
   "count": 3,
   "units": [
    "C1-U4",
@@ -3717,7 +3717,7 @@
   "zh": "加利福尼亚",
   "en": "California",
   "source": "牛津高阶",
-  "anchor": "c",
+  "anchor": "a",
   "count": 2,
   "units": [
    "C2-U2",
@@ -3924,7 +3924,7 @@
   "zh": "拿；提；搬；运送",
   "en": "to support the weight of somebody/something and take them or it from place to place; to take somebody/something from one place to another",
   "source": "牛津高阶",
-  "anchor": "carried",
+  "anchor": "carry",
   "count": 2,
   "units": [
    "C2-U1",
@@ -4056,7 +4056,7 @@
   "zh": "可能…",
   "en": "it is likely that…",
   "source": "牛津高阶",
-  "anchor": "chances",
+  "anchor": "chance",
   "count": 3,
   "units": [
    "NC2-U4",
@@ -4080,7 +4080,7 @@
   "zh": "可能…",
   "en": "it is likely that…",
   "source": "牛津高阶",
-  "anchor": "chances",
+  "anchor": "chance",
   "count": 1,
   "units": [
    "NC4-U2"
@@ -4187,7 +4187,7 @@
   "zh": "口香糖",
   "en": "a sweet / candy that you chew but do not swallow",
   "source": "课本词表",
-  "anchor": "chewing",
+  "anchor": "chew",
   "count": 2,
   "units": [
    "C3-U2",
@@ -4211,7 +4211,7 @@
   "zh": "需要帮助的儿童（设立的英国慈善机构，通过电视节目募捐）",
   "en": "a British charity, set up by the BBC. Once a year it organizes a special evening of television and radio entertainment to persuade people to send money, which it then uses to support special projects for children and chi",
   "source": "牛津高阶",
-  "anchor": "children",
+  "anchor": "child",
   "count": 1,
   "units": [
    "NC2-U1"
@@ -5058,7 +5058,7 @@
   "zh": "（用于说明所寄文件等内容的）附信",
   "en": "a letter that you send with something explaining the contents of the document, etc. that you are sending",
   "source": "牛津高阶",
-  "anchor": "covering",
+  "anchor": "cover",
   "count": 4,
   "units": [
    "NC2-U1"
@@ -5081,7 +5081,7 @@
   "zh": "遭踩踏的草地",
   "en": "",
   "source": "课本旁注",
-  "anchor": "crushed",
+  "anchor": "crush",
   "count": 0,
   "units": [
    "NC4-U3"
@@ -5212,7 +5212,7 @@
   "zh": "地方检察官",
   "en": "district attorney a lawyer who is responsible for bringing criminal charges against somebody in a particular area or state",
   "source": "牛津高阶",
-  "anchor": "d",
+  "anchor": "a",
   "count": 3,
   "units": [
    "C1-U3",
@@ -5536,7 +5536,7 @@
   "zh": "视乎；决定于",
   "en": "according to",
   "source": "牛津高阶",
-  "anchor": "depending",
+  "anchor": "depend",
   "count": 2,
   "units": [
    "C2-U2",
@@ -5749,7 +5749,7 @@
   "zh": "洗刷饭后的杯盘等",
   "en": "to wash plates, glasses, etc. after a meal",
   "source": "牛津高阶",
-  "anchor": "dishes",
+  "anchor": "dish",
   "count": 2,
   "units": [
    "C1-U4"
@@ -5826,7 +5826,7 @@
   "zh": "处境艰难；注定完蛋；肯定不行",
   "en": "to be in a very bad situation; to be certain to fail",
   "source": "牛津高阶",
-  "anchor": "done",
+  "anchor": "do",
   "count": 2,
   "units": [
    "C2-U1",
@@ -5850,7 +5850,7 @@
   "zh": "累得够呛；精疲力竭",
   "en": "to be extremely tired",
   "source": "牛津高阶",
-  "anchor": "done",
+  "anchor": "do",
   "count": 6,
   "units": [
    "C1-U1",
@@ -5876,7 +5876,7 @@
   "zh": "闷闷不乐；沮丧",
   "en": "feeling unhappy",
   "source": "牛津高阶",
-  "anchor": "dumps",
+  "anchor": "dump",
   "count": 3,
   "units": [
    "NC1-U1"
@@ -5987,7 +5987,7 @@
   "zh": "饮用水",
   "en": "water that is safe for drinking",
   "source": "牛津高阶",
-  "anchor": "drinking",
+  "anchor": "drink",
   "count": 2,
   "units": [
    "C3-U2",
@@ -6168,7 +6168,7 @@
   "zh": "电子学习；在线学习",
   "en": "a system of learning that uses electronic media, typically over the internet",
   "source": "牛津高阶",
-  "anchor": "e",
+  "anchor": "learn",
   "count": 2,
   "units": [
    "C1-U1"
@@ -6578,7 +6578,7 @@
   "zh": "准确的信息；精确的资料；确实的情报",
   "en": "accurate and detailed information",
   "source": "牛津高阶",
-  "anchor": "facts",
+  "anchor": "fact",
   "count": 1,
   "units": [
    "C1-U3"
@@ -6900,7 +6900,7 @@
   "zh": "斗志；战斗精神",
   "en": "a feeling that you are ready to fight very hard for something or to try something difficult",
   "source": "牛津高阶",
-  "anchor": "fighting",
+  "anchor": "fight",
   "count": 2,
   "units": [
    "NC1-U2"
@@ -7338,7 +7338,7 @@
   "zh": "鱼叉",
   "en": "",
   "source": "课本旁注",
-  "anchor": "fishing",
+  "anchor": "fish",
   "count": 0,
   "units": [
    "C2-U4"
@@ -7433,7 +7433,7 @@
   "zh": "不论好坏；不管是福是祸；不管怎样",
   "en": "used to say that something cannot be changed, whether the result is good or bad",
   "source": "牛津高阶",
-  "anchor": "better",
+  "anchor": "good",
   "count": 2,
   "units": [
    "C1-U3",
@@ -7678,7 +7678,7 @@
   "zh": "结局总会好的",
   "en": "used to say that although something appears bad or unpleasant now, it will be good in the end",
   "source": "牛津高阶",
-  "anchor": "best",
+  "anchor": "good",
   "count": 2,
   "units": [
    "NC2-U4",
@@ -7854,7 +7854,7 @@
   "zh": "地球之友（国际环保组织）",
   "en": "an international pressure group which began in the US in 1969 and aims to persuade people, companies and governments to do less damage to the environment. It has many members in over 70 countries, and organizes a wide ra",
   "source": "牛津高阶",
-  "anchor": "friends",
+  "anchor": "friend",
   "count": 1,
   "units": [
    "NC1-U2"
@@ -7926,7 +7926,7 @@
   "zh": "游戏机操作手柄",
   "en": "a small electronic device for playing video games",
   "source": "课本词表",
-  "anchor": "games",
+  "anchor": "game",
   "count": 0,
   "units": [
    "NC1-U1"
@@ -8636,7 +8636,7 @@
   "zh": "给；交给",
   "en": "to hand something to somebody so that they can look at it, use it or keep it for a time",
   "source": "牛津高阶",
-  "anchor": "giving",
+  "anchor": "give",
   "count": 2,
   "units": [
    "C2-U4",
@@ -8685,7 +8685,7 @@
   "zh": "环球旅行者",
   "en": "",
   "source": "课本旁注",
-  "anchor": "globetrotting",
+  "anchor": "globetrot",
   "count": 0,
   "units": [
    "C3-U4"
@@ -9317,7 +9317,7 @@
   "zh": "（演员）上场，出场",
   "en": "when a performer goes on, they begin their performance",
   "source": "牛津高阶",
-  "anchor": "going",
+  "anchor": "go",
   "count": 4,
   "units": [
    "C3-U1",
@@ -9343,7 +9343,7 @@
   "zh": "打算做某事",
   "en": "used to show what somebody intends to do in the future",
   "source": "牛津高阶",
-  "anchor": "going",
+  "anchor": "go",
   "count": 3,
   "units": [
    "C2-U1",
@@ -9391,7 +9391,7 @@
   "zh": "用完了；用光了",
   "en": "used up",
   "source": "牛津高阶",
-  "anchor": "gone",
+  "anchor": "go",
   "count": 2,
   "units": [
    "C3-U4",
@@ -9574,7 +9574,7 @@
   "zh": "收到；接到",
   "en": "to receive something",
   "source": "牛津高阶",
-  "anchor": "got",
+  "anchor": "get",
   "count": 8,
   "units": [
    "C1-U2",
@@ -9689,7 +9689,7 @@
   "zh": "扩大；增加；增强",
   "en": "to increase in size, number, strength or quality",
   "source": "牛津高阶",
-  "anchor": "grew",
+  "anchor": "grow",
   "count": 8,
   "units": [
    "C1-U2",
@@ -9717,7 +9717,7 @@
   "zh": "扩大；增加；增强",
   "en": "to increase in size, number, strength or quality",
   "source": "牛津高阶",
-  "anchor": "growing",
+  "anchor": "grow",
   "count": 2,
   "units": [
    "C1-U1",
@@ -9945,7 +9945,7 @@
   "zh": "收到；接到",
   "en": "to receive something",
   "source": "牛津高阶",
-  "anchor": "got",
+  "anchor": "get",
   "count": 2,
   "units": [
    "C2-U2",
@@ -10069,7 +10069,7 @@
   "zh": "（新闻报道等）会长期受到关注",
   "en": "if you say that a news story, etc. has legs, you mean that people will continue to be interested in it for a long time",
   "source": "牛津高阶",
-  "anchor": "legs",
+  "anchor": "leg",
   "count": 3,
   "units": [
    "NC4-U4"
@@ -10164,7 +10164,7 @@
   "zh": "很可能遭受（不幸）；会招致",
   "en": "to be likely to experience something bad",
   "source": "牛津高阶",
-  "anchor": "headed",
+  "anchor": "head",
   "count": 2,
   "units": [
    "C3-U4"
@@ -10294,7 +10294,7 @@
   "zh": "拿着；抓住；抱住；夹着",
   "en": "to have somebody/something in your hand, arms, etc.",
   "source": "牛津高阶",
-  "anchor": "held",
+  "anchor": "hold",
   "count": 2,
   "units": [
    "NC3-U3",
@@ -10614,7 +10614,7 @@
   "zh": "（包括上、下议院的）议会；（伦敦）议会大厦",
   "en": "the Parliament that consists of both the House of Commons and the House of Lords; the buildings in London where the British Parliament meets",
   "source": "牛津高阶",
-  "anchor": "houses",
+  "anchor": "house",
   "count": 2,
   "units": [
    "C1-U4"
@@ -11628,7 +11628,7 @@
   "zh": "小集团；小圈子",
   "en": "a small group of people in an organization or a society whose members share the same interests, language, etc. and try to keep other people out",
   "source": "牛津高阶",
-  "anchor": "groups",
+  "anchor": "group",
   "count": 120,
   "units": [
    "C1-U1",
@@ -11714,7 +11714,7 @@
   "zh": "（所说的话）不止一个意思；在很多方面",
   "en": "used to show that a statement has more than one meaning",
   "source": "牛津高阶",
-  "anchor": "ways",
+  "anchor": "way",
   "count": 1,
   "units": [
    "C2-U2"
@@ -11845,7 +11845,7 @@
   "zh": "换句话说；也就是说；换言之",
   "en": "used to introduce an explanation of something",
   "source": "牛津高阶",
-  "anchor": "words",
+  "anchor": "word",
   "count": 6,
   "units": [
    "C1-U1",
@@ -11871,7 +11871,7 @@
   "zh": "成对的；成双的",
   "en": "in groups of two objects or people",
   "source": "牛津高阶",
-  "anchor": "pairs",
+  "anchor": "pair",
   "count": 84,
   "units": [
    "C1-U1",
@@ -12075,7 +12075,7 @@
   "zh": "在某种程度上；不完全地",
   "en": "to some extent; not completely",
   "source": "牛津高阶",
-  "anchor": "ways",
+  "anchor": "way",
   "count": 3,
   "units": [
    "C1-U1",
@@ -12125,7 +12125,7 @@
   "zh": "谈及；就…而言；在…方面",
   "en": "used to show what aspect of a subject you are talking about or how you are thinking about it",
   "source": "牛津高阶",
-  "anchor": "terms",
+  "anchor": "term",
   "count": 5,
   "units": [
    "C1-U1",
@@ -12480,7 +12480,7 @@
   "zh": "有（或没有）成功的机会；能（或不能）获得",
   "en": "having some/no chance of succeeding or achieving something",
   "source": "牛津高阶",
-  "anchor": "running",
+  "anchor": "run",
   "count": 1,
   "units": [
    "NC3-U2"
@@ -12564,7 +12564,7 @@
   "zh": "在讨论（或计划、筹备等）中；在酝酿中",
   "en": "something that is in the works is being discussed, planned or prepared and will happen or exist soon",
   "source": "牛津高阶",
-  "anchor": "works",
+  "anchor": "work",
   "count": 1,
   "units": [
    "NC4-U4"
@@ -12797,7 +12797,7 @@
   "zh": "以书面形式（作为凭证）",
   "en": "in the form of a letter, document, etc. (that gives proof of something)",
   "source": "牛津高阶",
-  "anchor": "writing",
+  "anchor": "write",
   "count": 3,
   "units": [
    "NC1-U1",
@@ -12971,7 +12971,7 @@
   "zh": "（尤因社会地位提高）妄自尊大的，自视甚高的",
   "en": "thinking you are more important than you really are, particularly because you have risen in social status",
   "source": "牛津高阶",
-  "anchor": "jumped",
+  "anchor": "jump",
   "count": 2,
   "units": [
    "NC4-U3"
@@ -13465,7 +13465,7 @@
   "zh": "后来；以后；其后；随后",
   "en": "at a time in the future; after the time you are talking about",
   "source": "牛津高阶",
-  "anchor": "later",
+  "anchor": "late",
   "count": 2,
   "units": [
    "C1-U3",
@@ -13554,7 +13554,7 @@
   "zh": "离开（某人或某处）",
   "en": "to go away from a person or a place",
   "source": "牛津高阶",
-  "anchor": "left",
+  "anchor": "leave",
   "count": 2,
   "units": [
    "C1-U3",
@@ -13887,7 +13887,7 @@
   "zh": "长期有人居住（而不再簇新）的；长期使用中的",
   "en": "that has been used continuously for so long that it does not look new",
   "source": "牛津高阶",
-  "anchor": "lived",
+  "anchor": "live",
   "count": 4,
   "units": [
    "C2-U2",
@@ -14460,7 +14460,7 @@
   "zh": "（全神贯注于某事而）不注意周围的事情",
   "en": "to be giving all your attention to something so that you do not notice what is happening around you",
   "source": "牛津高阶",
-  "anchor": "lost",
+  "anchor": "lose",
   "count": 3,
   "units": [
    "C2-U1",
@@ -14485,7 +14485,7 @@
   "zh": "大量；许多",
   "en": "a large number or amount",
   "source": "牛津高阶",
-  "anchor": "lots",
+  "anchor": "lot",
   "count": 18,
   "units": [
    "C1-U3",
@@ -14564,7 +14564,7 @@
   "zh": "化妆的",
   "en": "wearing make-up",
   "source": "牛津高阶",
-  "anchor": "made",
+  "anchor": "make",
   "count": 3,
   "units": [
    "NC2-U4",
@@ -15163,7 +15163,7 @@
   "zh": "使成为更好（或更有作为）的人",
   "en": "to make somebody become a better or more successful person",
   "source": "牛津高阶",
-  "anchor": "making",
+  "anchor": "make",
   "count": 2,
   "units": [
    "C2-U3",
@@ -15318,7 +15318,7 @@
   "zh": "乱成一团的；混乱的",
   "en": "full of problems, often because of a lack of organization or because of mistakes that somebody has made",
   "source": "牛津高阶",
-  "anchor": "messed",
+  "anchor": "mess",
   "count": 2,
   "units": [
    "NC1-U3",
@@ -15996,7 +15996,7 @@
   "zh": "不再；不复",
   "en": "used to say that something that was possible or true before, is not now",
   "source": "牛津高阶",
-  "anchor": "longer",
+  "anchor": "long",
   "count": 6,
   "units": [
    "C2-U2",
@@ -16189,7 +16189,7 @@
   "zh": "非限定性的",
   "en": "giving extra information about a noun phrase, inside commas in writing or in a particular intonation in speech. In ‘My brother, who lives in France, is coming to Rome with us’, the part between the commas is a non-defini",
   "source": "牛津高阶",
-  "anchor": "non",
+  "anchor": "define",
   "count": 4,
   "units": [
    "NC2-U2"
@@ -16212,7 +16212,7 @@
   "zh": "非传统的；不符合传统的",
   "en": "not following the usual methods, practices, etc. in a particular area of activity",
   "source": "牛津高阶",
-  "anchor": "non",
+  "anchor": "traditional",
   "count": 2,
   "units": [
    "NC4-U3"
@@ -16545,7 +16545,7 @@
   "zh": "小型私立疗养院；（尤指）私立养老院",
   "en": "a small private hospital, especially one where old people live and are cared for",
   "source": "牛津高阶",
-  "anchor": "nursing",
+  "anchor": "nurse",
   "count": 3,
   "units": [
    "NC4-U2"
@@ -16780,7 +16780,7 @@
   "zh": "远离闹市；偏远",
   "en": "far away from other people, houses, etc.",
   "source": "牛津高阶",
-  "anchor": "beaten",
+  "anchor": "beat",
   "count": 1,
   "units": [
    "C3-U4"
@@ -17532,7 +17532,7 @@
   "zh": "无家可归；流落街头；在外面大街上",
   "en": "without a home; outside, not in a house or other building",
   "source": "牛津高阶",
-  "anchor": "streets",
+  "anchor": "street",
   "count": 1,
   "units": [
    "C3-U3"
@@ -18378,7 +18378,7 @@
   "zh": "付费；付酬",
   "en": "to give somebody money for work, goods, services, etc.",
   "source": "牛津高阶",
-  "anchor": "paid",
+  "anchor": "pay",
   "count": 4,
   "units": [
    "C3-U3",
@@ -19098,7 +19098,7 @@
   "zh": "观点；态度；意见；看法",
   "en": "the particular attitude or opinion that somebody has about something",
   "source": "牛津高阶",
-  "anchor": "points",
+  "anchor": "point",
   "count": 1,
   "units": [
    "NC4-U1"
@@ -19135,7 +19135,7 @@
   "zh": "晚粳米",
   "en": "",
   "source": "课本旁注",
-  "anchor": "polished",
+  "anchor": "polish",
   "count": 0,
   "units": [
    "C3-U1"
@@ -19195,7 +19195,7 @@
   "zh": "大笔的金钱",
   "en": "a very large amount of money",
   "source": "课本词表",
-  "anchor": "pots",
+  "anchor": "pot",
   "count": 1,
   "units": [
    "NC1-U1"
@@ -19390,7 +19390,7 @@
   "zh": "事物的利与弊；支持与反对",
   "en": "the advantages and disadvantages of something",
   "source": "牛津高阶",
-  "anchor": "pros",
+  "anchor": "pro",
   "count": 1,
   "units": [
    "NC4-U2"
@@ -20980,7 +20980,7 @@
   "zh": "眼见为实；百闻不如一见",
   "en": "used to say that somebody will have to believe that something is true when they see it, although they do not think it is true now",
   "source": "牛津高阶",
-  "anchor": "seeing",
+  "anchor": "see",
   "count": 1,
   "units": [
    "NC2-U3"
@@ -21022,7 +21022,7 @@
   "zh": "自私自利",
   "en": "the fact of somebody only considering their own interests and of not caring about things that would help other people",
   "source": "牛津高阶",
-  "anchor": "self",
+  "anchor": "interest",
   "count": 2,
   "units": [
    "NC2-U4"
@@ -22227,7 +22227,7 @@
   "zh": "大量；一大堆",
   "en": "a large number of; a large quantity of",
   "source": "课本词表",
-  "anchor": "stacks",
+  "anchor": "stack",
   "count": 0,
   "units": [
    "NC3-U2"
@@ -22416,7 +22416,7 @@
   "zh": "星条旗（美国国旗）",
   "en": "the national flag of the US",
   "source": "牛津高阶",
-  "anchor": "stars",
+  "anchor": "star",
   "count": 1,
   "units": [
    "C2-U2"
@@ -22481,7 +22481,7 @@
   "zh": "（讨论或过程的）起点，基础",
   "en": "a thing, an idea or a set of facts that can be used to begin a discussion or process",
   "source": "牛津高阶",
-  "anchor": "starting",
+  "anchor": "start",
   "count": 2,
   "units": [
    "C1-U2",
@@ -22647,7 +22647,7 @@
   "zh": "馒头",
   "en": "a flour dish that is cooked by hot steam",
   "source": "课本词表",
-  "anchor": "steamed",
+  "anchor": "steam",
   "count": 0,
   "units": [
    "C3-U1"
@@ -22683,7 +22683,7 @@
   "zh": "炖牛肉",
   "en": "a dish in which beef is slowly cooked in liquid, which results in a thick, soup-like food",
   "source": "课本词表",
-  "anchor": "stewed",
+  "anchor": "stew",
   "count": 0,
   "units": [
    "C3-U1"
@@ -22764,7 +22764,7 @@
   "zh": "（大学或学院的）学生活动中心",
   "en": "a building where students at a university or college can go to meet socially",
   "source": "牛津高阶",
-  "anchor": "students",
+  "anchor": "student",
   "count": 3,
   "units": [
    "C3-U3",
@@ -22916,7 +22916,7 @@
   "zh": "（按规定、习惯、安排等）应当，应，该，须",
   "en": "to be expected or required to do/be something according to a rule, a custom, an arrangement, etc.",
   "source": "牛津高阶",
-  "anchor": "supposed",
+  "anchor": "suppose",
   "count": 2,
   "units": [
    "NC4-U3",
@@ -22958,7 +22958,7 @@
   "zh": "（哭）肿了的眼睛",
   "en": "",
   "source": "课本旁注",
-  "anchor": "swollen",
+  "anchor": "swell",
   "count": 0,
   "units": [
    "NC4-U3"
@@ -22970,7 +22970,7 @@
   "zh": "T 恤衫；短袖汗衫",
   "en": "an informal shirt, usually with short sleeves (= arms) no collar or buttons, or just a few buttons at the top",
   "source": "牛津高阶",
-  "anchor": "t",
+  "anchor": "shirt",
   "count": 23,
   "units": [
    "C3-U2",
@@ -22994,7 +22994,7 @@
   "zh": "T 恤衫；短袖汗衫",
   "en": "an informal shirt, usually with short sleeves (= arms) no collar or buttons, or just a few buttons at the top",
   "source": "牛津高阶",
-  "anchor": "t",
+  "anchor": "shirt",
   "count": 6,
   "units": [
    "C2-U3",
@@ -23634,7 +23634,7 @@
   "zh": "训斥；申斥；责备；斥责",
   "en": "an act of talking seriously to somebody to tell them they have done something wrong",
   "source": "牛津高阶",
-  "anchor": "talking",
+  "anchor": "talk",
   "count": 4,
   "units": [
    "C1-U1",
@@ -23804,7 +23804,7 @@
   "zh": "（表示非常感激）多谢",
   "en": "used to show that you are very grateful to somebody for something they have done",
   "source": "牛津高阶",
-  "anchor": "thanks",
+  "anchor": "thank",
   "count": 1,
   "units": [
    "C2-U3"
@@ -23822,7 +23822,7 @@
   "zh": "幸亏；由于；因为",
   "en": "used to say that something has happened because of somebody/something",
   "source": "牛津高阶",
-  "anchor": "thanks",
+  "anchor": "thank",
   "count": 15,
   "units": [
    "C2-U4",
@@ -24196,7 +24196,7 @@
   "zh": "（包括上、下议院的）议会；（伦敦）议会大厦",
   "en": "the Parliament that consists of both the House of Commons and the House of Lords; the buildings in London where the British Parliament meets",
   "source": "牛津高阶",
-  "anchor": "houses",
+  "anchor": "house",
   "count": 2,
   "units": [
    "C1-U4"
@@ -24333,7 +24333,7 @@
   "zh": "使成为更好（或更有作为）的人",
   "en": "to make somebody become a better or more successful person",
   "source": "牛津高阶",
-  "anchor": "making",
+  "anchor": "make",
   "count": 2,
   "units": [
    "C2-U3",
@@ -24588,7 +24588,7 @@
   "zh": "事物的利与弊；支持与反对",
   "en": "the advantages and disadvantages of something",
   "source": "牛津高阶",
-  "anchor": "pros",
+  "anchor": "pro",
   "count": 1,
   "units": [
    "NC4-U2"
@@ -24695,7 +24695,7 @@
   "zh": "星条旗（美国国旗）",
   "en": "the national flag of the US",
   "source": "牛津高阶",
-  "anchor": "stars",
+  "anchor": "star",
   "count": 1,
   "units": [
    "C2-U2"
@@ -24832,7 +24832,7 @@
   "zh": "一点也看不出（死人的样子）",
   "en": "",
   "source": "课本旁注",
-  "anchor": "s",
+  "anchor": "nothing",
   "count": 0,
   "units": [
    "NC4-U3"
@@ -24844,7 +24844,7 @@
   "zh": "（尤用于拿现在和过去比较）如今，而今",
   "en": "used to talk about the present, especially when you are comparing it with the past",
   "source": "牛津高阶",
-  "anchor": "days",
+  "anchor": "day",
   "count": 3,
   "units": [
    "C3-U1",
@@ -25417,7 +25417,7 @@
   "zh": "使值得赞扬；使受尊重",
   "en": "making somebody deserve praise or respect",
   "source": "课本词表",
-  "anchor": "s",
+  "anchor": "credit",
   "count": 0,
   "units": [
    "C1-U4"
@@ -25488,7 +25488,7 @@
   "zh": "近似于；约等于",
   "en": "followed by a number when counting or measuring approximately",
   "source": "牛津高阶",
-  "anchor": "nearest",
+  "anchor": "near",
   "count": 2,
   "units": [
    "NC1-U3",
@@ -26067,7 +26067,7 @@
   "zh": "浮沉；兴衰；荣辱",
   "en": "the mixture of good and bad things in life or in a particular situation or relationship",
   "source": "牛津高阶",
-  "anchor": "ups",
+  "anchor": "up",
   "count": 3,
   "units": [
    "NC2-U3",
@@ -26116,7 +26116,7 @@
   "zh": "（用于过去持续或经常发生的事）曾经",
   "en": "used to say that something happened continuously or frequently during a period in the past",
   "source": "牛津高阶",
-  "anchor": "used",
+  "anchor": "use",
   "count": 56,
   "units": [
    "C1-U3",
@@ -26428,7 +26428,7 @@
   "zh": "洗衣机",
   "en": "an electric machine for washing clothes",
   "source": "牛津高阶",
-  "anchor": "washing",
+  "anchor": "wash",
   "count": 2,
   "units": [
    "C1-U4"
@@ -26686,7 +26686,7 @@
   "zh": "wh- 词；疑问词",
   "en": "a word such as ‘who’, ‘where’, ‘when’, ‘what’, ‘why’ or ‘how’",
   "source": "牛津高阶",
-  "anchor": "wh",
+  "anchor": "word",
   "count": 5,
   "units": [
    "NC1-U4",
@@ -26843,7 +26843,7 @@
   "zh": "当涉及某事（或做某事）时",
   "en": "when it is a question of something",
   "source": "牛津高阶",
-  "anchor": "comes",
+  "anchor": "come",
   "count": 3,
   "units": [
    "C1-U3",
@@ -27036,7 +27036,7 @@
   "zh": "不亚于任何人；不比任何人差",
   "en": "as well as anyone",
   "source": "牛津高阶",
-  "anchor": "best",
+  "anchor": "good",
   "count": 1,
   "units": [
    "C2-U4"
@@ -27369,7 +27369,7 @@
   "zh": "的缩写",
   "en": "",
   "source": "课本旁注",
-  "anchor": "xmas",
+  "anchor": "xma",
   "count": 0,
   "units": [
    "NC4-U1"

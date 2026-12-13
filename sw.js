@@ -9,7 +9,7 @@
    **改完代码要把 VERSION 加一**，否则浏览器可能还在用旧缓存。
    ============================================================ */
 
-const VERSION = "v10";  /* v0.38.2：牛津例句改为内嵌在每条对应释义正下方 */
+const VERSION = "v11";  /* v0.39：英语全面自查精修（词条/变形/锚点/不规则动词/界面文案） */
 const CACHE = "xkfx-" + VERSION;
 
 /* 装机时就抓下来的东西。路径全用相对的——
@@ -29,7 +29,7 @@ const PRECACHE = [
   "./math/index.html",
   "./math/engine.js",
   "./english/index.html",
-  "./english/data.js?v=0.38.1",
+  "./english/data.js?v=0.39",
 
   /* 公式排版：KaTeX 本体 + mhchem（化学式）+ 全部字体。
      字体一起预缓存是为了断网时也能排版——20 个 woff2 合计约 254 KB。 */

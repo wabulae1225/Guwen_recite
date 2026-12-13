@@ -126,13 +126,30 @@ PHRASE_OVERRIDES = {
 }
 
 
-def pick_anchor(phrase):
-    """为词组挑一个核心锚点词，挂到该词的卡片上。"""
+def pick_anchor(phrase, lemma_map=None, word_set=None):
+    """为词组挑一个核心锚点词（优先归回原形且命中词表），确保点击词组能跳到对应词卡。"""
     toks = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", phrase.lower())
     skip = STOP | {"sb", "sth", "somebody", "something", "someone", "one", "one's", "oneself", "do", "doing"}
     content = [t for t in toks if t not in skip]
+    cands = content + [t for t in toks if t not in content]
+    if word_set:
+        for t in cands:
+            if t in word_set:
+                return t
+            lm = lemma_map.get(t, t) if lemma_map else t
+            if lm in word_set:
+                return lm
+            # 常见规则词尾尝试（based -> base, times -> time, things -> thing, going -> go）
+            for suf in ("s", "es", "ed", "d", "ing"):
+                if t.endswith(suf) and len(t) > len(suf) + 2:
+                    stem = t[:-len(suf)]
+                    if stem in word_set:
+                        return stem
+                    if (stem + "e") in word_set:
+                        return stem + "e"
     if content:
-        return content[0]
+        t0 = content[0]
+        return lemma_map.get(t0, t0) if lemma_map else t0
     return toks[0] if toks else ""
 
 
@@ -161,13 +178,14 @@ def main():
     lemma_map = load_ecdict_lemmas()
     od = OALDDict()
     oald_multi = od.all_multiword_keys()
-    # 补充显式高价值短语（含牛津连字符变体）
     oald_multi |= set(PHRASE_OVERRIDES.keys())
     print(f"牛津多词词头候选：{len(oald_multi)} 条")
 
     body = json.load(open(os.path.join(PARSED, "body.json"), encoding="utf-8"))
     vocab = json.load(open(os.path.join(PARSED, "vocab.json"), encoding="utf-8"))
     glosses = json.load(open(os.path.join(PARSED, "glosses.json"), encoding="utf-8"))
+    word_stats = json.load(open(os.path.join(PARSED, "word_stats.json"), encoding="utf-8"))
+    word_set = {x["word"] for x in word_stats}
 
     phrases = {}  # key: lower phrase
 
@@ -181,7 +199,7 @@ def main():
                 "zh": zh,
                 "en": en,
                 "source": source,
-                "anchor": pick_anchor(k),
+                "anchor": pick_anchor(k, lemma_map, word_set),
                 "count": count,
                 "units": set(),
                 "examples": [],

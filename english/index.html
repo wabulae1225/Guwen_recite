@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英语词汇手册</title>
+<title>英语 · 学科复习</title>
 
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#9E2B25">
 <link rel="icon" href="../icons/icon-192.png">
 <script src="../pwa.js" defer></script>
-<script src="data.js?v=0.38.1"></script>
+<script src="data.js?v=0.39"></script>
 
 <style>
 :root{
@@ -204,12 +204,6 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .para-meta{font-size:11.5px;color:var(--ink-faint);margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .para-meta .rd-pill{color:var(--moss);border:1px solid rgba(63,107,82,.35);padding:0 5px;border-radius:2px;font-size:10.5px}
 
-/* 牛津双语例句 */
-.ex-list{display:flex;flex-direction:column;gap:8px}
-.ex-item{background:#fff;border-left:2.5px solid var(--gold);padding:9px 12px;border-radius:0 2px 2px 0}
-.ex-en{font-size:14.5px;line-height:1.6;color:var(--ink)}
-.ex-zh{font-size:13.5px;color:var(--ink-soft);margin-top:4px;line-height:1.55}
-
 /* 翻卡导航 */
 .nav-row{display:flex;align-items:center;gap:8px;margin-top:14px}
 .nav-row .pos-ind{flex:1;text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--ink-soft)}
@@ -218,6 +212,8 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .list-wrap{background:var(--paper-card);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
 .row-item{padding:10px 14px;border-bottom:1px solid rgba(198,202,191,.55);cursor:pointer;
   display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.row-item.no-jump{cursor:default}
+.row-item.no-jump:hover{background:transparent}
 .row-item:last-child{border-bottom:none}
 .row-item:hover{background:#fff}
 .row-item .rw{font-weight:600;font-size:15.5px;color:var(--ink)}
@@ -317,7 +313,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
   <section id="panel-words">
     <div class="opts">
       <div class="search-row">
-        <input id="q-word" type="search" placeholder="搜单词、变形（如 went / stimuli）、中文释义或词组…" autocomplete="off">
+        <input id="q-word" type="search" placeholder="搜单词、变形（如 went / phenomena）、中文释义或词组…" autocomplete="off">
         <button class="btn" id="btn-clear-w">清空</button>
       </div>
       <div class="optrow">
@@ -343,6 +339,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
             <option value="CEFR:B2">CEFR B2</option>
             <option value="CEFR:C1">CEFR C1</option>
             <option value="CEFR:C2">CEFR C2</option>
+            <option value="__wf">含牛津词族 (Word Family)</option>
             <option value="人名">人名</option>
             <option value="中国文化">中国文化词</option>
             <option value="专有名词">专有名词</option>
@@ -490,13 +487,14 @@ table.irr td.v.hl{color:var(--cinnabar)}
     return;
   }
 
-  const ASSET_VER = "0.38.1";
+  const ASSET_VER = "0.39";
+  const EXPECT_DATA_VER = "v0.39";
   window.EN_OALD = window.EN_OALD || {};
   const shardWaiters = {};
   const shardFailed = {};
 
-  // 若旧版 Service Worker 缓存了旧版 data.js（不含牛津分片标记），给醒目提示并允许一键强刷
-  if(!DATA.meta || DATA.meta.version !== "v0.38"){
+  // 若旧版 Service Worker 缓存了旧版 data.js，给醒目提示并允许一键刷新
+  if(!DATA.meta || DATA.meta.version !== EXPECT_DATA_VER){
     const warn = document.createElement("div");
     warn.className = "mode-bar clickable";
     warn.style.marginBottom = "12px";
@@ -655,6 +653,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
     if(!tag) return true;
     if(tag === "__forms") return !!(w.f && Object.keys(w.f).length);
     if(tag === "__phrases") return !!(w.ph && w.ph.length);
+    if(tag === "__wf") return !!w.wf;
     if(tag.startsWith("OX:")) return w.ox === tag.slice(3);
     if(tag.startsWith("CEFR:")) return w.cefr === tag.slice(5);
     return !!(w.tags && w.tags.includes(tag));
@@ -803,7 +802,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
       actions.push(`<button type="button" class="mb-btn" id="${defToggleId}">${fullMode ? `切回简要释义（${briefList.length} 条）` : `切换完整释义（${allS.length} 条）`}</button>`);
     }
     if(hasMoreEx){
-      actions.push(`<button type="button" class="mb-btn" id="${exToggleId}">${fullExMode ? `例句精简（每义 1 句）` : `例句完整（共 ${totalExInShown} 句）`}</button>`);
+      actions.push(`<button type="button" class="mb-btn" id="${exToggleId}">${fullExMode ? `收起例句（每义 1 句）` : `展开完整例句（共 ${totalExInShown} 句）`}</button>`);
     }
     const barHtml = `<div class="mode-bar">
       <span class="mb-label">${statusTxt}</span>
@@ -1151,21 +1150,24 @@ table.irr td.v.hl{color:var(--cinnabar)}
     const slice = res.slice(start, start + PAGE_SIZE);
     const totalPages = Math.ceil(res.length / PAGE_SIZE);
     stage.innerHTML = `<div class="list-wrap">` +
-      slice.map(p => `
-        <div class="row-item" data-anchor="${esc(p.a)}">
+      slice.map(p => {
+        const canJump = wordIndex.has(p.a);
+        return `
+        <div class="row-item${canJump ? "" : " no-jump"}" ${canJump ? `data-anchor="${esc(p.a)}"` : ""}>
           <span class="rw">${esc(p.p)}</span>
           <span class="rzh">${esc(p.zh)}</span>
           <span class="rmeta">${esc(p.src)}${p.cnt ? " · "+p.cnt+"次" : ""}</span>
           ${p.en ? `<div style="width:100%;font-size:12.5px;color:var(--ink-faint);margin-top:2px">${esc(p.en)}</div>` : ""}
           ${p.ex && p.ex[0] ? `<div style="width:100%;font-size:12.5px;color:var(--ink-soft);margin-top:3px">例：${esc(p.ex[0].en)} <span style="color:var(--ink-faint)">(${esc(p.ex[0].loc)})</span></div>` : ""}
-        </div>`).join("") +
+        </div>`;
+      }).join("") +
       (totalPages > 1 ? `<div class="pager">
         <button class="btn sm" id="pp-prev" ${phrasePage<=0?"disabled":""}>上一页</button>
         <span style="font-size:12.5px;color:var(--ink-soft);line-height:28px">${phrasePage+1} / ${totalPages}</span>
         <button class="btn sm" id="pp-next" ${phrasePage>=totalPages-1?"disabled":""}>下一页</button>
       </div>` : "") + `</div>`;
 
-    stage.querySelectorAll(".row-item").forEach(el => {
+    stage.querySelectorAll(".row-item[data-anchor]").forEach(el => {
       el.onclick = () => jumpToWord(el.dataset.anchor);
     });
     const pp = document.getElementById("pp-prev");
