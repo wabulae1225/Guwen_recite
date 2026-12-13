@@ -271,6 +271,7 @@ def main():
         "depeopled": "depeople",
         "panicked": "panic", "ruined": "ruin", "sharpest": "sharp",
         "tvs": "tv", "cafés": "café",
+        "cloning": "clone", "cloned": "clone", "clones": "clone",
     }
 
     def get_lemma(w):

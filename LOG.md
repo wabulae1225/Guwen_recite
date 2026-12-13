@@ -69,7 +69,8 @@ commit message 从 v0.2 起带版本号，代码改动和日志条目对得上�
 | v0.38.1 | 12-13 | 使用者反馈 + AI 定位修复 | **修 PWA 缓存错配导致老用户看不到牛津释义**：旧 `sw.js` 导航走网络、静态资源走缓存，导致新版 `index.html` 配上了旧 `v0.36` 的 `data.js`（无 `w.od` 字段）；给 `data.js` 与 `oald/*.js` 加 `?v=0.38.1` 穿透旧缓存、收紧 `sw.js` 仅读当前版本缓存并升至 `v9`、补版本错配自检条与分片失败重试 | 见该节 |
 | v0.38.2 | 12-13 | 使用者反馈 + AI 立即改版 | **牛津例句改为内嵌在每条对应释义正下方**：按例句已有 `si` 索引精确挂回对应义项下（默认每义 1 句精简、点暖黄条「例句完整」在各义项内原地展开该义全部例句），移除底部例句堆积区；`sw.js` 升 `v10` | 见该节 |
 | v0.39 | 12-13 | 使用者要求全面自查 + AI 深度排雷精修 | **英语全栈自查与 9 处真 bug 修复**：救回 `depend`/`deprive`/`rid`/`behalf` 等 12 个短语动词/习语型真英语词、清零 39 处 `vfr`/`infl` 中英粘连、词组死锚点由 125 降至 6（99.5% 可跳词卡）、剔除 4 个不规则动词误判并校准 `tear`/`slide` 等动词义、修 131 条课本英释连句、清 `a→As`/`i→Is` 与 2 处 PDF 碎片、增「含牛津词族」筛选与文案精修 | `5dab18a` |
-| v0.40 | 12-13 | 使用者指正人名未大写 + 启动第二轮深度自查精修 | **英语第二轮深度排雷与架构精修（11 项根因级修复）**：732 个人名/地名/国家/国籍/月份/星期/缩写与代词 `I` 规范大写；修复 ECDICT 归原形误切 20+ 专名（`Archimedes`/`Charles`/`Dumas`/`Ernest`/`James`/`Mars`/`Nanning`/`Wales`/`Xmas` 等）与注脚数字切掉首字母（`5Maggie→aggie`/`4Kelvin→elvin`/`8dying→ying`）；纠偏 38 组牛津双大小写同形词误配（`John` 不再显示厕所、`Tom` 不再显示公猫、`China` 先显中国、`Shanghai` 不再显示诓骗、`do`/`an`/`am`/`Ms`/`ID` 归正）；恢复 235 条 Extra Examples 中文译文；剥离词缀/带点缩写捆绑与 54 处复合词性逗号、清除 `div.collapse` 漏中文与 `<br>` 粘连；救回 `must-read`/`pick-up` 与重音词 `café`/`Málaga`/`Lumière`/`Musée`；修正 v0.39 `tb.en` 误插分号并清 `tb.zh`/`tb.en` 乱码音标；通用专名兜底 62→0、不规则动词误判 160→145 净清零；拼写与检索全面大小写兼容并增专名大小写温馨提醒 | `4a63e83` |
+| v0.40 | 12-13 | 使用者指正人名未大写 + 启动第二轮深度自查精修 | **英语第二轮深度排雷与架构精修（11 项根因级修复）**：732 个人名/地名/国家/国籍/月份/星期/缩写与代词 `I` 规范大写（注：含 88 个 OALD 重定向普通词误大写，v0.41 已修正为 644 词）；修复 ECDICT 归原形误切 20+ 专名与注脚数字切掉首字母；纠偏 38 组牛津双大小写同形词误配；恢复 235 条 Extra Examples 中文译文；剥离词缀/带点缩写捆绑与 54 处复合词性逗号、清除 `div.collapse` 漏中文与 `<br>` 粘连；救回 `must-read`/`pick-up` 与重音词；清 `tb.zh`/`tb.en` 乱码音标；通用专名兜底 62→0、不规则动词 160→145；拼写与检索全面大小写兼容 | `4a63e83` `9cd7570` |
+| v0.41 | 12-13 | 使用者截图指正 + AI 实拍视觉巡检精修 | **英语实拍截图巡检与 10 项根因精修**：全量 3,600+ 处英文弯撇号/弯引号统一半角 ASCII + CSS 拉丁优先字体栈 `--en-sans`（根治 `at a snail’  s pace` 中文字体宽间隙）；牛津解析全局启用 `strict_case=True` 彻底杜绝 150+ 词大小写串台（`pace` 不再混 `PACE`、`China` 不再混 `china`）；修正 v0.40 `is_proper_fb` 误大写 88 个 OALD 重定向普通词（`advisor`/`blogs`/`fewer` 等归小写，规范大写 644 词零误判）；修复 68 处 `tb.zh` 错位词性分号（`来回踱步 n;   速度` → `来回踱步；n. 速度`）；清除 9 条单字母练习选项废词组（`c a`/`d a`/`e g` 等）、`Generation Z Z` 笔误与 `clon` 伪原形；修复 43 段课本数字粘连（`2Feeling` → `2 Feeling`）；纠偏 `Atlantic`/`Pacific`/`Carraway` 与不规则动词 `be`/`bite`/`blow` 释义；去重非牛津卡单元分布并打磨 `<mark>` 边距与移动端占位文案；全量 11 道自检 + 5,700 词零露底 + 实拍前后截图肉眼复核全过 | 见该节 |
 
 
 ---
@@ -3199,3 +3200,54 @@ AI 编写专项全库审计脚本，逐条扫描 5,710 词、26 个牛津分片�
    - 主例句 `<span class="x">` 把 `<xt><chn>` 放在内部，而 Extra Examples `<span class="unx">` 把 `<undt><chn>` 放在父 `<li>` 同级；
    - `<span class="def">` 内部可能嵌 `<div class="collapse">` 文化小框（含 `<unboxx><chn>`）与 `<br>`，抽取英文定义时必须排除 `collapse`/`unboxx`/`chn` 并把 `<br>` 转为空格。
 4. **规范展示大小写与内部小写键分离**：`data.js` 的 `w.w` 存规范展示写法（`Shakespeare`、`China`、`I`、`UNESCO`、`T-shirt`），`oald/*.js` 的键、前端 `wordIndex`/`w._k`/`wrongMap` 统一用 `.toLowerCase()`，既让所有 UI/提示/对照/朗读（如 `USA`/`ID`/`TV` 按字母拼读）自然正确，又 100% 兼容老用户浏览器里已存的小写错题本。
+
+---
+---
+
+# v0.41（2026-12-13）　实拍截图视觉巡检：英文引号字体、全局严格大小写隔离与 10 项细节精修
+
+## 一、缘起
+
+> 使用者上传两张 `pace` 单词卡截图并指出：「引号和撇用了中文引号？怎么空这么多？还有大小写得区分一下啊？你告诉我大写的PACE和小写的pace怎么能混为一谈呢，然后你再自己找找问题，特别是拍照片找一找，继续修改写日志」
+
+AI 先精读使用者上传的两张截图，再用 Playwright 对线上/本地页面做了一轮 **11 张实拍截图巡检**（覆盖桌面 `pace`/`China`/`Atlantic`/`Shakespeare`/`tackle`/`a`/词组页/不规则动词表/拼写页与 390px 移动端），再结合全库扫描，一口气揪出并修清 **10 类肉眼可见 + 底层根因问题**。
+
+## 二、10 项问题剖析与修复清单
+
+| # | 实拍与全库揪出的问题 | 根因剖析 | 修复结果 |
+|---|---|---|---|
+| 1 | **英文弯撇号/弯引号出现巨大空白**（如截图里的 `at a snail’  s pace`、`Last year’  s champion`，全库达 3,600+ 处） | ① OALD 与 PDF 原文使用 Unicode 弯撇号 `’`/`‘` 和弯引号 `“`/`”`；② [`english/index.html`](english/index.html) 的 `--sans` 字体栈把中文字体（`PingFang SC`、`Microsoft YaHei`、`Noto Sans SC`）排在最前面，中文字体遇到 `’`/`“` 会直接按全角中文标点渲染，右侧留出半个汉字宽的空白 | **数据 + 样式双层根治**：[`oald.py`](english/tools/oald.py) 新增 `_norm_en_quotes()`、[`build.py`](english/tools/build.py) 新增 `norm_en_quotes()`，将全部英文字段（`paras[].t`、`tb.en`、`od.s.en/cf/g/lb`、`od.ex.en`、`od.idm`、`od.col`、`phrases`）的弯撇号/弯引号统一为标准半角 ASCII `'`/`"`（同时原样保留中文 `<chn>` 内的中文引号 `“”`）；前端新增拉丁优先字体栈 `--en-sans`（`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, ...`）用于所有英文区域，全库英文弯引号 **3,600+ → 0** |
+| 2 | **大写的 `PACE` 与小写的 `pace` 混为一谈**（`pace` 卡片义项 1 直接出现 `PACE = 警察和刑事证据法`；`China` 仍混有小写 `china = 瓷器`；全库约 150 个词存在大小写双条目串台，如 `bat/BAT`、`goat/GOAT`、`who/WHO`、`steam/STEAM`、`stem/STEM`、`kiss/KISS`、`salt/SALT`、`sin/SIN`） | v0.40 仅对 `STRICT_CASE_OALD` 名单里 38 个词开启 `strict_case=True`，其余 110+ 个小写普通词仍保留了同条 HTML 里附带的全大写缩写/机构/专名 `<div class="entry">` | [`oald.py`](english/tools/oald.py) 将 `parse_word()` 默认参数升级为 `strict_case=True`，`target_case = prefer_case or word`：只要存在严格同大小写条目就彻底剔除异大小写条目；若多条目均与目标拼写同形但大小写全不匹配（如查 `Tom` 却只有小写 `tom`），整条返回 `None` 走专名兜底；[`build.py`](english/tools/build.py) 对全部 5,700 词全局传入 `prefer_case=disp, strict_case=True`，`pace` 彻底清除 `PACE`、`China` 彻底清除 `china` |
+| 3 | **v0.40 隐藏退化：88 个 OALD 重定向普通英文词被误判为专名大写**（如 `Advisor`、`Anymore`、`Anytime`、`Blogs`、`Blond`、`Emails`、`Ethics`、`Fewer`、`Quizzes`、`Traveled` 等） | v0.40 `build.py` 的 `is_proper_fb` 用 `not oald_hws` 判断「不在牛津词典里」，但 `advisor→adviser`、`blogs→blog`、`fewer→few` 这类 `@@@LINK=` 重定向词的目标词头拼写与原词不同，导致 `get_headwords()` 返回空列表，误触发了「无牛津条目则按专名首字母大写」逻辑 | `build.py` 改为以 `has_od = (not skip_od) and od.has_word(w)` 判定是否在 OALD 中；对 `@@@LINK=` 跳转词改为核查 MDX 原键大小写（仅当全部 MDX 键均大写如 `Olympics` 才大写），88 个普通词全数恢复规范小写，规范大写净准为 **644 词**（逐条审计零误判） |
+| 4 | **68 条课本词表 `tb.zh` 词性前出现错位分号与多余空格**（使用者截图 `pace` 中 `来回踱步 n;   （移动的）速度；步速`；以及 `adolescent`、`attack` 等 68 词） | 教材 PDF 词表第二词性的 `.` 在解析时被转成 `;`/`；` 且前缺分隔分号 | `build.py` `clean_tb_zh()` 新增正则把 `([^\s；;])\s+(n|v|vt|vi|adj|adv|prep|conj|pron|det|num|excl|aux|phr)\s*[;；]\s*` 规范为 `\1；\2. `，`pace` 变为清爽的 `来回踱步；n. （移动的）速度；步速`，全库错位词性分号 **68 → 0** |
+| 5 | **实拍 `a` 卡片揪出 9 条练习题选项废词组 + `Generation Z Z` 笔误 + `clon` 伪原形**（移动端实拍 `a` 时发现挂着 `c a = California`、`d a = district attorney`，源于课文选择题标号 `C. A...`、`D. A...`；`count.py` 把 `cloning` 错切成 `clon`） | `phrases.py` 抽取 2-gram 时未过滤除 `a`/`i` 之外的单字母孤词；`count.py` 缺 `cloning→clone` 映射 | [`phrases.py`](english/tools/phrases.py) 过滤含非 `a`/`i` 单字母孤词及 `wi fi`/`i go` 等噪声并修正 `Generation Z Z → Generation Z`（词组净 1,224 条，有效锚点 99.8%）；[`count.py`](english/tools/count.py) 补 `cloning/cloned/clones → clone` 并在 `build.py` 把 `clon` 列入废词防线（词表净 5,700 词） |
+| 6 | **43 段课本自然段出现段落编号与词粘连**（实拍 `Atlantic` 卡片时看到 `2Feeling a little uneasy... 3Upset by the bad news`） | v0.40 仅在分词匹配时临时拆开了数字与字母，存进 `paras[].t` 展示文本时未做同样清理 | `build.py` 新增 `clean_para_text()` 并在 `build_textbook_para_index()` 入库前统一拆分段落/空号数字与 3+ 字母词（严格保护 `1st/2nd/3rd/4th/10km/50ml` 等序数和单位），43 处粘连全部清零 |
+| 7 | **实拍揪出 3 个地理/文学专名误命中牛津无关义**（`Atlantic` 显《大西洋月刊》、`Pacific` 小写显 `adj. 和平的`、`Carraway` 显香料「葛缕子」） | 这 3 个词在课本里均为专有名词，OALD 里却对应同名刊物、普通形容词或近似拼写词 | `build.py` 将 `Atlantic`/`Pacific`/`Carraway` 纳入 `CANONICAL_CASE` + `SKIP_OALD_PROPER` + `KNOWN_FALLBACK_ZH`，分别显示「大西洋」「太平洋」「卡拉威（《了不起的盖茨比》叙述者）」 |
+| 8 | **不规则动词表（实拍）`be` 释义晦涩、`bite`/`blow` 中文重复词 + 防重定向正则动词混入** | `be` 的牛津第 1 义为用法说明 `(提供名称或信息时用)`；`bite` 合并两条动词义后出现 `咬；叮；蜇；咬`；恢复 88 个重定向词小写后需防 `blogs→blog` 借壳混入不规则表 | `build.py` 用 `oi["key"].lower().replace("-", "") != w.replace("-", "")` 精准排除重定向词（同时完整保留 `come`/`cut`/`put`/`run`/`lay`/`baby-sit` 等自变形不规则原形，净准 **145 个**）；为 `be` 定制「是；存在；成为」，并对合并后的动词释义按分号去重（`bite` → `咬；叮；蜇`，`blow` → `吹；刮`） |
+| 9 | **非牛津卡片单元分布重复显示 + `<mark>` 高亮右边距 + 移动端搜索框占位截断**（实拍 `Shakespeare` 卡片在释义框内与卡片底部各显示了一遍单元列表；`pace .` 句号略松；390px 手机端搜索框 placeholder 被截断） | `renderOaldSenses()` 非牛津分支与卡片底栏重复输出 `w.u`；`mark` 水平内边距 `2.5px` 略宽；搜索框 placeholder 过长 | [`english/index.html`](english/index.html) 移除非牛津分支的重复 `· 分布：...`、收紧 `mark` 为 `padding: 0 1.5px`、缩短 `#q-word` 提示语为「搜单词、变形、中文释义或词组…」，并升级 `ASSET_VER = "0.41"`、`EXPECT_DATA_VER = "v0.41"` 与 [`sw.js`](sw.js) **`v13`** |
+| 10 | **补充 `oald.py` 摘要词性去重与 `build.py` 第 10 道实拍专项守卫** | 牛津同词性多义拼入 `summary_zh` 时出现 `n. 能力；n. 才能` 冗余前缀；需把本轮 4 类实拍问题固化进自动化门禁防回归 | `oald.py` 合并相邻同词性前缀；`build.py` 升级至 **十一道自动自检**，硬断言英文弯引号 `= 0`、11 组典型大小写串台 `= []`、`tb.zh` 错位词性分号 `= 0`、废词组 `= []` 及重定向普通词小写守卫 |
+
+## 三、验收结果（全通）
+
+- **`build.py` 十一道自动自检全过**：
+  - 词表 **5,700 词**（规范大写 **644 词**，零误判；牛津覆盖 **5,224 词 = 91.6%**；书后词表 1,440 词漏收 0；通用专名兜底 0）；
+  - 零第三方可见源、零脚本泄露、全量繁体 **0**、缺译例句 **0**、英释含中文 **0**、词性残逗号 **0**、tb 乱码音标 **0**；
+  - v0.41 实拍专项守卫：**英文弯引号 0**、**大小写串台 []**、**tb 词性错位分号 0**、**废词组 []**；
+  - 词组与搭配 **1,224 条**（有效锚点 1,221 = 99.8%）、不规则动词 **145 个**、课本完整自然段 **1,559 段**；
+  - 文件体积：`english/data.js` = **4.21 MB**，`english/oald/a..z.js` 合计 = **9.99 MB**（均每分片 394 KB）。
+- **全量 5,700 词 × 26 分片拼写模式零露底扫描**：**0 露底 / 5,700**；
+- **Playwright 实拍修复后 9 张截图 + 肉眼逐张验收**：
+  - 桌面 `pace`（简要 & 完整）：`来回踱步；n. （移动的）速度；步速`、`at a snail's pace` 紧凑清晰、零 `PACE`；
+  - 桌面 `China`：仅显中国（东亚国家），零 `china` 瓷器，课本 `"China's BeiDou is the world's BeiDou"` 引号撇号利落；
+  - 桌面 `Atlantic`：大西洋，零《大西洋月刊》，`2 Feeling... 3 Upset...` 间距正常，零重复单元分布；
+  - 桌面 `Shakespeare`：单次单元分布，排版干净；
+  - 桌面 `a`：零 `c a`/`d a` 废词组，`She's a friend of my father's` 撇号清爽；
+  - 不规则动词表：`be` 显「是；存在；成为」，`bite`/`blow` 无重复词，`come`/`cut`/`put`/`run`/`lay` 完整保留（145/145）；
+  - 拼写模式 + 移动端 390px `pace`：零横向溢出、搜索框文案完整显示、控制台与页面报错 **0**。
+
+## 四、踩坑与架构经验（留给后续接手者）
+
+1. **中文字体栈 + Unicode 弯引号 = 视觉灾难**：只要 `--sans` 把中文字体（`PingFang SC` / `Microsoft YaHei` / `Noto Sans SC`）排在最前面，英文里的 `’`/`“` 就会被渲染成全角中文引号并带半个汉字宽的空白。英文展示区域必须**同时**做两件事：① 数据层把英文文本的 `’`/`‘`/`“`/`”` 规范为半角 `'`/`"`；② CSS 给英文元素单独指定拉丁优先字体栈 `--en-sans`。
+2. **区分「不在 OALD」与「OALD `@@@LINK=` 重定向」**：`od.get_headwords(w)` 对重定向词（`advisor → adviser`、`blogs → blog`）会返回空列表，绝不能拿 `not oald_hws` 当作「词典未收、按专名大写」的依据；必须用 `od.has_word(w)` 配合 MDX 原键大小写判定。
+3. **过滤不规则动词别误杀自变形动词**：ECDICT 中 `come`、`cut`、`put`、`read`、`run` 等不规则动词因为过去式或过去分词与原形同形，也会带有 `0:<self>` 字段；判断「重定向屈折词」应比对 OALD 实际命中键 `oi["key"].lower().replace("-", "") != w.replace("-", "")`，而不要笼统检查 `"0:" in exchange`。
+4. **真机/无头浏览器实拍截图不可替代**：本轮的 `at a snail’  s pace` 全角间隙、`come/pace` 课本 `n;` 分号、`a` 的 `c a/d a` 废词组、`Atlantic` 段落 `2Feeling` 粘连、`Shakespeare` 重复单元分布、`be/bite` 不规则动词文案，全是靠「拍照片肉眼看」才能一眼发现的真实体验问题。

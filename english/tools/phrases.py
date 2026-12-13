@@ -156,10 +156,13 @@ def pick_anchor(phrase, lemma_map=None, word_set=None):
 def is_good_oald_phrase(g):
     if g in KEEP_HIGH_VALUE:
         return True
-    if g in NOISE_PHRASES:
+    if g in NOISE_PHRASES or g in {"wi fi", "i go"}:
         return False
     toks = g.split()
     if len(toks) < 2 or len(toks) > 5:
+        return False
+    # 排除练习选项字母误匹配（c a / d a / e g / p m / e learning / t shirt 等含非 a/i 的单字母词）
+    if any(len(t) == 1 and t not in ("a", "i") for t in toks):
         return False
     if len(toks) == 2 and all(t in STOP for t in toks):
         return False
@@ -190,12 +193,17 @@ def main():
     phrases = {}  # key: lower phrase
 
     def add_phrase(ph, zh, source, en="", book="", unit=0, count=0):
-        k = re.sub(r"\s+", " ", ph.strip()).lower()
+        ph_clean = re.sub(r"\s+", " ", ph.strip())
+        if ph_clean == "Generation Z Z":
+            ph_clean = "Generation Z"
+            if zh.startswith("世代"):
+                zh = "Z " + zh
+        k = ph_clean.lower()
         if not k or " " not in k:
             return
         if k not in phrases:
             phrases[k] = {
-                "phrase": re.sub(r"\s+", " ", ph.strip()),
+                "phrase": ph_clean,
                 "zh": zh,
                 "en": en,
                 "source": source,

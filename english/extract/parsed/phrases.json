@@ -1886,7 +1886,7 @@
  {
   "phrase": "at home",
   "zh": "在家里",
-  "en": "in a person’s own house, flat, etc.",
+  "en": "in a person's own house, flat, etc.",
   "source": "牛津高阶",
   "anchor": "home",
   "count": 12,
@@ -2071,7 +2071,7 @@
  {
   "phrase": "at the crossroads",
   "zh": "（人生或发展）处于关键时刻，在紧要关头",
-  "en": "at an important point in somebody’s life or development",
+  "en": "at an important point in somebody's life or development",
   "source": "牛津高阶",
   "anchor": "crossroads",
   "count": 1,
@@ -2216,7 +2216,7 @@
  {
   "phrase": "away from home",
   "zh": "离开家",
-  "en": "away from a person’s own house, flat, etc.",
+  "en": "away from a person's own house, flat, etc.",
   "source": "牛津高阶",
   "anchor": "away",
   "count": 3,
@@ -3448,7 +3448,7 @@
  {
   "phrase": "broad minded",
   "zh": "愿意听取他人意见的；胸怀宽阔的；有气量的",
-  "en": "willing to listen to other people’s opinions and accept behaviour that is different from your own",
+  "en": "willing to listen to other people's opinions and accept behaviour that is different from your own",
   "source": "牛津高阶",
   "anchor": "broad",
   "count": 2,
@@ -3585,7 +3585,7 @@
  {
   "phrase": "business plan",
   "zh": "业务计划；商业计划；商业计划书",
-  "en": "a document that describes a business’s aims for the future and the ways in which the business hopes to achieve those aims",
+  "en": "a document that describes a business's aims for the future and the ways in which the business hopes to achieve those aims",
   "source": "牛津高阶",
   "anchor": "business",
   "count": 2,
@@ -3708,30 +3708,6 @@
    {
     "en": "By the way, Felix says “hello”.",
     "loc": "NC1-U1 p.19",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "c a",
-  "zh": "加利福尼亚",
-  "en": "California",
-  "source": "牛津高阶",
-  "anchor": "a",
-  "count": 2,
-  "units": [
-   "C2-U2",
-   "C3-U3"
-  ],
-  "examples": [
-   {
-    "en": "c A lesson where the speaker’s teacher described the beautiful places he longed for.",
-    "loc": "C2-U2 p.41",
-    "reading": false
-   },
-   {
-    "en": "c A person who is aware of what is going on and doesn’t stand out from the crowd.",
-    "loc": "C3-U3 p.53",
     "reading": false
    }
   ]
@@ -3897,7 +3873,7 @@
  {
   "phrase": "care of",
   "zh": "（以别人的地址给某人写信时用）由某人转交",
-  "en": "used when writing to somebody at another person’s address",
+  "en": "used when writing to somebody at another person's address",
   "source": "牛津高阶",
   "anchor": "care",
   "count": 4,
@@ -4369,7 +4345,7 @@
  {
   "phrase": "climate change",
   "zh": "气候变化",
-  "en": "changes in the earth’s weather, including changes in temperature, wind patterns and rainfall, especially the increase in the temperature of the earth’s atmosphere that is caused by the increase of particular gases, espec",
+  "en": "changes in the earth's weather, including changes in temperature, wind patterns and rainfall, especially the increase in the temperature of the earth's atmosphere that is caused by the increase of particular gases, espec",
   "source": "牛津高阶",
   "anchor": "climate",
   "count": 4,
@@ -5203,31 +5179,6 @@
    {
     "en": "Newspapers are part of our daily life; without them we’d be cut off from reality.",
     "loc": "NC4-U1 p.19",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "d a",
-  "zh": "地方检察官",
-  "en": "district attorney a lawyer who is responsible for bringing criminal charges against somebody in a particular area or state",
-  "source": "牛津高阶",
-  "anchor": "a",
-  "count": 3,
-  "units": [
-   "C1-U3",
-   "C2-U2",
-   "C3-U3"
-  ],
-  "examples": [
-   {
-    "en": "a one of the items of food that you need to cook something b a special oven used in an Indian restaurant c the instructions for cooking something d a professional cook e a powder used to give flavour to food, e.g.",
-    "loc": "C1-U3 p.60",
-    "reading": false
-   },
-   {
-    "en": "d A lesson where the speaker learnt about geography.",
-    "loc": "C2-U2 p.41",
     "reading": false
    }
   ]
@@ -6123,70 +6074,6 @@
   "examples": []
  },
  {
-  "phrase": "e g",
-  "zh": "例如（源自拉丁文 exempli gratia）",
-  "en": "for example (from Latin ‘exempli gratia’)",
-  "source": "牛津高阶",
-  "anchor": "e",
-  "count": 47,
-  "units": [
-   "C1-U1",
-   "C1-U2",
-   "C1-U3",
-   "C1-U4",
-   "C3-U1",
-   "C3-U2",
-   "C3-U3",
-   "C3-U4",
-   "NC1-U3",
-   "NC1-U4",
-   "NC2-U1",
-   "NC2-U2",
-   "NC2-U3",
-   "NC2-U4",
-   "NC3-U1",
-   "NC3-U3",
-   "NC3-U4",
-   "NC4-U1",
-   "NC4-U3"
-  ],
-  "examples": [
-   {
-    "en": "(1) A word or an expression for everyday objects, made of two nouns (e.g.",
-    "loc": "C1-U1 p.14",
-    "reading": false
-   },
-   {
-    "en": "(2) An adjective followed by a preposition for expressing feelings (e.g.",
-    "loc": "C1-U1 p.14",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "e learning",
-  "zh": "电子学习；在线学习",
-  "en": "a system of learning that uses electronic media, typically over the internet",
-  "source": "牛津高阶",
-  "anchor": "learn",
-  "count": 2,
-  "units": [
-   "C1-U1"
-  ],
-  "examples": [
-   {
-    "en": "And later this afternoon, I’ll take part in a meeting about UNICEF’s e-learning project for parents.",
-    "loc": "C1-U1 p.15",
-    "reading": false
-   },
-   {
-    "en": "The UNICEF e-learning project is one such programme.",
-    "loc": "C1-U1 p.16",
-    "reading": false
-   }
-  ]
- },
- {
   "phrase": "eco friendly",
   "zh": "对环境无害的；环保的",
   "en": "not harmful to the environment",
@@ -6945,7 +6832,7 @@
  {
   "phrase": "fill in",
   "zh": "暂时代替；临时补缺",
-  "en": "to do somebody’s job for a short time while they are not there",
+  "en": "to do somebody's job for a short time while they are not there",
   "source": "牛津高阶",
   "anchor": "fill",
   "count": 31,
@@ -7455,7 +7342,7 @@
  {
   "phrase": "for example",
   "zh": "例如（源自拉丁文 exempli gratia）",
-  "en": "for example (from Latin ‘exempli gratia’)",
+  "en": "for example (from Latin 'exempli gratia')",
   "source": "牛津高阶",
   "anchor": "example",
   "count": 22,
@@ -7992,9 +7879,9 @@
   "examples": []
  },
  {
-  "phrase": "Generation Z Z",
-  "zh": "世代，西方国家泛指“95 后”",
-  "en": "",
+  "phrase": "Generation Z",
+  "zh": "Z 世代，西方国家泛指“95 后”",
+  "en": "the group of people who were born between the late 1990s and the early 2010s, who are regarded as being very familiar with the internet",
   "source": "课本旁注",
   "anchor": "generation",
   "count": 0,
@@ -8658,7 +8545,7 @@
  {
   "phrase": "global warming",
   "zh": "全球（气候）变暖；地球大气层变暖",
-  "en": "the increase in temperature of the earth’s atmosphere that is caused by the increase of particular gases, especially carbon dioxide",
+  "en": "the increase in temperature of the earth's atmosphere that is caused by the increase of particular gases, especially carbon dioxide",
   "source": "牛津高阶",
   "anchor": "global",
   "count": 7,
@@ -10334,7 +10221,7 @@
  {
   "phrase": "hide and seek",
   "zh": "捉迷藏游戏",
-  "en": "a children’s game in which one player covers his or her eyes while the other players hide, and then tries to find them",
+  "en": "a children's game in which one player covers his or her eyes while the other players hide, and then tries to find them",
   "source": "牛津高阶",
   "anchor": "hide",
   "count": 1,
@@ -10635,7 +10522,7 @@
  {
   "phrase": "how can you",
   "zh": "（表示很不赞同或吃惊）你怎么能",
-  "en": "used to show that you think somebody’s behaviour is very bad or are very surprised by it",
+  "en": "used to show that you think somebody's behaviour is very bad or are very surprised by it",
   "source": "牛津高阶",
   "anchor": "how",
   "count": 5,
@@ -10662,7 +10549,7 @@
  {
   "phrase": "how could you",
   "zh": "（表示很不赞同或吃惊）你怎么能",
-  "en": "used to show that you think somebody’s behaviour is very bad or are very surprised by it",
+  "en": "used to show that you think somebody's behaviour is very bad or are very surprised by it",
   "source": "牛津高阶",
   "anchor": "how",
   "count": 1,
@@ -10829,39 +10716,6 @@
    {
     "en": "Shall I give you some more information?",
     "loc": "NC2-U4 p.72",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "i go",
-  "zh": "去；走",
-  "en": "to move or travel from one place to another",
-  "source": "牛津高阶",
-  "anchor": "go",
-  "count": 15,
-  "units": [
-   "C1-U2",
-   "C1-U3",
-   "C2-U1",
-   "C3-U3",
-   "NC2-U1",
-   "NC2-U2",
-   "NC2-U3",
-   "NC2-U4",
-   "NC3-U2",
-   "NC3-U3",
-   "NC4-U4"
-  ],
-  "examples": [
-   {
-    "en": "Last week I went to Queenstown in New Zealand.",
-    "loc": "C1-U2 p.37",
-    "reading": false
-   },
-   {
-    "en": "I had some apple juice before I went to bed.",
-    "loc": "C1-U3 p.51",
     "reading": false
    }
   ]
@@ -14286,7 +14140,7 @@
  {
   "phrase": "look in",
   "zh": "（尤指当某人生病或需要帮助时到其住所）短暂探访",
-  "en": "to make a short visit to a place, especially somebody’s house when they are ill or need help",
+  "en": "to make a short visit to a place, especially somebody's house when they are ill or need help",
   "source": "牛津高阶",
   "anchor": "look",
   "count": 2,
@@ -15013,7 +14867,7 @@
  {
   "phrase": "make up",
   "zh": "化妆；上妆",
-  "en": "to put powder, lipstick, etc. on your/somebody’s face to make it more attractive or to prepare for an appearance in the theatre, on television, etc.",
+  "en": "to put powder, lipstick, etc. on your/somebody's face to make it more attractive or to prepare for an appearance in the theatre, on television, etc.",
   "source": "牛津高阶",
   "anchor": "make",
   "count": 9,
@@ -15077,7 +14931,7 @@
  {
   "phrase": "make up with",
   "zh": "化妆；上妆",
-  "en": "to put powder, lipstick, etc. on your/somebody’s face to make it more attractive or to prepare for an appearance in the theatre, on television, etc.",
+  "en": "to put powder, lipstick, etc. on your/somebody's face to make it more attractive or to prepare for an appearance in the theatre, on television, etc.",
   "source": "牛津高阶",
   "anchor": "make",
   "count": 1,
@@ -16187,7 +16041,7 @@
  {
   "phrase": "non defining",
   "zh": "非限定性的",
-  "en": "giving extra information about a noun phrase, inside commas in writing or in a particular intonation in speech. In ‘My brother, who lives in France, is coming to Rome with us’, the part between the commas is a non-defini",
+  "en": "giving extra information about a noun phrase, inside commas in writing or in a particular intonation in speech. In 'My brother, who lives in France, is coming to Rome with us', the part between the commas is a non-defini",
   "source": "牛津高阶",
   "anchor": "define",
   "count": 4,
@@ -16947,7 +16801,7 @@
  {
   "phrase": "old man",
   "zh": "老公；老爸",
-  "en": "a person’s husband or father",
+  "en": "a person's husband or father",
   "source": "牛津高阶",
   "anchor": "old",
   "count": 31,
@@ -18320,32 +18174,6 @@
    {
     "en": "Oxford English Dictionary.",
     "loc": "NC3-U4 p.91",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "p m",
-  "zh": "下午，午后（源自拉丁文 post meridiem）",
-  "en": "between 12 o’clock in the day and 12 o'clock at night (from Latin ‘post meridiem’)",
-  "source": "牛津高阶",
-  "anchor": "p",
-  "count": 5,
-  "units": [
-   "C1-U3",
-   "NC1-U2",
-   "NC3-U1",
-   "NC4-U1"
-  ],
-  "examples": [
-   {
-    "en": "Dinner: 5By 5:00 p.m.",
-    "loc": "C1-U3 p.51",
-    "reading": false
-   },
-   {
-    "en": "Party at 7:30 p.m., Red Fish Restaurant, No.",
-    "loc": "C1-U3 p.55",
     "reading": false
    }
   ]
@@ -19780,7 +19608,7 @@
  {
   "phrase": "quotation marks",
   "zh": "引号",
-  "en": "a pair of marks (‘ ’) or (“ ”) placed around a word, sentence, etc. to show that it is what somebody said or wrote, that it is a title or that you are using it in an unusual way",
+  "en": "a pair of marks (' ') or (\" \") placed around a word, sentence, etc. to show that it is what somebody said or wrote, that it is a title or that you are using it in an unusual way",
   "source": "牛津高阶",
   "anchor": "quotation",
   "count": 3,
@@ -22285,7 +22113,7 @@
  {
   "phrase": "stand in",
   "zh": "代替，顶替（某人）",
-  "en": "to take somebody’s place",
+  "en": "to take somebody's place",
   "source": "牛津高阶",
   "anchor": "stand",
   "count": 6,
@@ -22964,54 +22792,6 @@
    "NC4-U3"
   ],
   "examples": []
- },
- {
-  "phrase": "t shirt",
-  "zh": "T 恤衫；短袖汗衫",
-  "en": "an informal shirt, usually with short sleeves (= arms) no collar or buttons, or just a few buttons at the top",
-  "source": "牛津高阶",
-  "anchor": "shirt",
-  "count": 23,
-  "units": [
-   "C3-U2",
-   "NC2-U3"
-  ],
-  "examples": [
-   {
-    "en": "When they put them on, you can’t tell the difference between the rich and the poor.” At the front of Abeke’s store is a cotton T-shirt with the words “Get Real”.",
-    "loc": "C3-U2 p.27",
-    "reading": true
-   },
-   {
-    "en": "It’s a simple T-shirt, but it has a long story.",
-    "loc": "C3-U2 p.27",
-    "reading": true
-   }
-  ]
- },
- {
-  "phrase": "t shirts",
-  "zh": "T 恤衫；短袖汗衫",
-  "en": "an informal shirt, usually with short sleeves (= arms) no collar or buttons, or just a few buttons at the top",
-  "source": "牛津高阶",
-  "anchor": "shirt",
-  "count": 6,
-  "units": [
-   "C2-U3",
-   "C3-U2"
-  ],
-  "examples": [
-   {
-    "en": "We also buy the same products—smartphones, big burgers and T-shirts—from huge, global companies.",
-    "loc": "C2-U3 p.46",
-    "reading": true
-   },
-   {
-    "en": "(1) How many T-shirts have you got?",
-    "loc": "C3-U2 p.27",
-    "reading": false
-   }
-  ]
  },
  {
   "phrase": "table tennis",
@@ -24259,7 +24039,7 @@
  {
   "phrase": "the ice age",
   "zh": "冰期；冰川期；冰河时代",
-  "en": "one of the long periods of time, thousands of years ago, when much of the earth’s surface was covered in ice",
+  "en": "one of the long periods of time, thousands of years ago, when much of the earth's surface was covered in ice",
   "source": "牛津高阶",
   "anchor": "ice",
   "count": 1,
@@ -25231,7 +25011,7 @@
  {
   "phrase": "to face",
   "zh": "当着某人的面",
-  "en": "if you say something to somebody’s face, you say it to them directly rather than to other people",
+  "en": "if you say something to somebody's face, you say it to them directly rather than to other people",
   "source": "牛津高阶",
   "anchor": "face",
   "count": 4,
@@ -25601,7 +25381,7 @@
  {
   "phrase": "too bad",
   "zh": "（等于说“倒霉”或“可惜”，实际上并无同情之意）",
-  "en": "used to say ‘bad luck’ or ‘it’s a shame’ when you do not really mean it",
+  "en": "used to say 'bad luck' or 'it's a shame' when you do not really mean it",
   "source": "牛津高阶",
   "anchor": "too",
   "count": 2,
@@ -26684,7 +26464,7 @@
  {
   "phrase": "wh word",
   "zh": "wh- 词；疑问词",
-  "en": "a word such as ‘who’, ‘where’, ‘when’, ‘what’, ‘why’ or ‘how’",
+  "en": "a word such as 'who', 'where', 'when', 'what', 'why' or 'how'",
   "source": "牛津高阶",
   "anchor": "word",
   "count": 5,
@@ -26859,29 +26639,6 @@
    {
     "en": "When it comes to ...",
     "loc": "NC3-U4 p.84",
-    "reading": false
-   }
-  ]
- },
- {
-  "phrase": "wi fi",
-  "zh": "Wi-Fi，无线保真（利用无线电波而非网线连接互联网或在计算机网络传输数据的系统）",
-  "en": "a system for connecting to the internet or sending data over computer networks using radio waves instead of wires",
-  "source": "牛津高阶",
-  "anchor": "wi",
-  "count": 2,
-  "units": [
-   "NC4-U4"
-  ],
-  "examples": [
-   {
-    "en": "Teachers also testified to the unreliable Wi-Fi in the school, which has occasionally forced them to abandon plans for tablet lessons at the last minute.",
-    "loc": "NC4-U4 p.87",
-    "reading": false
-   },
-   {
-    "en": "Since research has proved that they improve student motivation, the school should invest in more sets of tablets and a Wi-Fi upgrade.",
-    "loc": "NC4-U4 p.87",
     "reading": false
    }
   ]
@@ -27379,7 +27136,7 @@
  {
   "phrase": "yes no question",
   "zh": "是非问句；一般疑问句",
-  "en": "a question to which the answer can be either ‘yes’ or ‘no’, for example ‘Do you like dogs?’",
+  "en": "a question to which the answer can be either 'yes' or 'no', for example 'Do you like dogs?'",
   "source": "牛津高阶",
   "anchor": "yes",
   "count": 1,

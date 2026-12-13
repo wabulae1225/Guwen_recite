@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#9E2B25">
 <link rel="icon" href="../icons/icon-192.png">
 <script src="../pwa.js" defer></script>
-<script src="data.js?v=0.40"></script>
+<script src="data.js?v=0.41"></script>
 
 <style>
 :root{
@@ -19,6 +19,7 @@
   --moss:#3F6B52; --gold:#8A6A1F;
   --amber-bg:#FDF4DC; --amber-bd:#D9B76C; --amber-ink:#6D4F0C;
   --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --en-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
   --mono:"SF Mono","Menlo","Consolas","Noto Sans Mono",monospace;
 }
@@ -85,7 +86,7 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .card{background:var(--paper-card);border:1px solid var(--rule);border-radius:3px;
   padding:22px 20px}
 .card-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:6px}
-.headword{font-size:30px;font-weight:700;letter-spacing:.01em;color:var(--ink);line-height:1.2}
+.headword{font-family:var(--en-sans);font-size:30px;font-weight:700;letter-spacing:.01em;color:var(--ink);line-height:1.2}
 .syl{font-family:var(--mono);font-size:13px;color:var(--ink-faint);background:#fff;
   border:1px solid rgba(198,202,191,.7);border-radius:2px;padding:1px 6px}
 .pos{font-style:italic;color:var(--cinnabar);font-size:14px;font-weight:600}
@@ -115,7 +116,7 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
   border-radius:0 2px 2px 0;padding:10px 13px;margin-bottom:12px}
 .tb-def-head{display:flex;align-items:center;gap:7px;margin-bottom:4px;font-size:12px;color:var(--moss);font-weight:600}
 .tb-def .zh{font-size:16px;line-height:1.6;color:var(--ink)}
-.tb-def .en-sub{font-size:13px;color:var(--ink-soft);margin-top:4px}
+.tb-def .en-sub{font-family:var(--en-sans);font-size:13px;color:var(--ink-soft);margin-top:4px}
 
 /* 醒目暖黄模式切换条（简要 ⇄ 完整） */
 .mode-bar{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;
@@ -137,16 +138,16 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .sense-num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-faint);min-width:16px}
 .sense-pos{font-style:italic;font-size:12.5px;font-weight:600;color:var(--cinnabar)}
 .sense-gr{font-family:var(--mono);font-size:11.5px;color:var(--moss)}
-.sense-cf{font-weight:600;font-size:13.5px;color:var(--ink);background:#F5F5F0;padding:0 5px;border-radius:2px}
-.sense-lb{font-size:11.5px;color:var(--ink-faint);font-style:italic}
+.sense-cf{font-family:var(--en-sans);font-weight:600;font-size:13.5px;color:var(--ink);background:#F5F5F0;padding:0 5px;border-radius:2px}
+.sense-lb{font-family:var(--en-sans);font-size:11.5px;color:var(--ink-faint);font-style:italic}
 .sense-cefr{font-family:var(--mono);font-size:10.5px;color:#2C4A6E;border:1px solid #B4C6D8;
   background:#EEF3F8;padding:0 4px;border-radius:2px}
-.sense-en{font-size:14px;line-height:1.58;color:var(--ink)}
+.sense-en{font-family:var(--en-sans);font-size:14px;line-height:1.58;color:var(--ink)}
 .sense-zh{font-size:14.5px;line-height:1.58;color:var(--ink-soft);margin-top:3px}
 .sense-exs{margin-top:8px;padding-left:10px;border-left:2px solid rgba(138,106,31,.45);
   display:flex;flex-direction:column;gap:6px}
 .sense-ex{background:#FAF9F4;border-radius:0 2px 2px 0;padding:6px 9px}
-.sense-ex .ex-en{font-size:13.5px;line-height:1.55;color:var(--ink)}
+.sense-ex .ex-en{font-family:var(--en-sans);font-size:13.5px;line-height:1.55;color:var(--ink)}
 .sense-ex .ex-zh{font-size:13px;line-height:1.5;color:var(--ink-soft);margin-top:2px}
 .ai-pill{display:inline-block;font-size:10px;padding:0 4px;border-radius:2px;margin-left:5px;
   border:1px solid var(--rule);color:var(--ink-faint);background:var(--paper-card);vertical-align:middle}
@@ -163,12 +164,12 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
   border:1px solid var(--rule);color:var(--ink-faint)}
 
 /* 官方不规则变形、词形变化与 Word Family */
-.infl-box{background:#FAF8F2;border:1px solid rgba(138,106,31,.3);border-radius:2px;
+.infl-box{font-family:var(--en-sans);background:#FAF8F2;border:1px solid rgba(138,106,31,.3);border-radius:2px;
   padding:7px 11px;margin-bottom:8px;font-size:13.5px;color:var(--ink)}
 .infl-box b{color:var(--cinnabar)}
 .forms-grid{display:flex;flex-wrap:wrap;gap:6px 9px}
 .form-chip{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:4px 9px;font-size:13px}
-.form-chip b{color:var(--cinnabar);font-weight:600}
+.form-chip b{font-family:var(--en-sans);color:var(--cinnabar);font-weight:600}
 .form-chip span{color:var(--ink-faint);font-size:11.5px;margin-right:4px}
 .form-chip .fipa{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);margin-left:4px;margin-right:0}
 .wf-grid{display:flex;flex-wrap:wrap;gap:6px 8px}
@@ -176,7 +177,7 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
   display:inline-flex;align-items:baseline;gap:5px}
 .wf-chip.jump{cursor:pointer;border-color:rgba(63,107,82,.45)}
 .wf-chip.jump:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
-.wf-chip .wf-w{font-weight:600}
+.wf-chip .wf-w{font-family:var(--en-sans);font-weight:600}
 .wf-chip .wf-p{font-style:italic;font-size:11.5px;color:var(--cinnabar)}
 .wf-chip .wf-o{font-size:11.5px;color:var(--ink-faint)}
 
@@ -185,12 +186,12 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .ph-item{background:#fff;border:1px solid rgba(198,202,191,.7);border-radius:2px;
   padding:8px 11px;font-size:13.5px}
 .ph-top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
-.ph-item .p-en{font-weight:600;color:var(--ink)}
+.ph-item .p-en{font-family:var(--en-sans);font-weight:600;color:var(--ink)}
 .ph-item .p-zh{color:var(--ink-soft)}
 .ph-item .p-src{margin-left:auto;font-size:11px;color:var(--ink-faint)}
-.ph-sub{font-size:12.5px;color:var(--ink-faint);margin-top:3px;line-height:1.5}
+.ph-sub{font-family:var(--en-sans);font-size:12.5px;color:var(--ink-faint);margin-top:3px;line-height:1.5}
 .col-wrap{display:flex;flex-direction:column;gap:5px;margin-top:8px}
-.col-row{background:#fff;border:1px solid rgba(198,202,191,.6);border-radius:2px;
+.col-row{font-family:var(--en-sans);background:#fff;border:1px solid rgba(198,202,191,.6);border-radius:2px;
   padding:6px 10px;font-size:13px;line-height:1.55}
 .col-cat{font-size:11.5px;font-weight:600;color:var(--gold);margin-right:7px}
 
@@ -198,9 +199,9 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .para-list{display:flex;flex-direction:column;gap:10px}
 .para-box{background:#fff;border-left:2.5px solid var(--moss);padding:11px 14px;border-radius:0 2px 2px 0}
 .para-box.ref{border-left-color:var(--rule);background:#FAFBF9}
-.para-text{font-size:14.5px;line-height:1.8;color:var(--ink-faint);word-break:break-word}
+.para-text{font-family:var(--en-sans);font-size:14.5px;line-height:1.8;color:var(--ink-faint);word-break:break-word}
 .para-text .here{color:var(--ink)}
-.para-text .here mark,.ex-en mark,.ph-item mark{background:#F7E5DF;color:var(--cinnabar);padding:0 2.5px;border-radius:2px;font-weight:600}
+.para-text .here mark,.ex-en mark,.ph-item mark{background:#F7E5DF;color:var(--cinnabar);padding:0 1.5px;border-radius:2px;font-weight:600}
 .para-meta{font-size:11.5px;color:var(--ink-faint);margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .para-meta .rd-pill{color:var(--moss);border:1px solid rgba(63,107,82,.35);padding:0 5px;border-radius:2px;font-size:10.5px}
 
@@ -216,7 +217,7 @@ select{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:6p
 .row-item.no-jump:hover{background:transparent}
 .row-item:last-child{border-bottom:none}
 .row-item:hover{background:#fff}
-.row-item .rw{font-weight:600;font-size:15.5px;color:var(--ink)}
+.row-item .rw{font-family:var(--en-sans);font-weight:600;font-size:15.5px;color:var(--ink)}
 .row-item .ripa{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint)}
 .row-item .rzh{font-size:13.5px;color:var(--ink-soft);flex:1;min-width:180px}
 .row-item .rmeta{font-size:11.5px;color:var(--ink-faint)}
@@ -313,7 +314,7 @@ table.irr td.v.hl{color:var(--cinnabar)}
   <section id="panel-words">
     <div class="opts">
       <div class="search-row">
-        <input id="q-word" type="search" placeholder="搜单词、变形（如 went / phenomena）、中文释义或词组…" autocomplete="off">
+        <input id="q-word" type="search" placeholder="搜单词、变形、中文释义或词组…" autocomplete="off">
         <button class="btn" id="btn-clear-w">清空</button>
       </div>
       <div class="optrow">
@@ -488,8 +489,8 @@ table.irr td.v.hl{color:var(--cinnabar)}
     return;
   }
 
-  const ASSET_VER = "0.40";
-  const EXPECT_DATA_VER = "v0.40";
+  const ASSET_VER = "0.41";
+  const EXPECT_DATA_VER = "v0.41";
   window.EN_OALD = window.EN_OALD || {};
   const shardWaiters = {};
   const shardFailed = {};
@@ -752,12 +753,11 @@ table.irr td.v.hl{color:var(--cinnabar)}
     const f = masked ? (t => maskTargetHtml(t, w)) : esc;
     const fEn = masked ? (t => maskTargetHtml(t, w)) : (t => highlightTargetHtml(t, w));
     if(!w.od){
-      // 中国文化 / 专名 / 复合词等非牛津词条
+      // 中国文化 / 专名 / 复合词等非牛津词条（单元分布已在卡片底部统一展示，此处不再重复）
       if(w.tb) return ""; // 已有课内释义时不重复
-      const unitsTxt = (!masked && w.u && w.u.length) ? " · 分布：" + w.u.slice(0,8).join("、") + (w.u.length>8 ? ` 等 ${w.u.length} 单元` : "") : "";
       return `<div class="def-block">
         <div class="zh">${f(w.zh)}</div>
-        <div class="src-note">来源：${esc(w.src)}${esc(unitsTxt)}</div>
+        <div class="src-note">来源：${esc(w.src)}</div>
       </div>`;
     }
     if(!odRec){

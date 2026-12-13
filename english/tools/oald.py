@@ -161,6 +161,13 @@ def _clean_zh(s):
     return s
 
 
+def _norm_en_quotes(s):
+    """把英文文本中的弯撇号/弯引号统一为标准英文半角 ' 与 \"，避免中文字体渲染成全角宽引号（如 snail’  s）。"""
+    if not s:
+        return s
+    return s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+
+
 def _norm_pos(raw_pos):
     p = (raw_pos or "").strip(" ,.;\t\r\n").lower()
     if "," in p:
@@ -340,7 +347,7 @@ class OALDDict:
         d_el = sense.find("span", "def")
         deft = sense.find("deft")
         zh_el = deft.find("chn") if deft else None
-        en = d_el.get_text() if d_el else ""
+        en = _norm_en_quotes(d_el.get_text(exclude_cls=("collapse",), exclude_tags=("labelx", "unboxx", "chn"))) if d_el else ""
         zh = _clean_zh(zh_el.get_text()) if zh_el else ""
         if not zh and not en:
             return None
@@ -350,7 +357,7 @@ class OALDDict:
             xt = sp.find("xt")
             xzh = _clean_zh(xt.find("chn").get_text()) if (xt and xt.find("chn")) else ""
             is_ai = bool(xt and xt.find("ai"))
-            xen = sp.get_text(exclude_tags=("xt", "unxt", "a"))
+            xen = _norm_en_quotes(sp.get_text(exclude_tags=("xt", "unxt", "a", "labelx", "chn")))
             if xen:
                 if ex_pair is None or (ex_pair[2] and not is_ai):
                     ex_pair = (xen, xzh, is_ai)
@@ -401,13 +408,14 @@ class OALDDict:
                 out.append(hw)
         return out
 
-    def parse_word(self, word, seen_forms=None, prefer_case=None, strict_case=False,
+    def parse_word(self, word, seen_forms=None, prefer_case=None, strict_case=True,
                    max_senses=15, max_brief_senses=6, max_examples=10):
         """
         解析单个词的完整牛津双解结构。
         - 若原形未命中，自动尝试 seen_forms 中的实际写法。
         - 自动过滤捆绑在普通词里的词缀条目（-able/-an/i-）与带点缩写（do./in./no.）。
-        - 支持 prefer_case / strict_case，优先/限定匹配专名或规范大小写条目（如 China、John、Ms、ID）。
+        - 默认按 prefer_case（缺省为 word 本身）严格区分大小写：绝不把大写缩写 PACE 混进小写 pace，
+          也绝不把小写 china（瓷器）混进大写 China（中国）。
         - 支持顶层 span.idm-g（must-read/must-see）与 span.pv-g（pick-up）。
         """
         res = self.lookup_raw(word)
@@ -434,6 +442,7 @@ class OALDDict:
 
         # 过滤捆绑在普通词中的词缀与带点缩写条目（仅当存在正常条目时过滤，保留纯词缀教学词如 -ing/-ness）
         wl = word.lower()
+        target_case = prefer_case or word
         if len(entries) > 1:
             meta_list = [(ent, *self._entry_hw_pos(ent)) for ent in entries]
             if not (wl.startswith("-") or wl.endswith("-")):
@@ -447,18 +456,24 @@ class OALDDict:
                 non_dot = [x for x in meta_list if not x[1].endswith(".")]
                 if non_dot:
                     meta_list = non_dot
-            if prefer_case:
-                exact_case = [x for x in meta_list if x[1] == prefer_case]
-                other_case = [x for x in meta_list if x[1] != prefer_case]
+            if target_case:
+                exact_case = [x for x in meta_list if x[1] == target_case]
+                other_case = [x for x in meta_list if x[1] != target_case]
                 if exact_case:
                     if strict_case:
                         meta_list = exact_case
                     else:
                         meta_list = exact_case + other_case
+                elif strict_case:
+                    tl = target_case.lower()
+                    filtered = [x for x in meta_list if not (x[1] and x[1].lower() == tl and x[1] != target_case)]
+                    if not filtered:
+                        return None
+                    meta_list = filtered
             entries = [x[0] for x in meta_list]
-        elif len(entries) == 1 and strict_case and prefer_case:
+        elif len(entries) == 1 and strict_case and target_case:
             hw0, _ = self._entry_hw_pos(entries[0])
-            if hw0 and hw0.lower() == prefer_case.lower() and hw0 != prefer_case:
+            if hw0 and hw0.lower() == target_case.lower() and hw0 != target_case:
                 return None
 
         syl = ""
@@ -622,7 +637,7 @@ class OALDDict:
                     d_el = li.find("span", "def")
                     if not d_el:
                         continue
-                    en_def = d_el.get_text(exclude_cls=("collapse",), exclude_tags=("labelx", "unboxx", "chn"))
+                    en_def = _norm_en_quotes(d_el.get_text(exclude_cls=("collapse",), exclude_tags=("labelx", "unboxx", "chn")))
                     if not en_def:
                         continue
                     deft = li.find("deft")
@@ -655,7 +670,7 @@ class OALDDict:
                             chn = xt.find("chn") if xt else None
                             xzh = _clean_zh(chn.get_text()) if chn else ""
                             is_ai = bool(chn and chn.find("ai"))
-                            xen = sp.get_text(exclude_tags=("xt", "unxt", "undt", "a", "labelx", "chn"))
+                            xen = _norm_en_quotes(sp.get_text(exclude_tags=("xt", "unxt", "undt", "a", "labelx", "chn")))
                             if xen and len(xen) >= 12:
                                 s_examples.append({
                                     "en": xen,
@@ -672,10 +687,10 @@ class OALDDict:
                         cur_cat = ""
                         for cch in body_sp.children:
                             if cch.tag == "span" and cch.has_class("unbox"):
-                                cur_cat = cch.get_text(exclude_tags=("labelx",))
+                                cur_cat = _norm_en_quotes(cch.get_text(exclude_tags=("labelx",)))
                             elif cch.tag == "ul" and cch.has_class("collocs_list"):
                                 items = [
-                                    cli.get_text(exclude_tags=("labelx",))
+                                    _norm_en_quotes(cli.get_text(exclude_tags=("labelx",)))
                                     for cli in cch.find_all("li")
                                     if cli.get_text(exclude_tags=("labelx",)) and cli.get_text(exclude_tags=("labelx",)) not in ("…", "...")
                                 ]
@@ -685,9 +700,9 @@ class OALDDict:
 
                     sd = {
                         "pos": pos_raw,
-                        "g": gr_el.get_text(exclude_tags=("labelx",)) if gr_el else "",
-                        "cf": cf_el.get_text(exclude_tags=("labelx",)) if cf_el else "",
-                        "lb": lb_el.get_text(exclude_tags=("labelx",)) if lb_el else "",
+                        "g": _norm_en_quotes(gr_el.get_text(exclude_tags=("labelx",))) if gr_el else "",
+                        "cf": _norm_en_quotes(cf_el.get_text(exclude_tags=("labelx",))) if cf_el else "",
+                        "lb": _norm_en_quotes(lb_el.get_text(exclude_tags=("labelx",))) if lb_el else "",
                         "cefr": s_cefr,
                         "en": en_def,
                         "zh": zh_def,
@@ -707,7 +722,7 @@ class OALDDict:
                     idm_el = ig.find("span", "idm")
                     if not idm_el:
                         continue
-                    idm_txt = idm_el.get_text(exclude_tags=("labelx",))
+                    idm_txt = _norm_en_quotes(idm_el.get_text(exclude_tags=("labelx",)))
                     if not idm_txt or idm_txt.lower() in idm_seen:
                         continue
                     s0 = ig.find("li", "sense")
@@ -716,7 +731,7 @@ class OALDDict:
                     d0 = s0.find("span", "def")
                     deft0 = s0.find("deft")
                     z0 = deft0.find("chn") if deft0 else None
-                    en0 = d0.get_text(exclude_cls=("collapse",), exclude_tags=("labelx", "unboxx", "chn")) if d0 else ""
+                    en0 = _norm_en_quotes(d0.get_text(exclude_cls=("collapse",), exclude_tags=("labelx", "unboxx", "chn"))) if d0 else ""
                     zh0 = _clean_zh(z0.get_text()) if z0 else ""
                     if not en0 and not zh0:
                         continue
@@ -726,7 +741,7 @@ class OALDDict:
                     if x0:
                         xt0 = x0.find("xt")
                         xzh0 = _clean_zh(xt0.find("chn").get_text()) if (xt0 and xt0.find("chn")) else ""
-                        xen0 = x0.get_text(exclude_tags=("xt", "a", "labelx", "chn"))
+                        xen0 = _norm_en_quotes(x0.get_text(exclude_tags=("xt", "a", "labelx", "chn")))
                         if xen0:
                             rec_idm["ex"] = [xen0, xzh0]
                     idioms.append(rec_idm)
@@ -735,7 +750,7 @@ class OALDDict:
             pv_aside = ent.find("aside", "phrasal_verb_links")
             if pv_aside and len(pv_names) < 4:
                 for xh in pv_aside.find_all("span", "xh"):
-                    pv_t = xh.get_text(exclude_tags=("labelx",)).strip()
+                    pv_t = _norm_en_quotes(xh.get_text(exclude_tags=("labelx",)).strip())
                     if pv_t and pv_t.lower() not in idm_seen and pv_t not in pv_names:
                         pv_names.append(pv_t)
                         if len(pv_names) >= 4:
@@ -877,15 +892,23 @@ class OALDDict:
                 cs["b"] = 1
             clean_senses.append(cs)
 
-        # 生成精简中文汇总（用于列表预览与主索引，优先非 AI 的前 3 条义项）
+        # 生成精简中文汇总（用于列表预览与主索引，连续同词性不重复标 n. / adj.）
         zh_parts = []
+        seen_z = set()
+        last_pos = None
         for s in clean_senses:
-            if s["zh"]:
-                part = (f"{s['pos']} " if s["pos"] else "") + s["zh"]
-                if part not in zh_parts:
-                    zh_parts.append(part)
-                if len(zh_parts) >= 3:
-                    break
+            z = s["zh"]
+            if not z or z in seen_z:
+                continue
+            seen_z.add(z)
+            p_tag = s["pos"]
+            if p_tag and p_tag != last_pos:
+                zh_parts.append(f"{p_tag} {z}")
+                last_pos = p_tag
+            else:
+                zh_parts.append(z)
+            if len(zh_parts) >= 3:
+                break
         summary_zh = "；".join(zh_parts)
         summary_en = clean_senses[0]["en"] if clean_senses else ""
 
